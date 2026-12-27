@@ -1,0 +1,1394 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#07090f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><style>[hidden]{display:none!important}html,body{margin:0}</style><title>Hırt</title>
+<meta name="claude:search" content="Hırt is a landscape 3D open-world motorcycle game for phones and desktop. You are a rookie in the Taklacılar stunt gang: ride your one motorbike, pull wheelies, get off and walk, race the Kargalar gang to take over neighborhood territories, rank up from Çaylak to Reis, and buy a Tofaş car. Touch controls and minimap sit inside the game view. Similar to a GTA-style street gang or hırt simulator.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090f;--panel:rgba(10,12,20,.88);--line:#3a4156;--amber:#ffb23e;--ink:#f2e8d0;--mute:#8f96a8;--red:#e2452d;--green:#3fb860;--u:clamp(40px,12.5vh,72px);color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{overflow:hidden;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Rubik',system-ui,'Segoe UI',sans-serif;height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#game{position:relative;width:100%;height:100%;overflow:hidden;background:#05060c;border-radius:10px;touch-action:none}
+#game canvas#c3d{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ab{position:absolute}
+.hud{pointer-events:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+#mm{left:10px;top:10px;width:calc(var(--u)*2.6);height:calc(var(--u)*2.6);pointer-events:auto;cursor:pointer;border-radius:50%;border:3px solid #fff;background:#151821;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.6)}
+#mm canvas{width:100%;height:100%;display:block}
+#stats{left:10px;top:calc(var(--u)*2.6 + 18px);display:flex;gap:6px}
+.st{width:calc(var(--u)*.62);height:calc(var(--u)*.62);border-radius:7px;border:2px solid rgba(255,255,255,.45);background:rgba(10,12,20,.75);position:relative;overflow:hidden}
+.st i{position:absolute;left:0;right:0;bottom:0;background:var(--c);height:60%;opacity:.95;transition:height .3s}
+.st svg{position:absolute;inset:18%;width:64%;height:64%;fill:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+#nav{left:calc(var(--u)*2.6 + 22px);top:12px;display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;background:var(--panel);max-width:min(46%,380px);pointer-events:auto}
+#nav[hidden]{display:none}
+#navA{width:calc(var(--u)*.7);height:calc(var(--u)*.7);border-radius:8px;background:#8a4bd8;display:grid;place-items:center;flex:none}
+#navA svg{width:70%;height:70%;fill:#fff;transition:transform .15s}
+#navT{font:700 clamp(14px,4.2vh,22px)/1.1 'Oswald',Impact,sans-serif;display:block}
+#navS{font-size:clamp(11px,3.2vh,14px);color:var(--mute)}
+#navX{margin-left:auto;background:none;border:0;color:#aaa;font-size:18px;padding:2px 4px}
+#tr{right:12px;top:8px;text-align:right}
+#clk{font:700 clamp(18px,6vh,30px)/1 'Oswald',Impact,sans-serif;text-shadow:0 2px 6px #000}
+#mny{font:700 clamp(22px,8vh,40px)/1.05 'Oswald',Impact,sans-serif;color:#7be08b;text-shadow:0 2px 6px #000}
+#bBook{right:12px;top:calc(var(--u)*1.6);width:calc(var(--u)*.95);height:calc(var(--u)*.95);border-radius:50%;border:3px solid #fff;background:rgba(10,12,20,.7);display:grid;place-items:center}
+#bBook svg{width:55%;height:55%;fill:#fff}
+#bFs{right:12px;top:calc(var(--u)*2.75);width:calc(var(--u)*.6);height:calc(var(--u)*.6);border-radius:50%;border:2px solid rgba(255,255,255,.5);background:rgba(10,12,20,.6);font-size:14px}
+#spd{left:50%;bottom:10px;transform:translateX(-50%);text-align:center;text-shadow:0 2px 6px #000}
+#spd b{font:700 clamp(26px,10vh,50px)/1 'Oswald',Impact,sans-serif}
+#spd small{font:700 clamp(11px,3.4vh,15px) 'Oswald',sans-serif;margin-left:4px}
+#nb{width:calc(var(--u)*2.2);height:6px;border-radius:3px;background:rgba(255,255,255,.2);margin:3px auto 0;overflow:hidden}
+#nb i{display:block;height:100%;width:50%;background:#4aa8ff}
+#hpb{width:calc(var(--u)*2.2);height:6px;border-radius:3px;background:rgba(255,255,255,.2);margin:3px auto 0;overflow:hidden}
+#hpb i{display:block;height:100%;width:100%;background:#7ac86a}
+.rb{position:absolute;border-radius:50%;border:3px solid #fff;background:rgba(10,12,20,.55);display:grid;place-items:center;touch-action:none;padding:0;color:#fff}
+.rb svg{width:58%;height:58%;fill:currentColor}
+.rb span{position:absolute;bottom:-1px;font:700 9px 'Oswald',sans-serif;letter-spacing:.06em;opacity:.8}
+.rb.on{background:rgba(255,178,62,.45)}
+#bGas{right:12px;bottom:12px;width:calc(var(--u)*1.75);height:calc(var(--u)*1.75);border-color:#3fb860;color:#9af0ac}
+#bBrake{right:calc(var(--u)*1.75 + 28px);bottom:12px;width:calc(var(--u)*1.45);height:calc(var(--u)*1.45);border-color:#e86a5a;color:#ffb0a6}
+#bNit{right:calc(var(--u)*1.75 + 28px);bottom:calc(var(--u)*1.45 + 26px);width:calc(var(--u)*1.0);height:calc(var(--u)*1.0);border-color:#f0c040;color:#ffe08a}
+#bHand{right:calc(var(--u)*2.9 + 40px);bottom:calc(var(--u)*1.45 + 26px);width:calc(var(--u)*.9);height:calc(var(--u)*.9);border-color:#ccc}
+#bHorn{right:calc(var(--u)*1.75 + 28px + var(--u)*1.1 + 10px);bottom:calc(var(--u)*1.45 + 26px + var(--u)*1.0 + 10px);width:calc(var(--u)*.85);height:calc(var(--u)*.85);border-color:#ccc}
+#bAct{right:calc(var(--u)*1.75*0.5 + 12px - var(--u)*.6);bottom:calc(var(--u)*1.75 + 24px);width:calc(var(--u)*1.4);height:calc(var(--u)*1.4);animation:actp 1s infinite;border-color:#fff;background:#2c7be0;color:#fff;font:700 clamp(12px,3.6vh,16px) 'Oswald',sans-serif}
+#bAct[hidden]{display:none}
+@keyframes actp{0%,100%{box-shadow:0 0 0 0 rgba(44,123,224,.7)}50%{box-shadow:0 0 0 10px rgba(44,123,224,0)}}
+#loc{left:calc(var(--u)*2.6 + 22px);top:calc(var(--u)*1.35);font:700 clamp(12px,3.6vh,17px) 'Oswald',sans-serif;letter-spacing:.06em;color:#fff;text-shadow:0 2px 6px #000;pointer-events:none}
+#whT{font:700 clamp(12px,3.6vh,17px) 'Oswald',sans-serif;color:#ffd37a;min-height:1.2em}
+#bFist{display:none;right:calc(var(--u)*2.9 + 40px);bottom:calc(var(--u)*1.45 + 26px);width:calc(var(--u)*1.0);height:calc(var(--u)*1.0);border-color:#ff6a4a;color:#ffb0a0;font:700 clamp(9px,2.8vh,13px) 'Oswald',sans-serif}
+#bKick{display:none;right:calc(var(--u)*2.9 + 40px);bottom:calc(var(--u)*2.55 + 36px);width:calc(var(--u)*1.0);height:calc(var(--u)*1.0);border-color:#ffb04a;color:#ffd8a0;font:700 clamp(9px,2.8vh,13px) 'Oswald',sans-serif}
+#game.foot #bFist,#game.foot #bKick{display:grid}
+#bEmo{left:10px;top:calc(var(--u)*2.6 + var(--u)*.62 + 30px);width:auto;height:calc(var(--u)*.5);border-radius:20px;padding:0 12px;background:#ffd23a;color:#3a2a00;border:2px solid #fff;font:700 clamp(10px,3vh,13px) 'Oswald',sans-serif}
+/* diyalog: video tarzı */
+#dlg{background:transparent;border:0;left:14px;transform:none;bottom:10px;width:min(560px,62%);padding:0;gap:10px;align-items:flex-end}
+#dPort{border:3px solid #fff;background:#222}
+#dWho{display:inline-block;background:#ffd23a;color:#3a2a00;padding:2px 12px;border-radius:7px;font:700 clamp(13px,3.8vh,18px) 'Oswald',sans-serif;margin-bottom:4px}
+#dText{background:rgba(14,18,28,.88);border:2px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 12px;color:#fff;min-height:2.4em}
+#dOpts .mi,#dOpts button{background:#f3efe6;color:#1c1c20;border:0;border-radius:6px;font-weight:700;box-shadow:0 3px 0 rgba(0,0,0,.4)}
+/* başlık ekranı: video tarzı */
+#title{align-items:flex-start;justify-content:center;text-align:left;padding-left:max(24px,7vw);background:linear-gradient(90deg,rgba(4,5,12,.78),rgba(4,5,12,.2) 70%)}
+#title .sign{background:linear-gradient(#ead9b2,#cfb687);border:5px solid #b3261e;border-radius:10px;padding:4px 28px 6px;transform:rotate(-1.5deg);box-shadow:0 6px 0 rgba(0,0,0,.45);text-align:center;position:relative}
+#title .sign b{display:block;font:900 clamp(40px,17vh,96px)/1 'Oswald',Impact,sans-serif;color:#c2251c;text-shadow:0 3px 0 #6a1410;letter-spacing:.04em}
+#title .sign small{display:block;font:700 clamp(11px,3.4vh,16px) 'Oswald',sans-serif;color:#5a4220;margin-top:-2px}
+#title .btns{flex-direction:column;align-items:stretch;gap:8px;width:min(300px,60%)}
+#title .bt{border-radius:10px;text-align:left;box-shadow:0 4px 0 rgba(0,0,0,.45)}
+#title #btCont{order:-1;background:linear-gradient(#ffd23a,#f2a900);color:#2a1a00;border-color:#fff;font-size:clamp(20px,6.5vh,32px);padding:12px 22px}
+#title #btNew{background:#1b2236;color:#fff;border-color:#4a5578}
+#titleCard{position:absolute;right:16px;top:14px;background:rgba(10,12,20,.85);border:2px solid #fff;border-radius:12px;padding:8px 16px;text-align:center;font:700 clamp(14px,4vh,20px) 'Oswald',sans-serif}
+#titleCard b{display:block;color:#7be08b;font-size:1.3em}
+#titleCard[hidden]{display:none}
+
+#bmap{position:absolute;inset:0;z-index:30;background:rgba(5,8,14,.92);display:grid;place-items:center}
+#bmap[hidden]{display:none}
+#bmc{width:min(90vh,94vw);height:min(90vh,94vw);border-radius:12px;border:2px solid #3a4156;touch-action:none}
+#bmx{position:absolute;right:14px;top:12px;width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:rgba(10,12,20,.8);color:#fff;font:700 20px sans-serif}
+#bmt{position:absolute;left:14px;top:14px;font:700 clamp(14px,4vh,20px) 'Oswald',sans-serif;color:#ffd37a;text-shadow:0 2px 6px #000}
+#game::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.42) 100%);z-index:0}
+#joy{position:absolute;left:calc(var(--u)*.5 + 14px);bottom:calc(var(--u)*.45);width:calc(var(--u)*2.3);height:calc(var(--u)*2.3);border-radius:50%;border:3px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);touch-action:none;display:none;z-index:5}
+#joyK{position:absolute;left:50%;top:50%;width:42%;height:42%;margin:-21% 0 0 -21%;border-radius:50%;background:rgba(255,178,62,.6);border:2px solid #fff;pointer-events:none}
+#game.foot #joy{display:block}
+#game.foot #bL,#game.foot #bR,#game.foot #bGas,#game.foot #bBrake,#game.foot #bHand,#game.foot #bHorn,#game.foot #bWh{display:none}
+#game.motor #bHand{display:none}
+#bWh{display:none;right:calc(var(--u)*2.9 + 40px);bottom:calc(var(--u)*1.45 + 26px);width:calc(var(--u)*1.0);height:calc(var(--u)*1.0);border-color:#ff9a3e;color:#ffc58a;font:700 clamp(9px,2.6vh,12px) 'Oswald',sans-serif;line-height:1.05;text-align:center}
+#game.motor:not(.foot) #bWh{display:grid}
+.ui-open #joy,.title-on #joy{display:none!important}
+
+#bCam{right:calc(var(--u)*.9 + 24px);top:calc(var(--u)*2.75);width:calc(var(--u)*.6);height:calc(var(--u)*.6);border:2px solid rgba(255,255,255,.5);background:rgba(10,12,20,.6);font:700 9px 'Oswald',sans-serif}
+#bL,#bR{bottom:calc(var(--u)*.6);width:calc(var(--u)*1.5);height:calc(var(--u)*1.5);border:0;background:rgba(255,255,255,.08);border-radius:16px}
+#bL{left:14px}#bR{left:calc(var(--u)*1.5 + 40px)}
+#bL svg,#bR svg{width:60%;height:60%;fill:rgba(255,255,255,.85)}
+#bL.on,#bR.on{background:rgba(255,178,62,.35)}
+#hudTop{left:50%;top:8px;transform:translateX(-50%);text-align:center;text-shadow:0 2px 6px #000}
+#hudTop .big{font:700 clamp(22px,8vh,40px)/1 'Oswald',Impact,sans-serif}
+#hudTop .sm{font:700 clamp(12px,3.6vh,16px) 'Oswald',sans-serif;color:#cfd4e2}
+#pol{margin-top:4px;padding:3px 10px;border-radius:8px;font:700 clamp(12px,3.6vh,16px) 'Oswald',sans-serif;background:rgba(190,30,30,.8);display:none}
+#pol i{display:block;height:4px;background:#fff;margin-top:3px;width:0}
+#cd{left:50%;top:38%;transform:translate(-50%,-50%);font:700 clamp(60px,26vh,150px)/1 'Oswald',Impact,sans-serif;color:var(--amber);text-shadow:0 4px 14px #000;display:none}
+#toasts{left:50%;top:calc(var(--u)*1.7);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;pointer-events:none;width:80%}
+.toast{padding:4px 12px;border-radius:8px;background:rgba(8,10,16,.8);font:700 clamp(13px,4vh,19px) 'Oswald',sans-serif;animation:tin 2.6s forwards}
+@keyframes tin{0%{opacity:0;transform:translateY(-6px)}10%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0}}
+#fade,#black{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .45s;z-index:40}
+#black{opacity:0;z-index:30;transition:none}
+#dlg{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:min(780px,96%);background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;gap:12px;z-index:20;min-height:calc(var(--u)*1.7)}
+#dlg[hidden]{display:none}
+#dPort{width:calc(var(--u)*1.5);height:calc(var(--u)*1.5);border-radius:10px;flex:none;align-self:flex-start}
+#dBody{flex:1;min-width:0}
+#dWho{font:700 clamp(15px,4.6vh,22px) 'Oswald',sans-serif;color:var(--amber);margin-bottom:2px}
+#dText{font-size:clamp(13px,3.9vh,18px);line-height:1.4;min-height:2.7em}
+#dOpts{display:flex;flex-direction:column;gap:5px;margin-top:6px}
+.op{text-align:left;padding:7px 10px;border-radius:8px;background:#1a1f2d;border:1px solid #373e52;font-size:clamp(12px,3.7vh,17px)}
+.op.sel,.op:hover{background:#3a2a12;border-color:var(--amber);color:#ffcf7a}
+#dNext{position:absolute;right:12px;bottom:6px;font:700 12px 'Oswald',sans-serif;color:var(--amber);animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.2}}
+#menu{position:absolute;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:25}
+#menu[hidden]{display:none}
+#mp{width:min(680px,94%);max-height:94%;display:flex;flex-direction:column;background:#0f121b;border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+#mh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+#mt{font:700 clamp(18px,5.4vh,26px) 'Oswald',sans-serif;color:var(--amber)}
+#mi{color:#aeb6cc;font-size:clamp(12px,3.6vh,16px)}
+#ml{overflow:auto;display:flex;flex-direction:column;gap:5px;padding-right:2px}
+.mi{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;padding:7px 10px;border-radius:9px;background:#161a26;border:1px solid #2c3347}
+.mi b{font-weight:500;font-size:clamp(13px,4vh,18px);display:block}
+.mi small{color:var(--mute);font-size:clamp(10px,3vh,13px);display:block}
+.mi em{font:700 clamp(13px,4vh,18px) 'Oswald',sans-serif;font-style:normal;white-space:nowrap}
+.mi.sel{background:#2a2112;border-color:var(--amber)}
+.mi:disabled{opacity:.45;cursor:not-allowed}
+#mx{margin-top:6px;align-self:flex-end;background:none;border:1px solid #373e52;border-radius:8px;padding:5px 12px;color:var(--mute);font-size:13px}
+.ov{position:absolute;inset:0;z-index:35;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:12px;background:linear-gradient(180deg,rgba(4,5,12,.7),rgba(4,5,12,.25) 45%,rgba(4,5,12,.8))}
+.ov[hidden]{display:none}
+.ov h1{margin:0;font:700 clamp(46px,22vh,120px)/1 'Oswald',Impact,sans-serif;background:linear-gradient(#fff1c4,#ffb23e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #000);letter-spacing:.02em}
+.ov p{margin:0;color:#cfd4e2;font-size:clamp(12px,3.8vh,17px);max-width:640px}
+.ov .btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.bt{padding:10px 22px;border-radius:12px;border:2px solid var(--amber);background:#2a2112;color:#ffd37a;font:700 clamp(16px,5vh,24px) 'Oswald',sans-serif;letter-spacing:.05em}
+.bt.alt{border-color:#555;background:#171a24;color:#ccd}
+#end h2{margin:0;font:700 clamp(28px,14vh,64px)/1 'Oswald',Impact,sans-serif;color:var(--amber)}
+#end .tx{max-width:700px;font-size:clamp(12px,3.9vh,18px);line-height:1.5}
+#rot{position:absolute;inset:0;z-index:60;background:rgba(5,6,12,.96);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
+#rot svg{width:70px;height:70px;fill:none;stroke:var(--amber);stroke-width:2;animation:rt 2.4s infinite}
+@keyframes rt{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+@media (orientation:portrait) and (max-width:700px){#rot:not(.off){display:flex}}
+.ui-open .rb,.ui-open #spd,.ui-open #bBook,.ui-open #bFs,.ui-open #bCam,.ui-open #stats{opacity:0;pointer-events:none}
+.title-on .rb,.title-on #spd,.title-on #bBook,.title-on #bFs,.title-on #bCam,.title-on #stats,.title-on #mm,.title-on #tr,.title-on #nav{display:none!important}
+#game.nopost canvas{filter:contrast(1.08) saturate(1.2) brightness(1.03)}
+#bWhis{left:10px;top:calc(var(--u)*2.6 + var(--u)*1.2 + 38px);width:auto;height:calc(var(--u)*.5);border-radius:20px;padding:0 12px;background:#6ae08a;color:#0a2a12;border:2px solid #fff;font:700 clamp(10px,3vh,13px) 'Oswald',sans-serif}
+#game::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 40%,rgba(255,214,150,.07),rgba(20,30,70,.16) 100%);mix-blend-mode:soft-light}
+#stars{left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 6px);font:700 clamp(20px,6.5vh,32px)/1 'Oswald',sans-serif;letter-spacing:.12em;text-shadow:0 2px 6px #000;pointer-events:none;z-index:6}
+#stars .on{color:#ffd23a}#stars .off{color:rgba(255,255,255,.3)}#stars.hot{animation:starb .7s infinite alternate}@keyframes starb{from{filter:none}to{filter:drop-shadow(0 0 8px #ff3a2a)}}
+#cartB{position:fixed;display:none;z-index:30;width:58px;height:58px;border-radius:50%;border:3px solid #fff;background:#ffb800;font-size:28px;line-height:1;transform:translate(-50%,-50%);box-shadow:0 4px 14px #000a;animation:actp 1s infinite alternate}
+#jt{position:fixed;inset:0;display:none;z-index:60;place-items:center;text-align:center;color:#fff;font:700 clamp(22px,7vh,44px)/1.3 'Oswald',sans-serif;background:#000;padding:20px}
+#game canvas{touch-action:none}
+</style>
+<div id="game">
+ <div id="mm" class="ab hud"><canvas id="mmc" width="300" height="300"></canvas></div>
+ <div id="stats" class="ab hud">
+  <div class="st" id="stF" style="--c:#d9648a"><i></i><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.4C.9 8.3 3 4.5 6.6 4.5c2 0 3.6 1.1 5.4 3 1.8-1.9 3.4-3 5.4-3 3.6 0 5.7 3.8 4.2 7.1C19.5 16.400 12 21 12 21z"/></svg></div>
+  <div class="st" id="stS" style="--c:#e8a33a"><i></i><svg viewBox="0 0 24 24"><path d="M7 2v8a2 2 0 0 0 2 2v10h2V12a2 2 0 0 0 2-2V2h-2v6h-1V2H9v6H8V2H7zm10 0c-2 0-3 2.500-3 6 0 2.200 1 3.600 2 4v10h2V2z"/></svg></div>
+  <div class="st" id="stR" style="--c:#35a2e0"><i></i><svg viewBox="0 0 24 24"><path d="M12 2c4 5 7 8.500 7 12a7 7 0 0 1-14 0c0-3.500 3-7 7-12z"/></svg></div>
+ </div>
+ <div id="loc" class="ab hud">MAHALLE</div>
+ <button id="bWhis" class="rb" data-k="v" type="button">ISLIK</button>
+ <button id="bEmo" class="rb" data-k="g" type="button">İFADE</button>
+ <button id="bFist" class="rb" data-k="f" type="button">YUMRUK</button>
+ <button id="bKick" class="rb" data-k="t" type="button">TEKME</button>
+ <div id="nav" class="ab" hidden><div id="navA"><svg id="navAr" viewBox="0 0 24 24"><path d="M12 2 4 21l8-4 8 4z"/></svg></div><div><b id="navT"></b><span id="navS"></span></div><button id="navX" type="button" aria-label="İşareti kaldır">✕</button></div>
+ <div id="tr" class="ab hud"><div id="clk">Gün 1 &nbsp; 08:00</div><div id="mny">₺400</div></div>
+ <button id="bBook" class="ab" type="button" aria-label="İş defteri"><svg viewBox="0 0 24 24"><path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm1 4v2h10V6H7zm0 4v2h10v-2H7zm0 4v2h6v-2H7z"/></svg></button>
+ <button id="bFs" class="ab" type="button" aria-label="Tam ekran">⛶</button>
+ <button id="bCam" class="rb" data-k="c" type="button" aria-label="Kamera">KAM</button>
+ <div id="hudTop" class="ab hud"><div class="big" id="htB"></div><div class="sm" id="htS"></div><div id="pol">POLİS <span id="polD"></span><i id="polB"></i></div></div>
+ <div id="cd" class="ab hud"></div>
+ <div id="spd" class="ab hud"><div id="whT"></div><b id="spdV">0</b><small>km/sa</small><div id="nb"><i id="nbi"></i></div><div id="hpb"><i id="hpi"></i></div></div>
+ <button id="bL" class="rb" data-k="l" type="button" aria-label="Sola"><svg viewBox="0 0 24 24"><path d="M15.500 3.500 6 12l9.500 8.500V3.500z"/></svg></button>
+ <button id="bR" class="rb" data-k="r" type="button" aria-label="Sağa"><svg viewBox="0 0 24 24"><path d="M8.500 3.500 18 12l-9.500 8.500V3.500z"/></svg></button>
+ <button id="bHand" class="rb" data-k="s" type="button" aria-label="El freni"><svg viewBox="0 0 24 24"><path d="M3 15h10a3 3 0 0 0 0-6H8V7H6v2H3v6zm14-9h4v8h-4z"/></svg><span>EL FRENİ</span></button>
+ <button id="bHorn" class="rb" data-k="h" type="button" aria-label="Korna"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3zm13.500 3a4.500 4.500 0 0 0-2.500-4v8a4.500 4.500 0 0 0 2.500-4z"/></svg><span>KORNA</span></button>
+ <button id="bNit" class="rb" data-k="n" type="button" aria-label="Nitro"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg><span>NİTRO</span></button>
+ <button id="bBrake" class="rb" data-k="d" type="button" aria-label="Fren"><svg viewBox="0 0 24 24"><path d="M6 4h12v16H6z"/><path d="M9 8h6M9 12h6M9 16h6" stroke="#000" stroke-opacity=".4" stroke-width="1.500"/></svg><span>FREN</span></button>
+ <button id="bGas" class="rb" data-k="u" type="button" aria-label="Gaz"><svg viewBox="0 0 24 24"><path d="M8 2h8l2 14-3 6H9l-3-6z"/><path d="M8 8h8M8 12h8" stroke="#000" stroke-opacity=".4" stroke-width="1.500"/></svg><span>GAZ</span></button>
+ <div id="joy"><div id="joyK"></div></div>
+ <button id="bWh" class="rb" data-k="w" type="button" aria-label="Ön teker">ÖN<br>TEKER</button>
+ <button id="bAct" class="rb" data-k="a" type="button" hidden>EYLEM</button>
+ <div id="toasts" class="ab"></div>
+ <div id="dlg" hidden><canvas id="dPort" width="120" height="120"></canvas><div id="dBody"><div id="dWho"></div><div id="dText"></div><div id="dOpts"></div></div><span id="dNext">E ▼</span></div>
+ <div id="menu" hidden><div id="mp"><div id="mh"><span id="mt"></span><span id="mi"></span></div><div id="ml"></div><button id="mx" type="button">Geri</button></div></div>
+ <div id="stars" class="ab hud"></div><button id="cartB" type="button" aria-label="Alışveriş">🛒</button><div id="jt"></div>
+ <div id="black"></div><div id="fade"></div>
+ <div id="bmap" hidden><div id="bmt">HARİTA · bir yere dokun, GPS işareti koy</div><canvas id="bmc" width="720" height="720"></canvas><button id="bmx" type="button" aria-label="Kapat">✕</button></div>
+ <div id="title" class="ov"><div id="titleCard" hidden></div><div class="sign"><b>HIRT</b><small>bir mahalle hikâyesi</small></div><p>Taklacılar · Kargalar · Mahalle bölgeleri<br>Çaylak olarak başla, motorunla bölgeleri al, Reis ol. Haydar Bey'e 14 günde 12.000 ₺ borcun var.</p><div class="btns"><button id="btNew" class="bt" type="button">YENİ OYUN</button><button id="btCont" class="bt alt" type="button" hidden>DEVAM ET</button></div><p style="font-size:12px;color:#8f96a8">Telefonda yatay oyna. Klavye: W A S D / oklar, Boşluk ön teker (motor) / el freni, Shift nitro ya da koşu, E eylem (in/bin), C kamera, Esc durum</p></div>
+ <div id="end" class="ov" hidden><h2 id="eT"></h2><div class="tx" id="eX"></div><p id="eS"></p><button id="btAgain" class="bt" type="button">YENİDEN OYNA</button></div>
+ <div id="rot"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg><div style="font:700 22px 'Oswald',sans-serif;color:#ffb23e">Telefonu yatay çevir</div><p style="margin:0;color:#aab;font-size:14px">Hırt yatay ekran için tasarlandı.</p><button id="btRot" class="bt alt" type="button">Yine de oyna</button></div>
+</div>
+<script src="three.min.js"></script><script>window.THREE||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>')</script>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t;
+const rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const fmt=n=>Math.round(n).toLocaleString('tr-TR')+' ₺';
+const TAU=Math.PI*2,DEADLINE=14,TS=2.4;
+const game=$('game');
+
+/* ---------- oyun durumu ---------- */
+const FRESH=()=>({money:400,star:0,kills:0,caught:0,debt:12000,day:1,min:480,fam:65,resp:5,sicil:0,hp:100,up:{motor:0,lastik:0,nitro:0,spoiler:0,neon:0},color:'#1a1a1f',colName:'Mat siyah',colors:['#1a1a1f'],races:0,jail:0,flags:{},errand:null,veh:'motor',life:100,food:80,water:80,coop:0,eggs:0,coopFed:0,inv:{},avg:{},babaStory:0,own:{},foot:false,wheelTot:0,stunt:null,stunt0:0,stuntsDone:0,wore:{},kurye:0,black:false,ate:false,mnLock:false,paid:0,errDone:0});
+const S=Object.assign({mode:'title'},FRESH());
+const SAVE='hirtchl-save-v1';
+function save(){try{const o=Object.assign({},S);delete o.mode;localStorage.setItem(SAVE,JSON.stringify(o))}catch(e){}}
+function loadSave(){try{const t=localStorage.getItem(SAVE);return t?JSON.parse(t):null}catch(e){return null}}
+
+/* ---------- girdi ---------- */
+const keys={},hit={};
+const KM={ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',Space:'s',ShiftLeft:'n',ShiftRight:'n',KeyH:'h',KeyE:'a',Enter:'a',KeyC:'c',Escape:'x',KeyM:'m',KeyQ:'w',KeyF:'f',KeyT:'t',KeyG:'g',KeyV:'v'};
+addEventListener('keydown',e=>{const k=KM[e.code];if(!k)return;if(!keys[k])hit[k]=1;keys[k]=1;audioInit();if(e.code==='Space'&&uiOn())hit.a=1;e.preventDefault()});
+addEventListener('keyup',e=>{const k=KM[e.code];if(k)keys[k]=0});
+addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
+document.querySelectorAll('[data-k]').forEach(b=>{const k=b.dataset.k;
+ b.addEventListener('pointerdown',e=>{e.preventDefault();audioInit();try{b.setPointerCapture(e.pointerId)}catch(_){}if(!keys[k])hit[k]=1;keys[k]=1;b.classList.add('on')});
+ const up=()=>{keys[k]=0;b.classList.remove('on')};['pointerup','pointercancel','lostpointercapture'].forEach(n=>b.addEventListener(n,up));
+ b.addEventListener('contextmenu',e=>e.preventDefault())});
+const JOY={x:0,y:0,on:false},jz=$('joy'),jk=$('joyK');let jid=null;
+function jset(e){const r=jz.getBoundingClientRect(),R=r.width/2;let dx=(e.clientX-(r.left+R))/R,dy=(e.clientY-(r.top+R))/R;const m=Math.hypot(dx,dy);if(m>1){dx/=m;dy/=m}JOY.x=dx;JOY.y=-dy;jk.style.transform=`translate(${dx*R*.55}px,${dy*R*.55}px)`}
+jz.addEventListener('pointerdown',e=>{e.preventDefault();audioInit();jid=e.pointerId;try{jz.setPointerCapture(jid)}catch(_){}JOY.on=true;jset(e)});
+jz.addEventListener('pointermove',e=>{if(e.pointerId===jid)jset(e)});
+['pointerup','pointercancel','lostpointercapture'].forEach(n=>jz.addEventListener(n,e=>{if(e.pointerId===jid){jid=null;JOY.x=JOY.y=0;JOY.on=false;jk.style.transform=''}}));
+jz.addEventListener('contextmenu',e=>e.preventDefault());
+$('bFs').onclick=()=>{try{const el=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else{const p=el.requestFullscreen&&el.requestFullscreen();if(p&&p.then)p.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}}catch(e){}};
+$('btRot').onclick=()=>$('rot').classList.add('off');
+
+/* ---------- ses ---------- */
+let AC=null,snd=true,eng=null;
+function audioInit(){if(AC){if(AC.state==='suspended')AC.resume();return}try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null}}
+function tone(f,d=.08,type='square',v=.04,slide=0){if(!AC||!snd)return;try{const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.linearRampToValueAtTime(Math.max(30,f+slide),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+function engineStart(){if(!AC||eng||!snd)return;try{const o=AC.createOscillator(),o2=AC.createOscillator(),f=AC.createBiquadFilter(),g=AC.createGain();o.type='sawtooth';o2.type='square';f.type='lowpass';f.frequency.value=500;g.gain.value=0;o.connect(f);o2.connect(f);f.connect(g);g.connect(AC.destination);o.start();o2.start();eng={o,o2,g,f}}catch(e){eng=null}}
+function engineSet(p,on){if(!AC)return;if(!eng){if(on)engineStart();return}const t=AC.currentTime,fr=44+p*140;eng.o.frequency.setTargetAtTime(fr,t,.06);eng.o2.frequency.setTargetAtTime(fr*.5,t,.06);eng.g.gain.setTargetAtTime(on&&snd?.03+p*.02:0,t,.1);eng.f.frequency.setTargetAtTime(360+p*900,t,.1)}
+
+let horn=null;
+function hornStop(){const h=horn;horn=null;if(!h||!AC)return;try{const t=AC.currentTime;h.g.gain.cancelScheduledValues(t);h.g.gain.setValueAtTime(h.g.gain.value,t);h.g.gain.linearRampToValueAtTime(0,t+.07);h.oscs.forEach(o=>o.stop(t+.12))}catch(e){}}
+function hornSet(on,kind){if(!on||!AC||!snd){if(horn)hornStop();return}
+ if(horn)return;try{const t=AC.currentTime,g=AC.createGain(),f=AC.createBiquadFilter(),ws=AC.createWaveShaper(),oscs=[],m=kind==='motor',fr=m?[466,587]:[392,494],cv=new Float32Array(256);
+  for(let i=0;i<256;i++)cv[i]=Math.tanh((i/128-1)*2.4);ws.curve=cv;f.type='bandpass';f.frequency.value=m?1500:1100;f.Q.value=.6;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(m?.14:.18,t+.025);
+  for(const fq of fr)for(const ty of ['sawtooth','square']){const o=AC.createOscillator(),og=AC.createGain();o.type=ty;o.frequency.value=fq*(ty==='square'?1:1.004);og.gain.value=ty==='square'?.35:.65;o.connect(og);og.connect(ws);o.start(t);oscs.push(o)}
+  ws.connect(f);f.connect(g);g.connect(AC.destination);horn={g,oscs}}catch(e){horn=null}}
+
+/* ---------- geçiş, bildirim ---------- */
+function fadeTo(cb,ms=480){const f=$('fade');f.style.opacity=1;FADEBUSY=true;setTimeout(()=>{try{cb&&cb()}catch(e){console.error(e)}setTimeout(()=>{f.style.opacity=0;FADEBUSY=false},60)},ms)}
+let FADEBUSY=false;
+function toast(s,col='#ffb23e'){const d=document.createElement('div');d.className='toast';d.textContent=s;d.style.color=col;const c=$('toasts');c.appendChild(d);while(c.children.length>4)c.removeChild(c.firstChild);setTimeout(()=>d.remove(),2700)}
+
+/* ---------- portre ---------- */
+const SK={Anne:'#e0b08c',Baba:'#d9a982',Hırt:'#d9a982',Haydar:'#e2b896',Zeki:'#d6a47c','Pıtır':'#e2b48e',Hatice:'#e0b08c',Nusret:'#d9a982',Hasan:'#c9946c',Ali:'#d9a982',Emine:'#e0b08c',Mesut:'#d9a982','Barış':'#e2b48e',Cano:'#d6a47c',Nedim:'#d9a982',Kemal:'#c9946c'};
+const SB={Anne:'#c9718f',Baba:'#5d7fc0',Hırt:'#e5a63d',Haydar:'#8a6f4f',Zeki:'#3f9d86','Pıtır':'#9a62c9',Hatice:'#c9a14a',Nusret:'#3b5fa8',Hasan:'#c76a3a',Ali:'#b04a3a',Emine:'#7aa84a',Mesut:'#c24a4a','Barış':'#4a9ac2',Cano:'#a04ac2',Nedim:'#5a5a66',Kemal:'#777'};
+function portrait(cv,who){const ctx=cv.getContext('2d'),s=cv.width,k=who.split(' ')[0],sk=SK[k]||'#d9a982',bg=SB[k]||'#556',x=0,y=0,TAUc=Math.PI*2;
+ ctx.clearRect(0,0,s,s);ctx.save();ctx.fillStyle=bg;ctx.fillRect(0,0,s,s);
+ const g=ctx.createLinearGradient(0,0,0,s);g.addColorStop(0,'rgba(255,255,255,.18)');g.addColorStop(1,'rgba(0,0,0,.35)');ctx.fillStyle=g;ctx.fillRect(0,0,s,s);
+ const cx=s/2,u=s/100;let cloth='#2a2d3a';if(k==='Hırt')cloth='#15161d';if(k==='Nusret')cloth='#1f3a6a';if(k==='Anne')cloth='#7a3b55';if(k==='Haydar')cloth='#4a3a2a';if(k==='Hasan')cloth='#2d4a6a';
+ ctx.fillStyle=cloth;ctx.beginPath();ctx.ellipse(cx,y+s+8*u,42*u,34*u,0,0,TAUc);ctx.fill();
+ if(k==='Hırt'){ctx.strokeStyle='#e5c75a';ctx.lineWidth=2.6*u;ctx.beginPath();ctx.arc(cx,y+80*u,15*u,.1,Math.PI-.1);ctx.stroke()}
+ ctx.fillStyle=sk;ctx.fillRect(cx-7*u,y+62*u,14*u,14*u);ctx.beginPath();ctx.ellipse(cx,y+44*u,21*u,25*u,0,0,TAUc);ctx.fill();
+ ctx.fillStyle='#17181f';ctx.beginPath();ctx.arc(cx-8*u,y+46*u,2.4*u,0,TAUc);ctx.arc(cx+8*u,y+46*u,2.4*u,0,TAUc);ctx.fill();ctx.fillStyle='rgba(120,50,40,.6)';ctx.fillRect(cx-5*u,y+58*u,10*u,2*u);
+ const hair=(c,t)=>{ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(cx,y+(t||26)*u,22*u,14*u,0,Math.PI,TAUc);ctx.fill()};
+ const hood=c=>{ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(cx,y+42*u,27*u,32*u,0,Math.PI*.95,Math.PI*2.05);ctx.fill();ctx.fillRect(cx-27*u,y+42*u,8*u,26*u);ctx.fillRect(cx+19*u,y+42*u,8*u,26*u)};
+ if(k==='Anne')hood('#a85070');else if(k==='Hatice')hood('#7a5a28');else if(k==='Emine')hood('#4d7a2e');
+ else if(k==='Baba'){hair('#8f8f96',30);ctx.fillStyle='#3a4a68';ctx.beginPath();ctx.ellipse(cx,y+27*u,23*u,9*u,0,Math.PI,TAUc);ctx.fill();ctx.fillRect(cx-25*u,y+26*u,50*u,5*u);ctx.fillStyle='#585860';ctx.fillRect(cx-10*u,y+56*u,20*u,4*u)}
+ else if(k==='Haydar'){ctx.fillStyle='#d9d9d9';ctx.fillRect(cx-22*u,y+38*u,6*u,10*u);ctx.fillRect(cx+16*u,y+38*u,6*u,10*u);ctx.strokeStyle='#222';ctx.lineWidth=1.8*u;ctx.strokeRect(cx-14*u,y+41*u,11*u,8*u);ctx.strokeRect(cx+3*u,y+41*u,11*u,8*u)}
+ else if(k==='Nusret'){ctx.fillStyle='#1c3566';ctx.beginPath();ctx.ellipse(cx,y+27*u,24*u,11*u,0,Math.PI,TAUc);ctx.fill();ctx.fillRect(cx-26*u,y+26*u,52*u,6*u);ctx.fillStyle='#e5c75a';ctx.fillRect(cx-4*u,y+17*u,8*u,7*u)}
+ else if(k==='Hasan'){hair('#303030',28);ctx.fillStyle='rgba(30,30,30,.55)';ctx.beginPath();ctx.ellipse(cx,y+56*u,17*u,10*u,0,0,Math.PI);ctx.fill();ctx.fillStyle='#c0392b';ctx.fillRect(cx-23*u,y+28*u,46*u,5*u)}
+ else if(k==='Cano'){hair('#e8e8e8',26);ctx.fillStyle='#111';ctx.fillRect(cx-16*u,y+42*u,32*u,7*u)}
+ else if(k==='Nedim'||k==='Kemal'){hair('#5a5a5a',28);ctx.fillStyle='rgba(20,20,20,.45)';ctx.fillRect(cx-13*u,y+54*u,26*u,6*u)}
+ else if(k==='Hırt')hair('#16161a',28);
+ else hair(k==='Zeki'?'#3a2a20':k==='Mesut'?'#1a1a1a':'#2a2a30',27);
+ ctx.restore()}
+
+/* ---------- diyalog ve menü (DOM) ---------- */
+const UI={q:[],cur:null,done:null,sel:0,tw:0,menu:null,optsShown:false};
+const uiOn=()=>!!(UI.cur||UI.menu);
+function say(steps,done){UI.q=steps.slice();UI.done=done||null;UI.menu=null;renderMenu();nextStep()}
+function nextStep(){
+ while(UI.q.length){let s=UI.q.shift();
+  if(typeof s==='function'){const r=s();if(Array.isArray(r))UI.q.unshift(...r);if(UI.menu||UI.cur)return;continue}
+  if(Array.isArray(s))s={who:s[0],text:s[1]};
+  UI.cur={who:s.who||'',text:s.text,opts:s.opts||null};UI.tw=0;UI.sel=0;UI.optsShown=false;showDlg();tone(540,.04,'square',.025);return}
+ UI.cur=null;showDlg();const d=UI.done;UI.done=null;if(d)d()}
+function showDlg(){const d=$('dlg'),c=UI.cur;game.classList.toggle('ui-open',uiOn());if(!c){d.hidden=true;return}d.hidden=false;
+ $('dWho').textContent=c.who||'';$('dText').textContent='';$('dOpts').innerHTML='';$('dNext').style.display='none';
+ const pc=$('dPort');pc.style.display=c.who?'block':'none';if(c.who)portrait(pc,c.who);$('dText').style.fontStyle=c.who?'normal':'italic'}
+function showOpts(){const c=UI.cur;UI.optsShown=true;const box=$('dOpts');box.innerHTML='';
+ if(c.opts){c.opts.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.className='op'+(i===UI.sel?' sel':'');b.textContent=o.t;b.onclick=e=>{e.stopPropagation();UI.sel=i;choose(i)};box.appendChild(b)})}else $('dNext').style.display='block'}
+function choose(i){const o=UI.cur.opts[i];UI.cur=null;tone(700,.05,'square',.04);const r=o.go&&o.go();if(Array.isArray(r))UI.q.unshift(...r);if(!UI.cur&&!UI.menu)nextStep();else showDlg()}
+function openMenu(title,items,opt={}){UI.cur=null;showDlg();UI.menu={title,items,opt};UI.sel=0;renderMenu();game.classList.add('ui-open')}
+const mItems=()=>{const m=UI.menu;return typeof m.items==='function'?m.items():m.items};
+function renderMenu(){const m=$('menu');if(!UI.menu){m.hidden=true;game.classList.toggle('ui-open',uiOn());return}m.hidden=false;
+ $('mt').textContent=UI.menu.title;$('mi').textContent=UI.menu.opt.info?UI.menu.opt.info():'';
+ const its=mItems(),l=$('ml');if(UI.sel>=its.length)UI.sel=its.length-1;l.innerHTML='';
+ its.forEach((it,i)=>{const b=document.createElement('button');b.type='button';b.className='mi'+(i===UI.sel?' sel':'');b.disabled=!!it.dis;
+  b.innerHTML='<span><b></b><small></small></span><em></em>';b.querySelector('b').textContent=it.t;b.querySelector('small').textContent=it.sub||'';b.querySelector('small').style.display=it.sub?'block':'none';b.querySelector('em').textContent=it.r||'';
+  b.onclick=()=>{UI.sel=i;menuPick(i)};l.appendChild(b)});
+ $('mx').style.display=UI.menu.opt.cancel===false?'none':'block'}
+function closeMenu(){UI.menu=null;renderMenu();if(UI.q.length||UI.done)nextStep()}
+function menuPick(i){const it=mItems()[i];if(!it)return;if(it.dis){tone(150,.1,'sawtooth',.04);return}
+ tone(700,.05,'square',.04);if(!it.stay)UI.menu=null;const r=it.go&&it.go();
+ if(it.stay){if(UI.menu)renderMenu();return}
+ if(Array.isArray(r))UI.q.unshift(...r);
+ if(!UI.cur&&!UI.menu&&(UI.q.length||UI.done))nextStep();else if(!UI.menu)renderMenu();else renderMenu();game.classList.toggle('ui-open',uiOn())}
+$('mx').onclick=()=>closeMenu();
+$('dlg').addEventListener('pointerdown',()=>{if(!UI.cur)return;if(UI.tw<UI.cur.text.length){UI.tw=1e9;return}if(!UI.cur.opts)nextStep()});
+function updUI(dt){
+ if(UI.cur){const c=UI.cur,len=c.text.length;
+  if(UI.tw<len){UI.tw=Math.min(len,UI.tw+dt*75);$('dText').textContent=c.text.slice(0,Math.floor(UI.tw));if(hit.a)UI.tw=len;if(UI.tw>=len){$('dText').textContent=c.text;showOpts()}return}
+  if(!UI.optsShown){$('dText').textContent=c.text;showOpts()}
+  if(c.opts){const n=c.opts.length,old=UI.sel;if(hit.u)UI.sel=(UI.sel+n-1)%n;if(hit.d)UI.sel=(UI.sel+1)%n;if(old!==UI.sel){[...$('dOpts').children].forEach((b,i)=>b.classList.toggle('sel',i===UI.sel));tone(400,.03)}if(hit.a)choose(UI.sel)}
+  else if(hit.a)nextStep()}
+ else if(UI.menu){const it=mItems(),n=it.length,old=UI.sel;if(hit.u)UI.sel=(UI.sel+n-1)%n;if(hit.d)UI.sel=(UI.sel+1)%n;
+  if(old!==UI.sel){[...$('ml').children].forEach((b,i)=>b.classList.toggle('sel',i===UI.sel));tone(400,.03);const el=$('ml').children[UI.sel];if(el&&el.scrollIntoView)el.scrollIntoView({block:'nearest'})}
+  if(hit.a)menuPick(UI.sel);if(hit.x&&UI.menu&&UI.menu.opt.cancel!==false)closeMenu()}}
+
+/* ================= 3D DÜNYA ================= */
+const PIT=140,NR=6,MAXC=700,RHW=7,RC=[0,140,280,420,560,700];
+var RFT=[],SKYM=null,SKYDOME=null;
+function gY(x,z){const i=Math.floor(x/PIT),j=Math.floor(z/PIT);if(i<0||j<0||i>4||j>4)return 0;const lx=x-i*PIT,lz=z-j*PIT;return(lx>RHW&&lx<PIT-RHW&&lz>RHW&&lz<PIT-RHW)?.34:0}
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.domElement.id='c3d';game.insertBefore(renderer.domElement,game.firstChild);
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(62,16/9,.3,720);
+function resize(){const w=game.clientWidth||800,h=game.clientHeight||400;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();if(typeof postSize==='function')postSize()}
+if(window.ResizeObserver)new ResizeObserver(resize).observe(game);addEventListener('resize',resize);resize();
+scene.background=new THREE.Color(0x070a1a);scene.fog=new THREE.Fog(0x070a1a,45,300);
+const hemi=new THREE.HemisphereLight(0xbcd0ff,0x1a2030,.5),sun=new THREE.DirectionalLight(0xfff2d6,.6);sun.position.set(120,220,80);
+const head=new THREE.SpotLight(0xfff0c8,0,70,.55,.6,1.2),headT=new THREE.Object3D();
+scene.add(hemi,sun,head,headT,sun.target);head.target=headT;sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);{const sc=sun.shadow.camera;sc.left=sc.bottom=-55;sc.right=sc.top=55;sc.near=20;sc.far=400;sun.shadow.bias=-.0006}
+
+const rgb=h=>{const n=typeof h==='string'?parseInt(h.slice(1),16):h;return[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255]};
+function ctex(w,h,draw,rep){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);if(rep)t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t}
+function nmap(w,h,draw,str){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');draw(g,w,h);const src=g.getImageData(0,0,w,h).data,out=g.createImageData(w,h),H=(x,y)=>src[(((y+h)%h)*w+((x+w)%w))*4]/255;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const dx=(H(x+1,y)-H(x-1,y))*str,dy=(H(x,y+1)-H(x,y-1))*str,l=Math.hypot(dx,dy,1),k=(y*w+x)*4;out.data[k]=(-dx/l*.5+.5)*255;out.data[k+1]=(dy/l*.5+.5)*255;out.data[k+2]=(1/l*.5+.5)*255;out.data[k+3]=255}
+ g.putImageData(out,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t}
+function bakeAO(G,y0,h,min){const p=G.attributes.position,c=G.attributes.color;for(let i=0;i<p.count;i++){const k=min+(1-min)*Math.min(1,Math.max(0,(p.getY(i)-y0)/h));c.setXYZ(i,c.getX(i)*k,c.getY(i)*k,c.getZ(i)*k)}c.needsUpdate=true;return G}
+function merge(parts){let vc=0,ic=0;for(const p of parts){const n=p.g.attributes.position.count;vc+=n;ic+=p.g.index?p.g.index.count:n}
+ const pos=new Float32Array(vc*3),nor=new Float32Array(vc*3),uv=new Float32Array(vc*2),col=new Float32Array(vc*3),idx=new(vc>65000?Uint32Array:Uint16Array)(ic);let vo=0,io=0;
+ for(const p of parts){const g=p.g,n=g.attributes.position.count;pos.set(g.attributes.position.array,vo*3);nor.set(g.attributes.normal.array,vo*3);if(g.attributes.uv)uv.set(g.attributes.uv.array,vo*2);
+  const c=p.c||[1,1,1];for(let i=0;i<n;i++){col[(vo+i)*3]=c[0];col[(vo+i)*3+1]=c[1];col[(vo+i)*3+2]=c[2]}
+  if(g.index){const a=g.index.array;for(let i=0;i<a.length;i++)idx[io+i]=a[i]+vo;io+=a.length}else{for(let i=0;i<n;i++)idx[io+i]=vo+i;io+=n}vo+=n;g.dispose&&g.dispose()}
+ const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(pos,3));G.setAttribute('normal',new THREE.BufferAttribute(nor,3));G.setAttribute('uv',new THREE.BufferAttribute(uv,2));G.setAttribute('color',new THREE.BufferAttribute(col,3));G.setIndex(new THREE.BufferAttribute(idx,1));return G}
+const box=(w,h,d,x,y,z,c)=>{const g=new THREE.BoxGeometry(w,h,d);g.translate(x,y,z);return{g,c}};
+
+/* ---- çarpışma ızgarası ---- */
+const GRID=new Map(),CELL=40,BLD=[];
+function addSolid(x1,x2,z1,z2){const s={x1,x2,z1,z2};for(let a=Math.floor(x1/CELL);a<=Math.floor(x2/CELL);a++)for(let b=Math.floor(z1/CELL);b<=Math.floor(z2/CELL);b++){const k=a+','+b;let l=GRID.get(k);if(!l){l=[];GRID.set(k,l)}l.push(s)}return s}
+function solidsNear(x,z){return GRID.get(Math.floor(x/CELL)+','+Math.floor(z/CELL))||[]}
+const hitsBld=(x1,x2,z1,z2,m=0)=>BLD.some(b=>x1<b.x2+m&&x2>b.x1-m&&z1<b.z2+m&&z2>b.z1-m);
+
+/* ---- dokular ---- */
+const winTex=(()=>{const R=rng(7),lit=[],LC=['#ffcf7a','#ffe3a8','#ffd37a','#ffb860','#bfe0ff','#9fd0ff','#fff2d0'];for(let i=0;i<16;i++)lit.push(R()<.42?(R()<.2?'#6a8fe0':LC[Math.floor(R()*LC.length)]):null);
+ const CUR=['#b04a4a','#d0c080','#4a7a6a','#8a6ab0'];
+ const cell=(g,i,emi)=>{const cx=(i%4)*64,cy=Math.floor(i/4)*64,bal=(i%4===0||i===7||i===10),shut=(i===2||i===9||i===13),ac=(i===5||i===14||i===3);
+  const gx=cx+14,gy=cy+(bal?5:13),gw=36,gh=bal?44:36;
+  if(emi){if(lit[i]){g.fillStyle=lit[i];g.fillRect(gx+2,gy+2,gw-4,gh-4)}return}
+  g.fillStyle='#2b3652';g.fillRect(gx,gy,gw,gh);g.fillStyle='rgba(255,255,255,.16)';g.fillRect(gx,gy,gw,8);g.fillStyle='rgba(160,200,255,.12)';g.beginPath();g.moveTo(gx,gy+gh);g.lineTo(gx+gw*.55,gy);g.lineTo(gx+gw*.8,gy);g.lineTo(gx+gw*.2,gy+gh);g.fill();
+  g.strokeStyle='#d8d4c8';g.lineWidth=3;g.strokeRect(gx,gy,gw,gh);g.fillStyle='#d8d4c8';g.fillRect(gx+gw/2-1,gy,2,gh);if(!bal){g.fillStyle='#cfcabd';g.fillRect(cx+10,cy+51,44,5);g.fillStyle='rgba(0,0,0,.25)';g.fillRect(cx+10,cy+56,44,2)}
+  if(i%3===1){g.fillStyle=CUR[i%4];g.fillRect(gx+2,gy+2,9,gh-4);g.fillRect(gx+gw-11,gy+2,9,gh-4)}
+  if(bal){g.fillStyle='#3a3d44';g.fillRect(cx+6,cy+50,52,4);g.strokeStyle='#2a2c32';g.lineWidth=2;for(let k=0;k<9;k++){g.beginPath();g.moveTo(cx+9+k*5.5,cy+50);g.lineTo(cx+9+k*5.5,cy+60);g.stroke()}g.fillStyle='rgba(0,0,0,.28)';g.fillRect(cx+6,cy+60,52,3)}
+  if(shut){g.fillStyle='#6a5a44';g.fillRect(cx+4,gy,10,gh);g.fillRect(cx+50,gy,10,gh);g.fillStyle='rgba(0,0,0,.3)';for(let k=0;k<gh;k+=4){g.fillRect(cx+4,gy+k,10,1);g.fillRect(cx+50,gy+k,10,1)}}
+  if(ac){g.fillStyle='#b8bcc2';g.fillRect(cx+40,cy+44,16,11);g.fillStyle='#8a8e96';g.fillRect(cx+42,cy+47,12,2);g.fillRect(cx+42,cy+51,12,2)}};
+ return{map:ctex(256,256,(g)=>{g.fillStyle='#e0dcd2';g.fillRect(0,0,256,256);g.fillStyle='rgba(0,0,0,.05)';for(let y=0;y<256;y+=8)g.fillRect(0,y,256,1);for(let k=0;k<260;k++){g.fillStyle=`rgba(${R()<.5?'90,80,60':'255,255,255'},${.03+R()*.05})`;g.fillRect(R()*256,R()*256,3+R()*10,2+R()*6)}for(let i=0;i<16;i++)cell(g,i,false)},true),emi:ctex(256,256,(g)=>{g.fillStyle='#000';g.fillRect(0,0,256,256);for(let i=0;i<16;i++)cell(g,i,true)},true)}})();
+const bldN=nmap(256,256,(g,W,H)=>{g.fillStyle='#8c8c8c';g.fillRect(0,0,W,H);const R=rng(9);for(let i=0;i<1400;i++){const v=Math.floor(110+R()*70);g.fillStyle=`rgb(${v},${v},${v})`;g.fillRect(R()*W,R()*H,2+R()*3,1+R()*2)}
+ g.fillStyle='#777';for(let y=0;y<H;y+=8)g.fillRect(0,y,W,1);for(let i=0;i<16;i++){const cx=(i%4)*64,cy=Math.floor(i/4)*64;g.fillStyle='#3a3a3a';g.fillRect(cx+14,cy+13,36,36);g.strokeStyle='#d0d0d0';g.lineWidth=3;g.strokeRect(cx+12,cy+11,40,40);g.fillStyle='#a8a8a8';g.fillRect(cx+12,cy+51,40,3)}},2.2);
+const bldMat=new THREE.MeshStandardMaterial({map:winTex.map,emissive:0xffffff,emissiveMap:winTex.emi,emissiveIntensity:0,vertexColors:true,roughness:.86,metalness:.03,normalMap:bldN,normalScale:new THREE.Vector2(.8,.8)});
+const ASPHN=nmap(128,128,(g,W,H)=>{g.fillStyle='#808080';g.fillRect(0,0,W,H);const R=rng(21);for(let i=0;i<2600;i++){const v=Math.floor(80+R()*110);g.fillStyle=`rgb(${v},${v},${v})`;g.fillRect(R()*W,R()*H,1+R()*2,1+R()*2)}},2.4);
+const roadTex=ctex(128,128,(g)=>{g.fillStyle='#2a2c33';g.fillRect(0,0,128,128);const R=rng(3);for(let i=0;i<500;i++){g.fillStyle=`rgba(${R()<.5?'255,255,255':'0,0,0'},${.03+R()*.05})`;g.fillRect(R()*128,R()*128,2,2)}g.fillStyle='rgba(235,235,225,.75)';g.fillRect(6,0,3,128);g.fillRect(119,0,3,128);g.fillStyle='#e8c040';g.fillRect(61,0,3,52);g.fillRect(66,0,3,52)},true);
+roadTex.repeat.set(1,(MAXC+40)/16);ASPHN.repeat.copy(roadTex.repeat);
+const asphTex=ctex(64,64,(g)=>{g.fillStyle='#2a2c33';g.fillRect(0,0,64,64);const R=rng(5);for(let i=0;i<200;i++){g.fillStyle=`rgba(255,255,255,${.03+R()*.04})`;g.fillRect(R()*64,R()*64,2,2)}},true);
+const glowTex=ctex(64,64,(g)=>{const gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.35,'rgba(255,255,255,.35)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64)});
+
+/* ---- yer ve yollar ---- */
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(3000,3000).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:0x1d2c20,roughness:1}));ground.position.y=-.05;ground.receiveShadow=true;scene.add(ground);
+for(const c of RC){const g=new THREE.PlaneGeometry(RHW*2,MAXC+40).rotateX(-Math.PI/2),m=new THREE.MeshStandardMaterial({map:roadTex,normalMap:ASPHN,normalScale:new THREE.Vector2(.7,.7),roughness:.5,metalness:.08});
+ const v=new THREE.Mesh(g,m);v.position.set(c,.03,MAXC/2);scene.add(v);const h=new THREE.Mesh(g,m);h.rotation.y=Math.PI/2;h.position.set(MAXC/2,.03,c);h.position.y=.032;scene.add(h)}
+{const parts=[];for(const a of RC)for(const b of RC){const g=new THREE.PlaneGeometry(RHW*2,RHW*2).rotateX(-Math.PI/2);g.translate(a,.06,b);parts.push({g})}const G=merge(parts);scene.add(new THREE.Mesh(G,new THREE.MeshStandardMaterial({map:asphTex,vertexColors:true,normalMap:ASPHN,roughness:.5,metalness:.08})))}
+{const parts=[];for(let i=0;i<NR-1;i++)for(let j=0;j<NR-1;j++)parts.push(box(PIT-RHW*2,.34,PIT-RHW*2,RC[i]+PIT/2,.17,RC[j]+PIT/2,[.3,.32,.37]));scene.add(new THREE.Mesh(merge(parts),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.92})))}
+
+/* ---- yer işaretleri ---- */
+const LM=[
+ {id:'ev',n:'Ev · Gül Apt.',axis:'v',c:140,s:210,side:1,w:26,d:36,h:30,col:'#9a8f7e',sign:'GÜL APT. · EV',ic:'E',mc:'#ffb23e'},
+ {id:'bakkal',n:'Hatice Teyze Bakkal',axis:'v',c:280,s:70,side:-1,w:24,d:34,h:14,col:'#b0a58f',sign:'BAKKAL',ic:'B',mc:'#ffb23e'},
+ {id:'cay',n:'Yeşilçam Çay Ocağı',axis:'v',c:280,s:350,side:-1,w:26,d:40,h:14,col:'#8aa58a',sign:'YEŞİLÇAM ÇAY OCAĞI',ic:'Ç',mc:'#ffb23e'},
+ {id:'haydar',n:'Haydar Bey',axis:'h',c:420,s:70,side:-1,w:36,d:26,h:26,col:'#9a8470',sign:'HAYDAR APT.',ic:'H',mc:'#e8e8e8'},
+ {id:'karakol',n:'Karakol',axis:'h',c:280,s:490,side:1,w:40,d:26,h:18,col:'#8aa0c8',sign:'KARAKOL',ic:'K',mc:'#4a8aff'},
+ {id:'doner',n:'Ali Döner (kurye)',axis:'h',c:140,s:350,side:1,w:34,d:24,h:12,col:'#c0a070',sign:'ALİ DÖNER',ic:'D',mc:'#ff8a3a'},
+ {id:'garaj',n:'Usta Hasan Oto',axis:'v',c:560,s:210,side:1,w:30,d:44,h:14,col:'#8a98a8',sign:'USTA HASAN OTO',ic:'G',mc:'#35b5a3'},
+ {id:'pazar',n:'Pazar · Emine',axis:'v',c:420,s:490,side:1,w:28,d:40,h:10,col:'#c8905a',sign:'PAZAR',ic:'P',mc:'#7aa84a'},
+ {id:'market',n:'Güven Market',axis:'v',c:420,s:210,side:-1,w:28,d:40,h:12,col:'#a8bca4',sign:'GÜVEN MARKET',ic:'M',mc:'#ffb23e'},
+ {id:'benzin',n:'Petrol · Benzinlik',axis:'h',c:420,s:350,side:1,w:36,d:26,h:8,col:'#c9c9cf',sign:'PETROL',ic:'P',mc:'#ff5a3a'},
+ {id:'kahve',n:'Kıraathane',axis:'h',c:140,s:70,side:1,w:30,d:24,h:12,col:'#a08a74',sign:'KIRAATHANE',ic:'K',mc:'#ffb23e'},
+ {id:'pet',n:'Pati Pet Shop',axis:'v',c:280,s:210,side:1,w:26,d:36,h:12,col:'#c7a8d4',sign:'PATİ PET SHOP',ic:'E',mc:'#ff8ad0'},
+ {id:'hastane',n:'Şehir Hastanesi',axis:'h',c:560,s:350,side:-1,w:44,d:30,h:22,col:'#e6eaee',sign:'HASTANE',ic:'+',mc:'#ff4a4a'},
+ {id:'kopru',n:'Köprü Altı (yarış)',axis:'h',c:700,s:350,side:0,w:0,d:0,h:0,col:'#444',sign:'',ic:'Y',mc:'#e2452d',vx:700,vz:350}];
+LM.forEach(l=>{if(l.id==='kopru'){l.x=700;l.z=350;return}
+ if(l.axis==='v'){l.x=l.c;l.z=l.s;l.bx=l.c+l.side*(RHW+1.5+l.w/2);l.bz=l.s}else{l.x=l.s;l.z=l.c;l.bx=l.s;l.bz=l.c+l.side*(RHW+1.5+l.d/2)}
+ l.b={x1:l.bx-l.w/2,x2:l.bx+l.w/2,z1:l.bz-l.d/2,z2:l.bz+l.d/2};BLD.push(l.b)});
+function signMesh(text,w,h){const t=ctex(512,Math.round(512*h/w),(g,W,H)=>{g.fillStyle='#14161e';g.fillRect(0,0,W,H);g.strokeStyle='#ffb23e';g.lineWidth=7;g.strokeRect(9,9,W-18,H-18);g.fillStyle='#ffd37a';let fs=Math.round(H*.5);g.font='700 '+fs+'px Oswald,Impact,sans-serif';while(g.measureText(text).width>W-40&&fs>14){fs-=3;g.font='700 '+fs+'px Oswald,Impact,sans-serif'}g.textAlign='center';g.textBaseline='middle';g.fillText(text,W/2,H/2+3)});return new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t}))}
+
+/* ---- şehir blokları ---- */
+function bPart(w,h,d,cx,cz,col){const g=new THREE.BoxGeometry(w,h,d),uv=g.attributes.uv.array,T=12;
+ for(let f=0;f<6;f++)for(let v=0;v<4;v++){const k=(f*4+v)*2;if(f<2){uv[k]*=d/T;uv[k+1]*=h/T}else if(f<4){uv[k]=.03;uv[k+1]=.03}else{uv[k]*=w/T;uv[k+1]*=h/T}}
+ g.translate(cx,h/2+.34,cz);return{g,c:col}}
+const fb=(w,h,d,x,y,z,c)=>{const o=box(w,h,d,x,y,z,c),uv=o.g.attributes.uv.array;for(let i=0;i<uv.length;i++)uv[i]=.03;return o};
+{const R=rng(2024),parts=[],pal=[[.78,.72,.66],[.7,.74,.8],[.82,.74,.62],[.66,.72,.78],[.8,.66,.6],[.74,.78,.7]];
+ for(const l of LM){if(!l.b)continue;parts.push(bPart(l.w,l.h,l.d,l.bx,l.bz,rgb(l.col)));addSolid(l.b.x1,l.b.x2,l.b.z1,l.b.z2);
+  const sg=signMesh(l.sign,Math.min(15,l.sign.length*1.25+4),2.6);const sy=Math.min(l.h-2,6.2);
+  if(l.axis==='v'){sg.position.set(l.c+l.side*(RHW+1.5)-l.side*.12,sy,l.s);sg.rotation.y=l.side>0?-Math.PI/2:Math.PI/2}else{sg.position.set(l.s,sy,l.c+l.side*(RHW+1.5)-l.side*.12);sg.rotation.y=l.side>0?Math.PI:0}scene.add(sg)}
+ for(let i=0;i<NR-1;i++)for(let j=0;j<NR-1;j++){const x0=RC[i]+RHW+3,z0=RC[j]+RHW+3,lw=(PIT-RHW*2-6)/2;
+  if(i===2&&j===2)continue;
+  for(let a=0;a<2;a++)for(let b=0;b<2;b++){if(R()<.07)continue;const w=lw-rnd(4,11),d=lw-rnd(4,11),cx=x0+lw*(a+.5)+rnd(-2,2),cz=z0+lw*(b+.5)+rnd(-2,2);
+   if(hitsBld(cx-w/2,cx+w/2,cz-d/2,cz+d/2,2))continue;
+   const h=R()<.14?rnd(55,80):rnd(14,46),bc=pal[Math.floor(R()*pal.length)];parts.push(bPart(w,h,d,cx,cz,bc));parts.push(fb(w+.8,.7,d+.8,cx,h+.34+.35,cz,[.88,.86,.82]),fb(w+.5,1.3,d+.5,cx,.34+.65,cz,[bc[0]*.62,bc[1]*.62,bc[2]*.62]),fb(w-1.2,.9,d-1.2,cx,h+.34+1.1,cz,[bc[0]*.8,bc[1]*.8,bc[2]*.8]));RFT.push({cx,cz,w,d,h});const s=addSolid(cx-w/2,cx+w/2,cz-d/2,cz+d/2);BLD.push({x1:cx-w/2,x2:cx+w/2,z1:cz-d/2,z2:cz+d/2})}}
+ {const G=merge(parts);bakeAO(G,.34,11,.6);scene.add(new THREE.Mesh(G,bldMat))}}
+// halı saha (orta blok)
+{const t=ctex(256,180,(g,W,H)=>{g.fillStyle='#2f7a45';g.fillRect(0,0,W,H);for(let i=0;i<8;i+=2){g.fillStyle='rgba(0,0,0,.1)';g.fillRect(i*W/8,0,W/8,H)}g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=3;g.strokeRect(6,6,W-12,H-12);g.beginPath();g.moveTo(W/2,6);g.lineTo(W/2,H-6);g.stroke();g.beginPath();g.arc(W/2,H/2,24,0,Math.PI*2);g.stroke();g.strokeRect(6,H/2-34,34,68);g.strokeRect(W-40,H/2-34,34,68)});
+ const p=new THREE.Mesh(new THREE.PlaneGeometry(88,62).rotateX(-Math.PI/2),new THREE.MeshLambertMaterial({map:t}));p.position.set(350,.36,350);scene.add(p);
+ for(const gx of [350-44,350+44]){const gp=[box(.3,3,.3,gx,1.9,350-4,[.9,.9,.9]),box(.3,3,.3,gx,1.9,350+4,[.9,.9,.9]),box(.3,.3,8.3,gx,3.4,350,[.9,.9,.9])];scene.add(new THREE.Mesh(merge(gp),new THREE.MeshLambertMaterial({vertexColors:true})))}}
+// köprü altı
+{const parts=[box(150,2.6,26,700,8.6,350,[.36,.37,.42]),box(150,.9,2,700,10.4,338,[.5,.5,.55]),box(150,.9,2,700,10.4,362,[.5,.5,.55])];
+ for(const px of [676,688,712,724,640,760]){parts.push(box(3,8,22,px,4.3,350,[.42,.43,.48]));addSolid(px-1.5,px+1.5,339,361)}
+ scene.add(new THREE.Mesh(merge(parts),new THREE.MeshLambertMaterial({vertexColors:true})));
+ const gt=ctex(256,64,(g,W,H)=>{g.fillStyle='#1a1b22';g.fillRect(0,0,W,H);g.fillStyle='#ffb23e';g.font='700 38px Oswald,Impact,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('KÖPRÜ ALTI',W/2,H/2)});
+ const gs=new THREE.Mesh(new THREE.PlaneGeometry(14,3.5),new THREE.MeshBasicMaterial({map:gt}));gs.position.set(692,6.2,350);gs.rotation.y=Math.PI/2;scene.add(gs);
+ const neon=new THREE.Mesh(new THREE.BoxGeometry(.3,.3,24),new THREE.MeshBasicMaterial({color:0xff8a2a}));neon.position.set(700,7.2,350);scene.add(neon)}
+
+/* ---- ağaç, lamba, orman ---- */
+const lampPts=[];
+{const R=rng(11),tp=[],lp=[];
+ const tree=(x,z,s)=>{const g=[box(.5,3,.5,x,1.8,z,[.3,.2,.12])];const c1=new THREE.ConeGeometry(2.3*s,4.5*s,7);c1.translate(x,5.2*s,z);const c2=new THREE.ConeGeometry(1.7*s,3.5*s,7);c2.translate(x,7.6*s,z);const gc=R()<.5?[.13,.34,.2]:[.18,.4,.2];tp.push(g[0],{g:c1,c:gc},{g:c2,c:gc.map(v=>v*1.2)})};
+ for(const c of RC)for(let s=-20;s<MAXC+30;s+=36){if(Math.abs(((s%PIT)+PIT)%PIT)<14||Math.abs(((s%PIT)+PIT)%PIT-PIT)<14)continue;
+  for(const sd of [-1,1]){if(R()<.35)continue;
+   const o=10.8*sd;for(const [x,z] of [[c+o,s],[s,c+o]]){if(hitsBld(x-1.5,x+1.5,z-1.5,z+1.5,0.5))continue;if(x<-15||z<-15||x>715||z>715)continue;tree(x,z,rnd(.8,1.1));addSolid(x-.6,x+.6,z-.6,z+.6)}}}
+ for(let i=0;i<260;i++){const a=R()*Math.PI*2,r=rnd(30,120),cx=350,cz=350,rad=Math.max(Math.abs(Math.cos(a)),Math.abs(Math.sin(a)));const d=(380/rad)+r;tree(cx+Math.cos(a)*d,cz+Math.sin(a)*d,rnd(1.2,2))}
+ for(const c of RC)for(let s=10;s<MAXC;s+=45){const m=((s%PIT)+PIT)%PIT;if(m<12||m>PIT-12)continue;const side=(Math.floor(s/45)%2)?1:-1;for(const [x,z] of [[c+7.8*side,s],[s,c+7.8*side]]){lp.push(box(.25,7,.25,x,3.8,z,[.08,.08,.1]),box(1.3,.2,.25,x-(side>0?.6:-.6)*(x===c+7.8*side?1:0),7.3,z,[.08,.08,.1]));lampPts.push(x,7.2,z);addSolid(x-.35,x+.35,z-.35,z+.35)}}
+ scene.add(new THREE.Mesh(merge(tp),new THREE.MeshLambertMaterial({vertexColors:true})));scene.add(new THREE.Mesh(merge(lp),new THREE.MeshLambertMaterial({vertexColors:true})))}
+const lampGeo=new THREE.BufferGeometry();lampGeo.setAttribute('position',new THREE.Float32BufferAttribute(lampPts,3));
+const lampMat=new THREE.PointsMaterial({size:11,map:glowTex,color:0xffc878,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0});scene.add(new THREE.Points(lampGeo,lampMat));
+const starPos=[];{const R=rng(31);for(let i=0;i<260;i++){const a=R()*Math.PI*2,e=R()*1.2+.1,r=450;starPos.push(Math.cos(a)*Math.cos(e)*r,Math.sin(e)*r,Math.sin(a)*Math.cos(e)*r)}}
+const starGeo=new THREE.BufferGeometry();starGeo.setAttribute('position',new THREE.Float32BufferAttribute(starPos,3));
+const starMat=new THREE.PointsMaterial({size:2.4,color:0xffffff,sizeAttenuation:false,transparent:true,fog:false,opacity:1,depthWrite:false}),stars=new THREE.Points(starGeo,starMat);scene.add(stars);
+const moon=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0xdde4ff,transparent:true,depthWrite:false,fog:false}));moon.scale.set(60,60,1);moon.position.set(250,330,-250);scene.add(moon);
+
+/* ---- araç ve yaya modelleri ---- */
+const CARMAT=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.4,metalness:.38,envMapIntensity:.9}),HUMMAT=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.82,metalness:0}),HEADMAT=new THREE.MeshBasicMaterial({color:0xfff2c0});
+function mkEnv(){const sz=64,mk=(a,b)=>{const c=document.createElement('canvas');c.width=c.height=sz;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,0,sz);gr.addColorStop(0,a);gr.addColorStop(1,b);g.fillStyle=gr;g.fillRect(0,0,sz,sz);return c},sd=mk('#5d86c0','#d8c6a8'),up=mk('#3b63a8','#3b63a8'),dn=mk('#26262a','#26262a'),t=new THREE.CubeTexture([sd,sd,up,dn,sd,sd]);t.needsUpdate=true;return t}
+const ENVT=mkEnv();CARMAT.envMap=ENVT;bldMat.envMap=ENVT;bldMat.envMapIntensity=.28;
+const SHADOWG=new THREE.CircleGeometry(2.6,16).rotateX(-Math.PI/2),SHADOWM=new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.38,depthWrite:false});
+const rbox=(w,h,d,x,y,z,c,rx,ry,rz)=>{const g=new THREE.BoxGeometry(w,h,d);if(rx)g.rotateX(rx);if(ry)g.rotateY(ry);if(rz)g.rotateZ(rz);g.translate(x,y,z);return{g,c}};
+const cyl=(r1,r2,h,seg,x,y,z,c,axis)=>{const g=new THREE.CylinderGeometry(r1,r2,h,seg);if(axis==='x')g.rotateZ(Math.PI/2);else if(axis==='z')g.rotateX(Math.PI/2);g.translate(x,y,z);return{g,c}};
+const ball=(r,x,y,z,c)=>{const g=new THREE.SphereGeometry(r,8,6);g.translate(x,y,z);return{g,c}};
+function loft(S,c,K){K=K||3;const ring=S.map(q=>{const r=Math.max(.01,Math.min(q.r,q.w-.01,(q.y1-q.y0)/2-.005)),pts=[],cs=[[q.w-r,q.y1-r,0],[-(q.w-r),q.y1-r,Math.PI/2],[-(q.w-r),q.y0+r,Math.PI],[q.w-r,q.y0+r,Math.PI*1.5]];for(const [cx,cy,a0] of cs)for(let k=0;k<K;k++){const a=a0+k/K*Math.PI/2;pts.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}return pts}),N=ring[0].length,pos=[],idx=[];
+ S.forEach((q,i)=>{for(const p of ring[i])pos.push(p[0],p[1],q.z)});
+ for(let i=0;i<S.length-1;i++)for(let j=0;j<N;j++){const a=i*N+j,b=i*N+(j+1)%N,cc=(i+1)*N+j,d=(i+1)*N+(j+1)%N;idx.push(a,b,cc,b,d,cc)}
+ for(const e of [0,S.length-1]){const q=S[e],base=pos.length/3,my=(q.y0+q.y1)/2;pos.push(0,my,q.z);for(const p of ring[e])pos.push(p[0],p[1],q.z);for(let j=0;j<N;j++){const u=base+1+j,v=base+1+(j+1)%N;if(e)idx.push(base,u,v);else idx.push(base,v,u)}}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return{g,c}}
+function carGeom(o){const p=[],c=rgb(o.col),dk=[.05,.05,.07],gl=[.09,.14,.24],ch=[.74,.76,.8],van=o.kind==='van',low=o.kind==='low',rd=[.5,.06,.05],pl=[.95,.95,.88],lm=[1,.95,.75];
+ const hy=low?.9:.98;
+ p.push(loft([{z:-2.16,y0:.46,y1:.9,w:.78,r:.2},{z:-1.98,y0:.34,y1:hy-.03,w:.88,r:.24},{z:-1.2,y0:.3,y1:hy+.02,w:.93,r:.22},{z:.7,y0:.3,y1:hy,w:.93,r:.22},{z:1.5,y0:.3,y1:hy-.12,w:.91,r:.22},{z:2.0,y0:.34,y1:hy-.27,w:.86,r:.2},{z:2.17,y0:.44,y1:hy-.4,w:.78,r:.18}],c,3));
+ p.push(box(1.5,.12,4.0,0,.3,0,dk));
+ if(van){p.push(box(1.74,1.05,3.0,0,1.5,-.5,c),box(1.78,.46,3.04,0,1.65,-.5,gl),rbox(1.6,.6,.06,0,1.5,1.05,gl,-.45),box(1.5,.06,2.9,0,2.05,-.5,[.9,.9,.92]))}
+ else{const t=low?-.16:0;
+  p.push(loft([{z:-1.6,y0:hy-.02,y1:hy+.1,w:.8,r:.1},{z:-1.2,y0:hy-.02,y1:1.42+t,w:.76,r:.16},{z:-.35,y0:hy-.02,y1:1.5+t,w:.76,r:.16},{z:.3,y0:hy-.02,y1:1.46+t,w:.77,r:.16},{z:.95,y0:hy-.02,y1:hy+.1,w:.82,r:.12}],gl,3));
+  p.push(loft([{z:-1.0,y0:1.44+t,y1:1.5+t,w:.62,r:.03},{z:-.35,y0:1.49+t,y1:1.56+t,w:.7,r:.03},{z:.15,y0:1.45+t,y1:1.52+t,w:.64,r:.03}],c,2));
+  for(const sx of [-1,1])p.push(rbox(.05,.5,.09,sx*.76,hy+.22,-.25,c),rbox(.05,.5,.07,sx*.78,hy+.22,.55,c,.5),rbox(.05,.46,.09,sx*.77,hy+.2,-1.1,c,-.45))}
+ p.push(box(1.92,.18,.28,0,.42,2.18,ch),box(1.92,.18,.28,0,.42,-2.18,ch),box(.9,.18,.06,0,.64,2.16,dk),box(1.0,.05,.06,0,.78,2.18,ch));
+ for(const sx of [-1,1]){p.push(ell(.17,.08,.05,sx*.64,.78,2.1,lm,0,8),ell(.19,.07,.05,sx*.68,.76,-2.12,rd,0,8),box(.05,.07,2.4,sx*.93,.36,0,dk),box(.16,.1,.1,sx*1.0,1.0,.6,dk),box(.1,.04,.14,sx*.93,.85,-.1,ch),box(.1,.04,.14,sx*.93,.85,-1.0,ch));
+  for(const sz of [-1.3,1.3])p.push(cyl(.42,.42,.03,14,sx*.935,.36,sz,dk,'x'))}
+ p.push(box(.5,.14,.04,0,.5,2.22,pl),box(.5,.14,.04,0,.52,-2.22,pl),cyl(.05,.05,.5,6,.5,.3,-2.3,ch,'z'));
+ if(o.spoiler){p.push(box(1.7,.08,.5,0,1.32,-2.0,dk),box(.08,.3,.4,-.8,1.18,-2.0,dk),box(.08,.3,.4,.8,1.18,-2.0,dk))}
+ if(o.kind==='taxi')p.push(box(.5,.2,.3,0,1.62,-.35,[1,.9,.3]),box(1.8,.06,.04,0,.75,.0,[.05,.05,.05]));
+ if(o.kind==='police'){p.push(box(1.82,.2,4.32,0,.72,0,[.05,.1,.3]));p.push(box(1.0,.14,.3,0,1.6,-.35,[.1,.1,.12]))}
+ return bakeAO(merge(p),0,.95,.6)}
+let WHG=null;function wheelGeom(){if(WHG)return WHG;const p=[],tr=[.05,.05,.06],rm=[.78,.8,.84],sp=[.55,.57,.6];p.push(cyl(.36,.36,.25,16,0,0,0,tr,'x'),cyl(.25,.25,.27,16,0,0,0,rm,'x'),cyl(.13,.13,.29,10,0,0,0,sp,'x'));for(let k=0;k<5;k++){const a=k/5*Math.PI*2,g=new THREE.BoxGeometry(.29,.06,.24);g.translate(0,.17,0);g.rotateX(a);p.push({g,c:sp})}
+ const g=merge(p);WHG=g;return g}
+function makeCar(o){const g=new THREE.Group(),bm=new THREE.Mesh(carGeom(o),CARMAT);bm.castShadow=true;g.add(bm);g.userData.wheels=[];for(const sx of [-1,1])for(const sz of [-1.3,1.3]){const w=new THREE.Mesh(wheelGeom(),CARMAT);w.position.set(sx*.86,.36,sz);w.castShadow=true;g.add(w);g.userData.wheels.push(w)}
+ for(const sx of [-.65,.65]){const h=new THREE.Mesh(new THREE.BoxGeometry(.3,.13,.06),HEADMAT);h.position.set(sx,.72,2.2);g.add(h)}
+ const tm=new THREE.MeshBasicMaterial({color:0x8a1a14});for(const sx of [-.7,.7]){const t=new THREE.Mesh(new THREE.BoxGeometry(.32,.12,.06),tm);t.position.set(sx,.74,-2.2);g.add(t)}
+ g.userData.tail=tm;const sh=new THREE.Mesh(SHADOWG,SHADOWM);sh.position.y=.06;g.add(sh);
+ if(o.kind==='police'){const mr=new THREE.MeshBasicMaterial({color:0xff2020}),mb=new THREE.MeshBasicMaterial({color:0x2060ff}),a=new THREE.Mesh(new THREE.BoxGeometry(.45,.14,.3),mr),b=new THREE.Mesh(new THREE.BoxGeometry(.45,.14,.3),mb);a.position.set(-.25,1.62,-.35);b.position.set(.25,1.62,-.35);g.add(a,b);g.userData.sir=[mr,mb]}
+ if(o.neon){const n=new THREE.Mesh(new THREE.PlaneGeometry(2.8,5.2).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0x35b5a3,transparent:true,opacity:.6,blending:THREE.AdditiveBlending,depthWrite:false}));n.position.y=.1;g.add(n)}
+ return g}
+/* motor: arka aks orijinde, pivot arka akstadır (ön teker kalkar) */
+function motorGeom(o){const p=[],c=rgb(o.col),dk=[.05,.05,.07],ch=[.78,.8,.84],gy=[.2,.21,.24];
+ for(const sx of [-1,1]){p.push(lmb(.028,.028,.9,sx*.1,.72,1.0,ch,-.0,0),rbox(.045,.8,.045,sx*.1,.32,1.1,ch,-.42),rbox(.06,.07,.9,sx*.12,.22,-.32,gy),rbox(.04,.5,.06,sx*.11,.3,-.3,dk),rbox(.045,.045,1.0,sx*.1,.33,.42,gy,.18),rbox(.05,.06,.3,sx*.28,.2,.35,ch))}
+ p.push(box(.8,.045,.045,0,.72,.8,dk),cyl(.022,.022,.78,8,0,.72,.8,dk,'x'),box(.1,.07,.1,-.4,.72,.8,dk),box(.1,.07,.1,.4,.72,.8,dk),cyl(.012,.012,.2,6,-.34,.82,.8,ch),cyl(.012,.012,.2,6,.34,.82,.8,ch),ell(.07,.05,.015,-.38,.92,.8,gy,0,8),ell(.07,.05,.015,.38,.92,.8,gy,0,8));
+ p.push(ell(.17,.17,.12,0,.62,1.12,ch,0,12),rbox(.2,.035,.5,0,.46,1.3,c,-.1),rbox(.18,.03,.4,0,.44,1.62,c,-.2));
+ p.push(ell(.2,.17,.4,0,.6,.5,c,-.12,12),ell(.15,.055,.5,0,.49,-.2,dk,.0,10),ell(.14,.05,.36,0,.5,-.58,c,.3,10),box(.34,.3,.46,0,.17,.45,gy),box(.3,.08,.42,0,.34,.45,dk));
+ for(let k=0;k<4;k++)p.push(box(.4,.012,.44,0,.08+k*.05,.45,ch));
+ p.push(cyl(.045,.045,1.05,8,.22,.1,-.2,ch,'z'),cyl(.065,.065,.22,8,.22,.1,-.78,dk,'z'),cyl(.015,.015,.5,6,0,.3,.1,dk,'z'));
+ p.push(ell(.1,.05,.18,0,.4,-.5,gy),box(.36,.1,.3,0,.3,.05,gy));
+ return bakeAO(merge(p),0,.9,.7)}
+const ell=(rx,ry,rz,x,y,z,c,rot,sw)=>{const g=new THREE.SphereGeometry(1,sw||12,9);g.scale(rx,ry,rz);if(rot)g.rotateX(rot);g.translate(x,y,z);return{g,c}};
+const lmb=(r1,r2,len,x,y,z,c,rx,rz)=>{const g=new THREE.CylinderGeometry(r1,r2,len,10);g.translate(0,-len/2,0);if(rx)g.rotateX(rx);if(rz)g.rotateZ(rz);g.translate(x,y,z);return{g,c}};
+const dome=(rx,ry,rz,x,y,z,c,frac)=>{const g=new THREE.SphereGeometry(1,14,8,0,Math.PI*2,0,Math.PI*(frac||.55));g.scale(rx,ry,rz);g.translate(x,y,z);return{g,c}};
+function riderGeom(){const jk=[.93,.93,.94],red=[.78,.1,.1],jn=[.07,.07,.09],sk=rgb(0xd9a982),hr=[.08,.065,.05],dk=[.05,.05,.07],shoe=[.94,.94,.94],gd=[.9,.75,.25],p=[];
+ const tz=(d)=>[0,.96+d*.88,-.02+d*.48];
+ p.push(ell(.2,.3,.14,0,.96,-.02,jk,.5),ell(.22,.13,.15,0,.55,-.2,jn),ell(.1,.1,.1,0,1.22,.12,jk),lmb(.05,.05,.1,0,1.3,.14,sk,.5),ell(.17,.2,.18,0,1.44,.22,sk),ell(.14,.04,.16,0,1.64,.2,hr),ell(.04,.04,.01,0,1.13,.2,gd));
+ {const a=tz(.08),b=tz(.18);p.push(ell(.207,.03,.145,a[0],a[1],a[2],red,.5),ell(.178,.028,.12,b[0],b[1],b[2],red,.5))}
+ for(let i=0;i<16;i++){const a=i/16*6.283,r=.15+(i%3)*.02;p.push(ell(.065,.065,.065,Math.sin(a)*r,1.52+Math.cos(i*1.7)*.04,.21+Math.cos(a)*r*.9,hr,0,8))}
+ p.push(ell(.16,.08,.16,0,1.64,.2,hr,0,8),ell(.03,.036,.012,-.07,1.48,.4,dk,0,8),ell(.03,.036,.012,.07,1.48,.4,dk,0,8),ell(.05,.012,.012,0,1.39,.4,[.4,.13,.13],0,8));
+ for(const sx of [-1,1]){p.push(ell(.07,.07,.07,sx*.23,1.1,.06,jk),lmb(.055,.048,.4,sx*.23,1.1,.06,jk,-.95),lmb(.048,.04,.34,sx*.31,.84,.38,jk,-1.35),ell(.05,.05,.06,sx*.36,.7,.78,sk),
+  lmb(.095,.075,.45,sx*.14,.55,-.14,jn,-1.5),lmb(.075,.058,.46,sx*.2,.5,.3,jn,.45),ell(.065,.05,.13,sx*.2,.09,.2,shoe))}
+ return merge(p)}
+let MWG=null;function mwheelGeom(){if(MWG)return MWG;const p=[],tr=[.05,.05,.06],rm=[.78,.8,.84],sp=[.5,.52,.56];p.push(cyl(.34,.34,.13,16,0,0,0,tr,'x'),cyl(.22,.22,.15,16,0,0,0,rm,'x'),cyl(.19,.19,.16,16,0,0,0,tr,'x'),cyl(.06,.06,.2,8,0,0,0,sp,'x'));for(let k=0;k<8;k++){const g=new THREE.BoxGeometry(.17,.02,.025);g.translate(0,.12,0);g.rotateX(k/8*Math.PI*2);p.push({g,c:sp})}MWG=merge(p);return MWG}
+function makeMotor(o){const g=new THREE.Group(),pv=new THREE.Group();pv.position.set(0,.34,-.62);const bm=new THREE.Mesh(motorGeom(o),CARMAT);bm.castShadow=true;pv.add(bm);g.userData.wheels=[];for(const z of [0,1.25]){const w=new THREE.Mesh(mwheelGeom(),CARMAT);w.position.set(0,0,z);w.castShadow=true;pv.add(w);g.userData.wheels.push(w)}
+ const rd=new THREE.Mesh(riderGeom(),HUMMAT);rd.castShadow=true;pv.add(rd);g.userData.rider=rd;const hm=new THREE.Mesh(new THREE.BoxGeometry(.2,.14,.06),HEADMAT);hm.position.set(0,.56,1.2);pv.add(hm);
+ const tm=new THREE.MeshBasicMaterial({color:0x8a1a14}),t=new THREE.Mesh(new THREE.BoxGeometry(.2,.08,.05),tm);t.position.set(0,.5,-.78);pv.add(t);
+ g.add(pv);g.userData.pivot=pv;g.userData.tail=tm;const sh=new THREE.Mesh(new THREE.CircleGeometry(1.5,14).rotateX(-Math.PI/2),SHADOWM);sh.position.y=.06;sh.scale.set(.5,1,1);g.add(sh);
+ if(o.neon){const n=new THREE.Mesh(new THREE.PlaneGeometry(1.2,2.8).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0x35b5a3,transparent:true,opacity:.6,blending:THREE.AdditiveBlending,depthWrite:false}));n.position.y=.1;g.add(n)}
+ return g}
+const SKIN=[0xd9a982,0xc68e66,0xe6bf9a,0xa8764f],HAIR=[0x1a1410,0x3a2a1a,0x5a4030,0x777777];
+const HBLOB=new THREE.CircleGeometry(.5,14).rotateX(-Math.PI/2);
+function makeHuman(o){const g=new THREE.Group(),sh=rgb(o.shirt),pn=rgb(o.pants),sk=rgb(o.skin),hr=rgb(o.hair),shoe=rgb(o.shoe||0x15151a),cap=o.cap?rgb(o.cap):null;
+ const body=[ell(.25,.3,.15,0,1.12,0,sh),ell(.27,.17,.16,0,1.3,0,sh),ell(.23,.13,.15,0,.86,0,pn),lmb(.07,.075,.14,0,1.55,0,sk),ell(.19,.23,.2,0,1.76,0,sk,0,14),ell(.032,.032,.032,0,1.73,.2,sk),ell(.03,.036,.012,-.075,1.79,.18,[.04,.04,.05]),ell(.03,.036,.012,.075,1.79,.18,[.04,.04,.05]),ell(.04,.02,.015,-.075,1.86,.18,hr),ell(.04,.02,.015,.075,1.86,.18,hr)];
+ body.push(ell(.043,.05,.012,-.075,1.79,.176,[1,1,1]),ell(.043,.05,.012,.075,1.79,.176,[1,1,1]),ell(.03,.045,.02,-.2,1.76,0,sk),ell(.03,.045,.02,.2,1.76,0,sk),ell(.055,.011,.012,0,1.675,.195,[.4,.13,.13]),ell(.052,.01,.02,-.075,1.835,.17,hr),ell(.052,.01,.02,.075,1.835,.17,hr),ell(.26,.028,.158,0,.99,0,[.1,.08,.07]),ell(.04,.03,.01,0,.99,.16,[.9,.75,.25]),ell(.2,.05,.12,0,1.47,.02,sh));
+ if(o.stripe)body.push(ell(.258,.035,.158,0,1.18,0,o.stripe),ell(.278,.03,.165,0,1.36,0,o.stripe));
+ if(o.curly){for(let i=0;i<18;i++){const a=i/18*6.283,r=.17+(i%3)*.02;body.push(ell(.07,.07,.07,Math.sin(a)*r,1.9+Math.cos(i*1.7)*.04,Math.cos(a)*r*.9-.02,hr))}body.push(ell(.17,.09,.17,0,1.97,0,hr))}
+ if(cap){body.push(dome(.21,.235,.225,0,1.78,-.005,cap,.5),ell(.15,.014,.16,0,1.9,.17,cap))}else body.push(dome(.2,.235,.215,0,1.78,-.01,hr,.55),ell(.18,.12,.08,0,1.7,-.15,hr));
+ if(o.gold)body.push(ell(.1,.012,.012,0,1.4,.14,[.9,.75,.25]),ell(.025,.025,.012,0,1.34,.15,[.9,.75,.25]));
+ const bm=new THREE.Mesh(merge(body),HUMMAT);bm.castShadow=true;g.add(bm);const bl=new THREE.Mesh(HBLOB,SHADOWM);bl.position.y=.03;bl.scale.set(.9,1,.7);g.add(bl);g.userData.blob=bl;
+ const thG=merge([lmb(.09,.07,.42,0,0,0,pn),ell(.075,.075,.075,0,-.42,0,pn)]),shG=merge([lmb(.07,.055,.4,0,0,0,pn),ell(.062,.05,.125,0,-.42,.045,shoe)]),
+  uaG=merge([ell(.065,.065,.065,0,0,0,sh),lmb(.055,.048,.3,0,0,0,sh),ell(.048,.048,.048,0,-.3,0,o.sleeve?sk:sh)]),faG=merge([lmb(.048,.04,.27,0,0,0,o.sleeve?sk:sh),ell(.047,.058,.047,0,-.31,0,sk)]);
+ g.userData.legs=[];g.userData.arms=[];g.userData.knees=[];g.userData.elbows=[];
+ for(const sx of [-1,1]){const l=new THREE.Mesh(thG,HUMMAT);l.position.set(sx*.11,.82,0);l.castShadow=true;g.add(l);g.userData.legs.push(l);
+  const k=new THREE.Mesh(shG,HUMMAT);k.position.y=-.42;k.castShadow=true;l.add(k);g.userData.knees.push(k);
+  const a=new THREE.Mesh(uaG,HUMMAT);a.position.set(sx*.33,1.4,0);a.castShadow=true;g.add(a);g.userData.arms.push(a);
+  const e=new THREE.Mesh(faG,HUMMAT);e.position.y=-.3;e.castShadow=true;a.add(e);g.userData.elbows.push(e)}
+ return g}
+function walkAnim(m,ph,amt){const L=m.userData.legs,A=m.userData.arms;if(!L)return;const w=Math.sin(ph)*.75*amt,c=Math.cos(ph),K=m.userData.knees,E=m.userData.elbows;L[0].rotation.x=w;L[1].rotation.x=-w;A[0].rotation.x=-w*.8;A[1].rotation.x=w*.8;
+ K[0].rotation.x=.08+Math.max(0,-c)*.95*amt;K[1].rotation.x=.08+Math.max(0,c)*.95*amt;E[0].rotation.x=-.18-.5*amt*Math.max(0,c);E[1].rotation.x=-.18-.5*amt*Math.max(0,-c)}
+function resetLimbs(m){const L=m.userData.legs,A=m.userData.arms;if(!L)return;for(let i=0;i<2;i++){L[i].rotation.z=0;A[i].rotation.z=0;m.userData.knees[i].rotation.x=.08;m.userData.elbows[i].rotation.x=-.18}}
+function makePed(col){return makeHuman({shirt:col,pants:pick([0x28303f,0x3a3a44,0x4a3a2a,0x1d2a3a]),skin:pick(SKIN),hair:pick(HAIR),sleeve:Math.random()<.4})}
+function makeHirt(){return makeHuman({shirt:0xeeeeee,pants:0x17171c,skin:0xd9a982,hair:0x15110d,curly:1,stripe:[.78,.1,.1],gold:1,shoe:0xf0f0f0})}
+
+/* ---- işaret halkaları ---- */
+const MARK=[];
+for(const l of LM){const g=new THREE.Group(),mc=new THREE.Color(l.mc);
+ const ring=new THREE.Mesh(new THREE.ConeGeometry(.7,1.4,4).rotateX(Math.PI),new THREE.MeshBasicMaterial({color:mc,transparent:true,opacity:.85,depthWrite:false}));ring.position.y=l.id==='kopru'?5:9.2;
+ const beam=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,8,8,1,true),new THREE.MeshBasicMaterial({color:mc,transparent:true,opacity:.16,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));beam.position.y=4;
+ l.mkg=g;g.add(ring,beam);if(l.side&&l.axis==='v')g.position.set(l.c+l.side*(RHW+1.2),0,l.s);else if(l.side)g.position.set(l.s,0,l.c+l.side*(RHW+1.2));else g.position.set(l.x,0,l.z);scene.add(g);l.ring=ring;l.beam=beam;MARK.push(g)}
+const BEACON=new THREE.Group();{const b=new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,60,14,1,true),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.28,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}));b.position.y=30;
+ const r=new THREE.Mesh(new THREE.OctahedronGeometry(.8,0).scale(.75,1.25,.75),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.95,depthWrite:false,fog:false}));r.position.y=6.5;
+ const d=new THREE.Mesh(new THREE.CircleGeometry(1.5,24).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.32,depthWrite:false,fog:false}));d.position.y=.45;
+ BEACON.add(b,r,d);BEACON.userData={b,r,d};BEACON.visible=false;scene.add(BEACON)}
+function setBeacon(x,z,hex){if(x==null){BEACON.visible=false;return}BEACON.visible=true;BEACON.position.set(x,0,z);BEACON.userData.b.material.color.set(hex);BEACON.userData.r.material.color.set(hex);BEACON.userData.d.material.color.set(hex)}
+
+/* ---- gece/gündüz ---- */
+const SKYD=new THREE.Color(0x86aedb),SKYN=new THREE.Color(0x070a1a),SKYS=new THREE.Color(0xd98a4a),_c=new THREE.Color();
+function applyNight(nk){const dusk=Math.sin(Math.min(1,nk*1.6)*Math.PI)*.45*(nk<.7?1:0);_c.copy(SKYD).lerp(SKYN,Math.min(1,nk*1.15)).lerp(SKYS,dusk*.7);scene.background.copy(_c);scene.fog.color.copy(_c);scene.fog.near=lerp(90,45,nk);scene.fog.far=lerp(380,290,nk);
+ hemi.intensity=lerp(.95,.5,nk);sun.intensity=lerp(.95,.28,nk);sun.color.setHex(nk>.5?0x7a8cff:0xfff2d6);bldMat.emissiveIntensity=nk*1.1;lampMat.opacity=nk;starMat.opacity=nk;stars.visible=nk>.05;moon.visible=nk>.2;moon.material.opacity=nk;head.intensity=nk*1.5;
+ if(SKYM){const t=SKYM.uniforms.top.value;SKYM.uniforms.bot.value.copy(_c);t.copy(_c).multiplyScalar(.55);t.b+=.13*(1-nk);t.g+=.05*(1-nk);SKYM.uniforms.nk.value=nk;SKYM.uniforms.sunDir.value.set(.47,lerp(.8,.05,Math.min(1,nk*1.5)),.3)}
+ CARMAT.envMapIntensity=lerp(.95,.3,nk);if(typeof GLASSM!=='undefined'){GLASSM.emissiveIntensity=nk*.9;GLASSM.opacity=lerp(.72,.95,nk)}scene.fog.near=lerp(110,50,nk);scene.fog.far=lerp(520,340,nk)}
+
+/* ================= GÜZELLEŞTİRME ================= */
+SKYM=new THREE.ShaderMaterial({uniforms:{top:{value:new THREE.Color(0x0a1030)},bot:{value:new THREE.Color(0x1a2240)},sunDir:{value:new THREE.Vector3(.47,.8,.3)},nk:{value:0}},vertexShader:'varying vec3 vd;void main(){vd=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:'uniform vec3 top;uniform vec3 bot;uniform vec3 sunDir;uniform float nk;varying vec3 vd;void main(){vec3 d=normalize(vd);float h=clamp(d.y,0.,1.);vec3 col=mix(bot,top,pow(h,.55));vec3 sd=normalize(sunDir);float s=max(dot(d,sd),0.);float mie=pow(s,16.)*.4+pow(s,420.)*2.2;vec3 sc=mix(vec3(1.,.62,.32),vec3(1.,.95,.82),clamp(sunDir.y*2.2,0.,1.));col+=sc*mie*(1.-nk);float hz=pow(1.-h,5.);col+=vec3(.95,.55,.3)*hz*(1.-nk)*clamp(1.-sunDir.y*1.6,0.,1.)*.55;col+=vec3(.5,.58,.8)*pow(max(dot(d,normalize(vec3(-sd.x,.55,-sd.z))),0.),260.)*nk*.7;gl_FragColor=vec4(col,1.);}',side:THREE.BackSide,depthWrite:false,fog:false});
+SKYDOME=new THREE.Mesh(new THREE.SphereGeometry(640,16,10),SKYM);SKYDOME.renderOrder=-10;SKYDOME.frustumCulled=false;scene.add(SKYDOME);
+// park halindeki arabalar
+{const R=rng(91),kd=['sedan','sedan','sedan','van','low'],cl=['#8a2a22','#2a4a7a','#3a3a42','#b8b8c0','#2a6a4a','#6a3a6a','#d8d0c0','#a08a40'];
+ for(const ax of ['x','z'])for(const c of RC)for(let q=22;q<MAXC-10;q+=rnd(34,60)){const m=((q%PIT)+PIT)%PIT;if(m<24||m>PIT-24||R()<.3)continue;const sd=R()<.5?-1:1;
+  const x=ax==='z'?c+5.9*sd:q,z=ax==='z'?q:c+5.9*sd;if(LM.some(l=>Math.hypot(l.x-x,l.z-z)<16))continue;if(x<-10||z<-10||x>710||z>710)continue;
+  const k=kd[Math.floor(R()*kd.length)],mesh=makeCar({col:cl[Math.floor(R()*cl.length)],kind:k});mesh.position.set(x,0,z);mesh.rotation.y=ax==='z'?(sd>0?0:Math.PI):(sd>0?Math.PI/2:-Math.PI/2);mesh.userData.tail.color.setHex(0x4a1410);scene.add(mesh);
+  addSolid(x-(ax==='z'?.95:2.2),x+(ax==='z'?.95:2.2),z-(ax==='z'?2.2:.95),z+(ax==='z'?2.2:.95))}}
+// sokak eşyaları: bank, çöp kutusu, otobüs durağı, yangın musluğu
+{const R=rng(55),p=[],wd=[.45,.3,.18],mt=[.3,.32,.36],gl=[.25,.4,.5],rd=[.7,.15,.12];let n=0;
+ for(const ax of ['x','z'])for(const c of RC)for(let q=40;q<MAXC-20;q+=rnd(50,80)){const m=((q%PIT)+PIT)%PIT;if(m<22||m>PIT-22)continue;const sd=R()<.5?-1:1,o=9.5*sd,x=ax==='z'?c+o:q,z=ax==='z'?q:c+o;if(LM.some(l=>Math.hypot(l.x-x,l.z-z)<14))continue;if(x<0||z<0||x>700||z>700)continue;
+  const w=ax==='z'?1:2,d=ax==='z'?2:1,t=R(),y=.34;n++;
+  if(t<.34){p.push(box(w*1.5,.1,d*1.5,x,y+.5,z,wd),box(w*1.5,.5,d*.3+.1*w,x,y+.8,z-(ax==='z'?0:.3)*0,wd),box(.1,.5,.1,x-(ax==='z'?0:.7),y+.25,z-(ax==='z'?.7:0),mt),box(.1,.5,.1,x+(ax==='z'?0:.7),y+.25,z+(ax==='z'?.7:0),mt))}
+  else if(t<.6){p.push(cyl(.28,.24,.8,10,x,y+.4,z,[.12,.35,.2]),cyl(.3,.3,.06,10,x,y+.82,z,mt))}
+  else if(t<.8){p.push(cyl(.11,.13,.6,8,x,y+.3,z,rd),cyl(.13,.13,.1,8,x,y+.65,z,rd))}
+  else{const ww=ax==='z'?.12:3.2,dd=ax==='z'?3.2:.12;p.push(box(ww,.12,dd,x,y+2.5,z,mt),box(ax==='z'?.1:3.2,2,ax==='z'?3.2:.1,x+(ax==='z'?-.9*sd:0),y+1.4,z+(ax==='z'?0:-.9*sd),gl),box(.12,2.4,.12,x,y+1.2,z-(ax==='z'?1.5:0),mt),box(.12,2.4,.12,x,y+1.2,z+(ax==='z'?1.5:0),mt),box(.6,.9,.1,x,y+1.4,z,[.9,.8,.2]))}
+ }
+ const mesh=new THREE.Mesh(merge(p),new THREE.MeshLambertMaterial({vertexColors:true}));mesh.castShadow=true;scene.add(mesh)}
+// çatı detayları: klima, su deposu, anten
+{const R=rng(77),p=[],gr=[.5,.52,.56],tk=[.55,.35,.25],an=[.2,.2,.22];
+ for(const b of RFT){if(b.h>50){p.push(box(.2,9,.2,b.cx,b.h+.34+4.5,b.cz,an),box(3,.2,.2,b.cx,b.h+.34+7,b.cz,an));continue}
+  p.push(box(rnd(2,4),1.5,rnd(2,4),b.cx+rnd(-b.w/3,b.w/3),b.h+.34+.75,b.cz+rnd(-b.d/3,b.d/3),gr));
+  if(R()<.45)p.push(cyl(1.3,1.3,2.4,10,b.cx+rnd(-b.w/3,b.w/3),b.h+.34+1.2,b.cz+rnd(-b.d/3,b.d/3),tk));
+  if(R()<.4)p.push(box(.15,4,.15,b.cx+b.w/4,b.h+.34+2,b.cz,an),box(2,.12,.12,b.cx+b.w/4,b.h+.34+3.5,b.cz,an))}
+ scene.add(new THREE.Mesh(merge(p),new THREE.MeshLambertMaterial({vertexColors:true})))}
+
+// kar yağışı
+var SNOW=null;
+{const N=700,pos=new Float32Array(N*3);for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*70;pos[i*3+1]=Math.random()*30;pos[i*3+2]=(Math.random()-.5)*70}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+ SNOW=new THREE.Points(g,new THREE.PointsMaterial({size:.22,color:0xffffff,transparent:true,opacity:.85,depthWrite:false,map:glowTex}));SNOW.frustumCulled=false;SNOW.visible=true;scene.add(SNOW)}
+function updSnow(dt){if(!SNOW||!SNOW.visible)return;const a=SNOW.geometry.attributes.position.array;for(let i=0;i<a.length;i+=3){a[i+1]-=(2.2+(i%7)*.15)*dt;a[i]+=Math.sin(gt*.8+i)*.25*dt;if(a[i+1]<0)a[i+1]+=30}SNOW.geometry.attributes.position.needsUpdate=true;SNOW.position.set(camera.position.x,camera.position.y-6,camera.position.z)}
+
+// uzak dağlar: yükseklik haritasıyla yer değiştirme (displacement)
+{const N=110,SZ=2600,g=new THREE.PlaneGeometry(SZ,SZ,N,N).rotateX(-Math.PI/2),pos=g.attributes.position,col=new Float32Array(pos.count*3);
+ const hn=(x,z)=>{let v=0,a=1,f=.0016;for(let o=0;o<4;o++){v+=a*Math.abs(Math.sin(x*f+o*1.7)*Math.cos(z*f*1.3-o*2.1)+Math.sin((x+z)*f*.7+o));a*=.5;f*=2.1}return v};
+ for(let i=0;i<pos.count;i++){const wx=pos.getX(i)+350,wz=pos.getZ(i)+350,dx=Math.max(0,Math.abs(wx-350)-470),dz=Math.max(0,Math.abs(wz-350)-470),d=Math.hypot(dx,dz),k=Math.min(1,d/650),h=hn(wx,wz)*38*k*k;pos.setY(i,h-.45);const t=Math.min(1,h/95);col[i*3]=.13+t*.8;col[i*3+1]=.2+t*.74;col[i*3+2]=.15+t*.8}
+ g.setAttribute('color',new THREE.BufferAttribute(col,3));g.computeVertexNormals();const hm=new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1}));hm.position.set(350,0,350);scene.add(hm)}
+
+// ---- vitrinler / dükkân cepheleri ----
+var GLASSM=new THREE.MeshStandardMaterial({color:0x7fa3c4,roughness:.08,metalness:.55,transparent:true,opacity:.72,emissive:0xffc870,emissiveIntensity:0,envMap:ENVT,envMapIntensity:.9});
+{const A1=[.72,.16,.14],A2=[.93,.9,.84],WD=[.28,.18,.1],FR=[.82,.8,.74],CR=[.62,.42,.2];
+ for(const l of LM){if(!l.side||!l.b)continue;const v=l.axis==='v',fw=v?l.d:l.w,x0=v?l.c+l.side*(RHW+1.5):l.s,z0=v?l.s:l.c+l.side*(RHW+1.5),nx=v?-l.side:0,nz=v?0:-l.side;
+  const awc=l.id==='bakkal'?[[.2,.5,.25],A2]:l.id==='doner'?[[.85,.35,.1],A2]:l.id==='cay'?[[.15,.45,.3],A2]:l.id==='pazar'?[[.85,.6,.1],A2]:l.id==='garaj'?[[.2,.35,.55],A2]:l.id==='karakol'?[[.15,.3,.7],A2]:[A1,A2];
+  const sp=[],gl=[],y0=.34,nW=Math.max(1,Math.floor((fw-7)/6));
+  // vitrin pencereleri
+  const wx=[];for(let i=0;i<nW;i++){const u=(nW===1?-1:(i/(nW-1)*2-1))*(fw/2-5.5)*(nW===1?0:1);wx.push(u)}
+  const dx=0; // kapı kenarda
+  const xs=[];for(let u=-fw/2+4;u<fw/2-4.5;u+=5.6)xs.push(u);
+  for(const u of xs){if(Math.abs(u-dx)<2.6)continue;gl.push(box(4.6,2.5,.1,u,y0+1.9,.1,[1,1,1]));sp.push(box(4.9,.18,.2,u,y0+3.2,.12,FR),box(4.9,.2,.2,u,y0+.62,.12,FR),box(.18,2.7,.2,u-2.4,y0+1.9,.12,FR),box(.18,2.7,.2,u+2.4,y0+1.9,.12,FR),box(5,.7,.3,u,y0+.35,.14,[.3,.28,.26]))}
+  // kapı
+  if(l.id==='garaj'){sp.push(box(7,4.2,.25,dx,y0+2.1,.12,[.58,.6,.64]));for(let k=0;k<7;k++)sp.push(box(7,.1,.3,dx,y0+.4+k*.6,.14,[.4,.42,.46]))}
+  else{sp.push(box(2.2,3.4,.2,dx,y0+1.7,.1,WD),box(2.5,.2,.3,dx,y0+3.45,.12,FR),box(.14,1,.14,dx+.75,y0+1.6,.26,[.9,.75,.3]));gl.push(box(1.4,1.6,.06,dx,y0+2.2,.22,[1,1,1]))}
+  // tente
+  const st=Math.floor(fw/1.2);for(let i=0;i<st;i++){const u=-fw/2+.6+i*1.2;sp.push(rbox(1.2,.1,2,u,y0+3.95,1.0,i%2?awc[1]:awc[0],.28),box(1.2,.5,.08,u,y0+3.7,1.95,i%2?awc[1]:awc[0]))}
+  // türe göre dış eşyalar
+  {const th=Math.atan2(nx,nz);l.door={x:x0+Math.cos(th)*dx+nx*1.4,z:z0-Math.sin(th)*dx+nz*1.4};l.dn={x:nx,z:nz};if(l.mkg)l.mkg.position.set(l.door.x,0,l.door.z)}
+  const T=l.id,R=rng(l.s|0);
+  if(T==='benzin'){for(let i=0;i<3;i++){const u=-fw/2+6+i*5;sp.push(box(.7,1.6,.5,u,y0+.8,1.0,[.85,.1,.1]),box(.5,.35,.1,u,y0+1.4,1.27,[.1,.1,.12]),box(.1,.9,.1,u+.45,y0+.9,1.0,[.2,.2,.2]))}sp.push(box(fw-4,.3,5,0,y0+5.6,2.2,[.85,.12,.1]),box(.3,5.4,.3,-fw/2+3,y0+2.7,1.2,[.7,.7,.72]),box(.3,5.4,.3,fw/2-3,y0+2.7,1.2,[.7,.7,.72]))}
+  if(T==='bakkal'||T==='pazar'||T==='market'){const cc=[[.85,.2,.15],[.9,.7,.1],[.3,.65,.25],[.9,.45,.1],[.6,.15,.4]];for(let i=0;i<(T==='pazar'?9:T==='market'?7:5);i++){const u=-fw/2+3+i*(fw-6)/(T==='pazar'?8:4);sp.push(box(1.4,.5,.8,u,y0+.25,1.2,CR),box(1.3,.12,.7,u,y0+.56,1.2,cc[i%5]),ell(.3,.14,.3,u-.3,y0+.66,1.2,cc[(i+1)%5]),ell(.3,.14,.3,u+.3,y0+.66,1.2,cc[(i+2)%5]))}}
+  if(T==='pazar'){for(let i=0;i<4;i++){const u=-fw/2+5+i*(fw-10)/3;sp.push(cyl(.05,.05,2.8,6,u,y0+1.4,3.2,[.85,.85,.85]),cyl(.1,2,.9,10,u,y0+3.1,3.2,cc2(i)))}function cc2(i){return[[.85,.2,.15],[.2,.5,.8],[.9,.7,.1],[.3,.65,.25]][i]}}
+  if(T==='cay'||T==='kahve'){for(let i=0;i<3;i++){const u=-fw/2+6+i*(fw-12)/2;sp.push(cyl(.5,.5,.06,10,u,y0+.85,1.3,[.9,.9,.9]),cyl(.06,.06,.8,6,u,y0+.45,1.3,[.3,.3,.3]),cyl(.22,.22,.4,8,u-.9,y0+.2,1.3,[.75,.25,.2]),cyl(.22,.22,.4,8,u+.9,y0+.2,1.3,[.75,.25,.2]),cyl(.05,.07,.12,6,u,y0+.92,1.3,[.7,.12,.12]))}sp.push(cyl(.4,.4,.9,10,dx+2.5,y0+.45,1.0,[.8,.8,.82]),cyl(.25,.3,.35,10,dx+2.5,y0+1.05,1.0,[.85,.85,.88]))}
+  if(T==='doner'){gl.push(box(.1,0,.1,0,0,0,[1,1,1]));sp.push(cyl(.4,.34,2,12,xs[0]||0,y0+1.9,.9,[.55,.3,.18]),cyl(.03,.03,2.4,6,xs[0]||0,y0+1.9,.9,[.7,.7,.7]),box(1.4,.8,.8,(xs[0]||0)+2,y0+.4,1.0,[.7,.7,.72]))}
+  if(T==='garaj'){for(let i=0;i<4;i++)sp.push(cyl(.55,.55,.3,12,-fw/2+4+(i%2)*1.2,y0+.15+Math.floor(i/2)*.3,1.2,[.08,.08,.09],'z'===1?'z':undefined));sp.push(cyl(.5,.5,1.1,10,fw/2-4,y0+.55,1.3,[.15,.3,.7]),cyl(.5,.5,1.1,10,fw/2-5.2,y0+.55,1.3,[.7,.15,.12]))}
+  if(T==='karakol'){sp.push(cyl(.05,.05,5,6,dx+3,y0+3.4,1.4,[.7,.7,.7]),box(1.8,1.1,.05,dx+3.9,y0+5.4,1.4,[.85,.1,.12]),ell(.35,.2,.35,dx-2,y0+4.2,.3,[.2,.4,1]))}
+  if(T==='hastane'){sp.push(box(3.6,1,.2,0,y0+9,.3,[.85,.1,.1]),box(1,3.6,.2,0,y0+9,.3,[.85,.1,.1]))}
+  if(T==='pet'){for(let i=0;i<3;i++)sp.push(box(1.2,.9,.8,-fw/2+4+i*1.6,y0+.45,1.2,[.7,.55,.3]),ell(.3,.2,.3,-fw/2+4+i*1.6,y0+1.1,1.2,[[.95,.7,.3],[.9,.9,.9],[.4,.3,.25]][i]))}
+  if(T==='ev'){sp.push(box(3.4,.18,1.4,0,y0+8,.8,[.55,.5,.45]),box(3.4,.9,.08,0,y0+8.5,1.45,[.3,.3,.32]))}
+  const grp=new THREE.Group();grp.add(new THREE.Mesh(merge(sp),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85})));if(gl.length)grp.add(new THREE.Mesh(merge(gl),GLASSM));
+  grp.position.set(x0,0,z0);grp.rotation.y=Math.atan2(nx,nz);scene.add(grp)}}
+// ---- parçacık sistemi ----
+const PCN=180,PCP=new Float32Array(PCN*3),PCC=new Float32Array(PCN*3),PCV=new Float32Array(PCN*3),PCL=new Float32Array(PCN);let PCi=0;
+const PCG=new THREE.BufferGeometry();PCG.setAttribute('position',new THREE.BufferAttribute(PCP,3));PCG.setAttribute('color',new THREE.BufferAttribute(PCC,3));
+for(let i=0;i<PCN;i++)PCP[i*3+1]=-50;
+const PCM=new THREE.Points(PCG,new THREE.PointsMaterial({size:.5,vertexColors:true,transparent:true,opacity:.8,depthWrite:false,sizeAttenuation:true}));PCM.frustumCulled=false;scene.add(PCM);
+function puff(x,y,z,n,col,sp,up){const c=new THREE.Color(col);for(let k=0;k<n;k++){const i=PCi++%PCN,a=Math.random()*6.283,v=(.3+Math.random())*sp;PCP[i*3]=x;PCP[i*3+1]=y;PCP[i*3+2]=z;PCV[i*3]=Math.cos(a)*v;PCV[i*3+1]=up*(.4+Math.random());PCV[i*3+2]=Math.sin(a)*v;PCL[i]=.5+Math.random()*.6;PCC[i*3]=c.r;PCC[i*3+1]=c.g;PCC[i*3+2]=c.b}}
+function updPart(dt){for(let i=0;i<PCN;i++){if(PCL[i]>0){PCL[i]-=dt;PCV[i*3+1]-=5*dt;PCP[i*3]+=PCV[i*3]*dt;PCP[i*3+1]+=PCV[i*3+1]*dt;PCP[i*3+2]+=PCV[i*3+2]*dt;if(PCL[i]<=0||PCP[i*3+1]<.2){PCL[i]=0;PCP[i*3+1]=-50}}}PCG.attributes.position.needsUpdate=true;PCG.attributes.color.needsUpdate=true}
+
+// bölgeler: Taklacılar (yeşil) / Kargalar (kırmızı)
+const TERR=[{n:'TAKLACILAR BÖLGESİ',x1:0,x2:280,z1:140,z2:420,col:0x2fd06a,fill:'rgba(47,208,106,.30)',ln:'#2fd06a'},{n:'KARGALAR BÖLGESİ',x1:420,x2:700,z1:0,z2:280,col:0xe2452d,fill:'rgba(226,69,45,.32)',ln:'#e2452d'}];
+for(const t of TERR){const w=t.x2-t.x1,d=t.z2-t.z1,m=new THREE.Mesh(new THREE.PlaneGeometry(w,d).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:t.col,transparent:true,opacity:.17,depthWrite:false}));m.position.set(t.x1+w/2,.41,t.z1+d/2);m.renderOrder=2;scene.add(m);
+ const P2=[];for(let x=t.x1;x<=t.x2;x+=70)for(const z of [t.z1,t.z2]){P2.push(cyl(.15,.15,7,6,x,3.8,z,[.75,.75,.78]),box(2.6,1.4,.08,x+1.3,6.4,z,rgb(t.col)))}for(let z=t.z1+70;z<t.z2;z+=70)for(const x of [t.x1,t.x2]){P2.push(cyl(.15,.15,7,6,x,3.8,z,[.75,.75,.78]),box(.08,1.4,2.6,x,6.4,z+1.3,rgb(t.col)))}
+ scene.add(new THREE.Mesh(merge(P2),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.8})))}
+
+// ---- bloom + renk derecelendirme (başarısız olursa kendiliğinden kapanır) ----
+var POST=null,POSTBAD=0,POSTHC=0;
+const PSC=new THREE.Scene(),PCAM=new THREE.OrthographicCamera(-1,1,1,-1,0,1),PQUAD=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.MeshBasicMaterial());PQUAD.frustumCulled=false;PSC.add(PQUAD);
+const PVS='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';
+function postMat(fs,u){return new THREE.ShaderMaterial({uniforms:u,vertexShader:PVS,fragmentShader:fs,depthTest:false,depthWrite:false})}
+function postInit(){try{
+ const gl=renderer.getContext();if(!gl)return;
+ const bright=postMat('uniform sampler2D t;varying vec2 vUv;void main(){vec3 c=texture2D(t,vUv).rgb;float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*smoothstep(.74,1.0,l),1.);}',{t:{value:null}});
+ const blur=postMat('uniform sampler2D t;uniform vec2 d;varying vec2 vUv;void main(){vec3 s=texture2D(t,vUv).rgb*.227;s+=(texture2D(t,vUv+d*1.38).rgb+texture2D(t,vUv-d*1.38).rgb)*.316;s+=(texture2D(t,vUv+d*3.23).rgb+texture2D(t,vUv-d*3.23).rgb)*.07;gl_FragColor=vec4(s,1.);}',{t:{value:null},d:{value:new THREE.Vector2()}});
+ const comp=postMat('uniform sampler2D t;uniform sampler2D b;varying vec2 vUv;void main(){vec3 c=texture2D(t,vUv).rgb+texture2D(b,vUv).rgb*.55;float l=dot(c,vec3(.299,.587,.114));c=mix(vec3(l),c,1.16);c=(c-.5)*1.07+.5;c*=vec3(1.035,1.0,.965);vec2 q=vUv-.5;c*=1.-dot(q,q)*.5;gl_FragColor=vec4(clamp(c,0.,1.),1.);}',{t:{value:null},b:{value:null}});
+ POST={bright,blur,comp,rt:null,a:null,b:null};postSize();game.classList.remove('nopost')}catch(e){console.error('post',e);POST=null;game.classList.add('nopost')}}
+function postSize(){if(!POST)return;try{const sz=renderer.getDrawingBufferSize(new THREE.Vector2()),w=Math.max(2,sz.x|0),h=Math.max(2,sz.y|0),o={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat};
+ if(POST.rt)POST.rt.dispose();if(POST.a)POST.a.dispose();if(POST.b)POST.b.dispose();
+ POST.rt=(renderer.capabilities.isWebGL2&&THREE.WebGLMultisampleRenderTarget)?new THREE.WebGLMultisampleRenderTarget(w,h,o):new THREE.WebGLRenderTarget(w,h,o);
+ const bw=Math.max(2,w>>2),bh=Math.max(2,h>>2);POST.a=new THREE.WebGLRenderTarget(bw,bh,o);POST.b=new THREE.WebGLRenderTarget(bw,bh,o);POST.bw=bw;POST.bh=bh}catch(e){postFail(e)}}
+function postFail(e){console.error('post fail',e);POST=null;renderer.setRenderTarget(null);game.classList.add('nopost')}
+function pass(m,rt){PQUAD.material=m;renderer.setRenderTarget(rt);renderer.render(PSC,PCAM)}
+function renderFrame(){if(!POST||!POST.rt){renderer.render(scene,camera);return}
+ try{renderer.setRenderTarget(POST.rt);renderer.render(scene,camera);
+  POST.bright.uniforms.t.value=POST.rt.texture;pass(POST.bright,POST.a);
+  for(let i=0;i<2;i++){POST.blur.uniforms.t.value=POST.a.texture;POST.blur.uniforms.d.value.set(1/POST.bw,0);pass(POST.blur,POST.b);POST.blur.uniforms.t.value=POST.b.texture;POST.blur.uniforms.d.value.set(0,1/POST.bh);pass(POST.blur,POST.a)}
+  POST.comp.uniforms.t.value=POST.rt.texture;POST.comp.uniforms.b.value=POST.a.texture;pass(POST.comp,null);
+  if(++POSTHC===8||POSTHC===60){const gl=renderer.getContext(),W=gl.drawingBufferWidth,H=gl.drawingBufferHeight,px=new Uint8Array(4);let any=0;for(const [fx,fy] of [[.5,.5],[.25,.3],[.75,.3],[.3,.7],[.7,.7],[.5,.15]]){gl.readPixels((W*fx)|0,(H*fy)|0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);if(px[0]+px[1]+px[2]>6)any++}if(!any)postFail('siyah ekran')}
+ }catch(e){postFail(e)}}
+if(window.__NOPOST!==1)postInit();else game.classList.add('nopost');
+
+/* ================= OYUN: FİZİK, TRAFİK, İŞLER ================= */
+const wrap=a=>{while(a>Math.PI)a-=TAU;while(a<-Math.PI)a+=TAU;return a};
+const P={x:0,z:0,h:0,vx:0,vz:0,sp:0,lat:0,steer:0,nit:60,nitMax:60,mesh:null,sig:'',k:0,wh:0,y:0,vy:0};
+const FT={x:0,z:0,h:0,vx:0,vz:0,sp:0,ph:0,mesh:null,y:0,vy:0,punch:0,kick:0,pend:0,emo:0};
+let NPCT=null,EXTK=null;
+const ROADN_V=['Fabrika Sk.','Gül Sokak','Yeşilçam Cd.','Hükümet Cd.','Pazar Cd.','Sahil Yolu'],ROADN_H=['Köprü Cd.','Çarşı Sk.','Ali Döner Sk.','İstasyon Cd.','Karakol Cd.','Sanayi Yolu'];
+function locName(x,z){let bi=-1,bd=9,ax='';for(let i=0;i<6;i++){const dv=Math.abs(x-RC[i]),dh=Math.abs(z-RC[i]);if(dv<bd){bd=dv;bi=i;ax='v'}if(dh<bd){bd=dh;bi=i;ax='h'}}return bi<0?'MAHALLE':(ax==='v'?ROADN_V[bi]:ROADN_H[bi]).toUpperCase()}
+function gravity(o,dt){const gy=gY(o.x,o.z);if(o.y<gy){o.y+=(gy-o.y)*Math.min(1,14*dt);if(gy-o.y<.01)o.y=gy;o.vy=0}else{o.vy-=24*dt;o.y+=o.vy*dt;if(o.y<=gy){o.y=gy;o.vy=0}}}
+const WH={cur:0,best:0};
+const A=()=>S.foot?FT:P;
+const VD=()=>S.veh==='motor'?{r:.75,o:.95}:{r:1.05,o:1.3};
+let DISM=false,MNT=false;
+let CAMY=0,CAMP=0,CAMIDLE=0,INT=null,INCD=0;let camH=0,camMode=0,camInit=false,camShake=0,gt=0,frameN=0;
+const camPos=new THREE.Vector3();
+let JOB=null,RACE=null,COP=null,GPS=null,NEAR=null,EXTC=null,RV=null;
+const CARD={tofas:{n:'Tofaş Şahin',price:8500,kind:'sedan',m:1},toros:{n:'Renault Toros',price:14500,kind:'sedan',m:1.08},passat:{n:'Passat B5',price:27000,kind:'low',m:1.18}};
+const vname=()=>S.veh==='motor'?'Motor':(CARD[S.veh]||{n:'Araç'}).n;
+function stats(){const u=S.up,m=S.veh==='motor',cm=(CARD[S.veh]||{}).m||1;return{maxS:34*(m?1.12:cm)*(1+.07*u.motor)*(S.hp<40?.9:1),acc:11*(m?1.3:cm)*(1+.05*u.motor),grip:7+.9*u.lastik+(m?2.5:0),turn:(1.9+.08*u.lastik)*(m?1.22:1)}}
+function stepCar(c,inp,dt,st){
+ const ps=c.sp||0,sp=Math.abs(ps);
+ c.steer=(c.steer||0)+((inp.steer||0)-(c.steer||0))*Math.min(1,8*dt);
+ const tr=st.turn*(1-.5*Math.min(1,sp/st.maxS))*Math.min(1,sp/4);
+ c.h-=c.steer*tr*dt*(ps>=-.5?1:-1);
+ const fx=Math.sin(c.h),fz=Math.cos(c.h);
+ let sf=c.vx*fx+c.vz*fz,sl=-c.vx*fz+c.vz*fx;
+ const nitOn=!!inp.nit&&(c.nit||0)>0&&sf>6,mx=st.maxS*(nitOn?1.32:1);
+ if(nitOn)c.nit=Math.max(0,c.nit-26*dt);else if(c.nitMax&&c.nit<c.nitMax)c.nit=Math.min(c.nitMax,c.nit+3.5*dt);
+ c.nitOn=nitOn;
+ if(inp.gas)sf+=(sf<0?st.acc*2.5:st.acc*(nitOn?2.2:1)*Math.max(.12,1-Math.max(0,sf)/mx))*dt;
+ else if(inp.brake){sf-=(sf>.8?st.acc*2.6:st.acc*.7)*dt;if(sf<-9)sf=-9}
+ else{sf-=sf*.5*dt;if(Math.abs(sf)<.25)sf=0}
+ if(sf>mx)sf=Math.max(mx,sf-25*dt);
+ sl*=Math.exp(-(inp.hand?1.4:st.grip)*dt);if(inp.hand)sf-=sf*.3*dt;
+ c.vx=fx*sf-fz*sl;c.vz=fz*sf+fx*sl;c.x+=c.vx*dt;c.z+=c.vz*dt;c.sp=sf;c.lat=sl}
+function solidsAround(x,z,r){const out=[];for(const [a,b] of [[x-r,z-r],[x+r,z-r],[x-r,z+r],[x+r,z+r]]){const l=GRID.get(Math.floor(a/CELL)+','+Math.floor(b/CELL));if(l)for(const s of l)if(out.indexOf(s)<0)out.push(s)}return out}
+function collide(c,r,off){const fx=Math.sin(c.h),fz=Math.cos(c.h);let imp=0;
+ for(let it=0;it<2;it++){const cx=c.x+fx*off,cz=c.z+fz*off;
+  for(const s of solidsAround(cx,cz,r)){const nx=clamp(cx,s.x1,s.x2),nz=clamp(cz,s.z1,s.z2);let dx=cx-nx,dz=cz-nz,d=Math.hypot(dx,dz),ux,uz,pen;
+   if(d>=r)continue;
+   if(d<1e-4){const l=cx-s.x1,rr=s.x2-cx,t=cz-s.z1,b=s.z2-cz,m=Math.min(l,rr,t,b);if(m===l){ux=-1;uz=0}else if(m===rr){ux=1;uz=0}else if(m===t){ux=0;uz=-1}else{ux=0;uz=1}pen=r+m}else{ux=dx/d;uz=dz/d;pen=r-d}
+   c.x+=ux*pen;c.z+=uz*pen;const vn=c.vx*ux+c.vz*uz;if(vn<0){imp=Math.max(imp,-vn);c.vx-=1.3*vn*ux;c.vz-=1.3*vn*uz}}}
+ return imp}
+function bounds(c){let hitb=false;if(c.x<-24){c.x=-24;if(c.vx<0)c.vx*=-.2;hitb=true}if(c.x>724){c.x=724;if(c.vx>0)c.vx*=-.2;hitb=true}if(c.z<-24){c.z=-24;if(c.vz<0)c.vz*=-.2;hitb=true}if(c.z>724){c.z=724;if(c.vz>0)c.vz*=-.2;hitb=true}return hitb}
+function carVsRect(px,pz,r,o){const fx=Math.sin(o.h),fz=Math.cos(o.h),dx=px-o.x,dz=pz-o.z,lf=dx*fx+dz*fz,ls=-dx*fz+dz*fx,cf=clamp(lf,-2.15,2.15),cs=clamp(ls,-.92,.92),df=lf-cf,ds=ls-cs,d=Math.hypot(df,ds);
+ if(d>=r)return null;let nf,ns,pen;if(d<1e-4){nf=lf>=0?1:-1;ns=0;pen=r+(2.15-Math.abs(lf))}else{nf=df/d;ns=ds/d;pen=r-d}
+ return{nx:fx*nf-fz*ns,nz:fz*nf+fx*ns,pen}}
+const sync=c=>{c.mesh.position.set(c.x,c.y||0,c.z);c.mesh.rotation.y=c.h;{const u=c.mesh.userData;if(u.wheels){const v=(c.spd!==undefined?c.spd:c.sp)||0;u.wr=(u.wr||0)+v*Math.min(.1,Math.max(0,gt-(u.lg||gt)))/.35;u.lg=gt;for(const w of u.wheels)w.rotation.x=u.wr}}const pv=c.mesh.userData.pivot;if(pv){pv.rotation.x=-(c.wh||0);pv.rotation.z=S.foot?.2:(c.steer||0)*.42*Math.min(1,Math.abs(c.sp||0)/18);const rd=c.mesh.userData.rider;if(rd)rd.visible=!S.foot}};
+
+/* ---- oyuncu ---- */
+function buildPlayer(){if(P.mesh)scene.remove(P.mesh);P.mesh=S.veh==='motor'?makeMotor({col:S.color,neon:S.up.neon}):makeCar({col:S.color,kind:(CARD[S.veh]||{}).kind||'sedan',spoiler:S.up.spoiler,neon:S.up.neon});scene.add(P.mesh);P.sig=S.veh+S.color+S.up.spoiler+S.up.neon;P.wh=0;sync(P);
+ if(!FT.mesh){FT.mesh=makeHirt();scene.add(FT.mesh)}FT.mesh.visible=!!S.foot}
+function dismount(){if(S.foot)return;S.foot=true;FT.x=P.x-Math.cos(P.h)*1.6;FT.z=P.z+Math.sin(P.h)*1.6;FT.h=P.h;FT.vx=FT.vz=0;P.vx=P.vz=P.sp=0;P.wh=0;WH.cur=0;FT.mesh.visible=true;camInit=false;camH=FT.h;sync(P);toast('Motordan indin · yürüyorsun','#9fe0d4')}
+function mount(near){if(!S.foot)return;INCD=Math.max(INCD,2);if(!near){P.x=FT.x+Math.sin(FT.h)*2.4;P.z=FT.z+Math.cos(FT.h)*2.4;P.h=FT.h}S.foot=false;FT.mesh.visible=false;P.vx=P.vz=P.sp=0;camInit=false;camH=P.h;sync(P)}
+function callOrMount(){if(Math.hypot(FT.x-P.x,FT.z-P.z)<5){mount(true);return}
+ if(S.money<100){toast('Motoru çağırmak 100 ₺, paran yetmiyor','#ff8a76');return}S.money-=100;P.x=FT.x+Math.sin(FT.h)*2.6;P.z=FT.z+Math.cos(FT.h)*2.6;P.h=FT.h+1.2;P.vx=P.vz=P.sp=0;P.y=0;P.wh=0;sync(P);toast('-100 ₺ motoru çağırdın','#ffd37a');toast('Motorun yanında, anahtar kontakta.','#9fe0d4');tone(660,.1,'triangle',.05)}
+function footStep(dt,ctl){let sx=JOY.x+((ctl.r?1:0)-(ctl.l?1:0)),sy=JOY.y+((ctl.u?1:0)-(ctl.d?1:0));const mg=Math.hypot(sx,sy);if(mg>1){sx/=mg;sy/=mg}const mag=Math.min(1,mg);
+ let tx=0,tz=0;if(mag>.12){const cA=camH+CAMY,wx=Math.sin(cA)*sy-Math.cos(cA)*sx,wz=Math.cos(cA)*sy+Math.sin(cA)*sx,wl=Math.hypot(wx,wz)||1,run=!!ctl.n||mag>.93,spd=run?7.4:2.0+mag*2.6;tx=wx/wl*spd;tz=wz/wl*spd;FT.h+=wrap(Math.atan2(wx,wz)-FT.h)*Math.min(1,dt*11)}
+ const k=Math.min(1,9*dt);FT.vx+=(tx-FT.vx)*k;FT.vz+=(tz-FT.vz)*k;FT.x+=FT.vx*dt;FT.z+=FT.vz*dt;if(INT){FT.x=clamp(FT.x,INT.x1,INT.x2);FT.z=clamp(FT.z,INT.z1,INT.z2);if(FT.z<INT.cz+1.2&&Math.abs(FT.x-INT.cx)<3.3)FT.z=INT.cz+1.2}else{collide(FT,.5,0);bounds(FT)}gravity(FT,dt);
+ FT.sp=Math.hypot(FT.vx,FT.vz);FT.ph+=FT.sp*dt*1.5;const m=FT.mesh;m.position.set(FT.x,FT.y+Math.abs(Math.sin(FT.ph))*.04*Math.min(1,FT.sp/3),FT.z);m.rotation.y=FT.h;walkAnim(m,FT.ph,Math.min(1,FT.sp/3));if(FT.emo>0){FT.emo-=dt;const a=m.userData.arms,w=Math.sin(gt*14)*.5;a[0].rotation.x=-3.0+w;a[1].rotation.x=-3.0-w}else if(FT.punch>0){FT.punch-=dt;const a=m.userData.arms,E=m.userData.elbows,t=1-Math.max(0,FT.punch)/.42,sn=Math.sin(Math.PI*Math.min(1,t));a[1].rotation.x=-1.55*sn;E[1].rotation.x=-1.4*(1-sn)-.1;a[0].rotation.x=.5*sn;m.rotation.y=FT.h-.35*sn}
+  else if(FT.kick>0){FT.kick-=dt;const L=m.userData.legs,K=m.userData.knees,t=1-Math.max(0,FT.kick)/.55,sn=Math.sin(Math.PI*Math.min(1,t)),ex=t<.35?0:Math.min(1,(t-.35)/.2);L[1].rotation.x=-1.65*sn;K[1].rotation.x=1.5*sn*(1-ex)+.1;L[0].rotation.x=.25*sn;K[0].rotation.x=.3*sn;m.userData.arms[0].rotation.x=-.5*sn;m.userData.arms[1].rotation.x=.6*sn}}
+function place(x,z,h){if(S.foot){S.foot=false;if(FT.mesh)FT.mesh.visible=false}P.x=x;P.z=z;P.h=h;P.vx=P.vz=P.sp=P.lat=0;camH=h;camInit=false;if(P.mesh)sync(P)}
+function spawnAt(id){const l=LM.find(q=>q.id===id);if(l.axis==='v')place(l.x-3.5,l.z+15,0);else place(l.x+15,l.z+3.5,Math.PI/2)}
+buildPlayer();
+
+/* ---- dükkân içleri ---- */
+const INTR=['bakkal','market','cay','kahve','doner','garaj','pazar','pet','hastane','karakol','ev','haydar','benzin'],IROOM={};
+const ITH={ev:{fl:[.62,.45,.32],wl:[.9,.82,.7],kp:'Anne',sh:0xa04a7a,pn:0x3a2a4a,hr:0x2a1a10},haydar:{fl:[.5,.45,.4],wl:[.84,.8,.72],kp:'Haydar Bey',sh:0x6a5a4a,pn:0x2a2a30,hr:0xcccccc},benzin:{fl:[.7,.7,.74],wl:[.9,.88,.84],kp:'Pompacı Kemal',sh:0xd04a2a,pn:0x2a2a34,hr:0x1a1510},pet:{fl:[.85,.78,.8],wl:[.95,.82,.9],kp:'Selin',sh:0xd04a8a,pn:0x3a3a5a,hr:0x4a2a1a},hastane:{fl:[.9,.92,.95],wl:[.92,.96,.98],kp:'Dr. Aylin',sh:0xf2f2f2,pn:0x3a6a9a,hr:0x2a1a10},karakol:{fl:[.55,.58,.64],wl:[.7,.76,.88],kp:'Komiser Nusret',sh:0x2a3a6a,pn:0x1a2238,hr:0x1a1a1a},bakkal:{fl:[.72,.62,.5],wl:[.92,.86,.72],kp:'Hatice Teyze',sh:0xb04a6a,pn:0x4a3a5a,hr:0xcfcfcf},market:{fl:[.82,.82,.85],wl:[.86,.92,.86],kp:'Kasiyer Murat',sh:0x2a7a4a,pn:0x2a2a30,hr:0x201810},cay:{fl:[.62,.5,.4],wl:[.62,.76,.66],kp:'Çaycı Nuri',sh:0xd8d0c0,pn:0x3a3a44,hr:0x888888},kahve:{fl:[.5,.38,.28],wl:[.72,.62,.5],kp:'Nuri Baba',sh:0x6a5a40,pn:0x2a2a2e,hr:0xdddddd},doner:{fl:[.75,.7,.62],wl:[.95,.88,.7],kp:'Ali Usta',sh:0xe8e8e8,pn:0x2a2a2a,hr:0x15110d},garaj:{fl:[.45,.46,.5],wl:[.62,.66,.7],kp:'Usta Hasan',sh:0x2a4a8a,pn:0x1d2a3a,hr:0x302820},pazar:{fl:[.6,.55,.45],wl:[.88,.78,.58],kp:'Emine Abla',sh:0xc84a2a,pn:0x3a2a4a,hr:0x3a2a20}};
+function buildRoom(l){const T=ITH[l.id],idx=LM.indexOf(l),IX=-500,IZ=-500+idx*34,W=14,D=11,sp=[],gl=[],R=rng(idx*7+3),pc=[[.85,.2,.15],[.9,.7,.1],[.3,.65,.25],[.2,.5,.85],[.9,.45,.1],[.7,.3,.6],[.95,.95,.9]];
+ sp.push(box(70,.2,70,IX,-.4,IZ,[.06,.06,.08]),box(W,.2,D,IX,-.1,IZ,T.fl));for(let i=0;i<7;i++)for(let j=0;j<5;j++)if((i+j)%2)sp.push(box(2,.02,2.2,IX-W/2+1+i*2,.01,IZ-D/2+1.1+j*2.2,[T.fl[0]*.8,T.fl[1]*.8,T.fl[2]*.8]));
+ sp.push(box(W,6.5,.3,IX,3.25,IZ-D/2,T.wl),box(.3,6.5,D,IX-W/2,3.25,IZ,T.wl),box(.3,6.5,D,IX+W/2,3.25,IZ,T.wl),box(W,.3,.34,IX,.15,IZ-D/2+.1,[.3,.22,.15]),box(.34,.3,D,IX-W/2+.1,.15,IZ,[.3,.22,.15]),box(.34,.3,D,IX+W/2-.1,.15,IZ,[.3,.22,.15]));
+ gl.push(box(3.2,2,.1,IX-3,3.2,IZ-D/2+.2,[1,1,1]));sp.push(box(3.5,.2,.15,IX-3,4.3,IZ-D/2+.2,[.9,.9,.85]),box(3.5,.2,.15,IX-3,2.1,IZ-D/2+.2,[.9,.9,.85]));
+ const shelf=(cx,cz,w,d)=>{sp.push(box(w,2.6,d,cx,1.3,cz,[.5,.36,.22]));for(let r=0;r<4;r++)sp.push(box(w,.06,d+.1,cx,.4+r*.6,cz,[.35,.25,.15]));const fz=d>w;for(let r=0;r<4;r++){const n=Math.floor((fz?d:w)/.45);for(let k=0;k<n;k++){if(R()<.15)continue;const u=-(fz?d:w)/2+.3+k*.45,c=pc[Math.floor(R()*7)];if(fz)sp.push(box(.3,.4,.3,cx+.35,.65+r*.6,cz+u,c));else sp.push(box(.3,.4,.3,cx+u,.65+r*.6,cz+.35,c))}}};
+ if(['garaj','hastane','karakol','ev','haydar'].indexOf(l.id)<0){shelf(IX-5,IZ-D/2+.8,4,.7);shelf(IX-.5,IZ-D/2+.8,4,.7);shelf(IX-W/2+.8,IZ-.5,.7,5);}
+ const cx=IX+3,cz=IZ-2.2;sp.push(box(6,1.1,1.2,cx,.55,cz,[.45,.3,.18]),box(6.3,.1,1.5,cx,1.15,cz,[.85,.8,.7]),box(.6,.4,.5,cx+1.8,1.4,cz,[.12,.12,.14]),box(.5,.28,.04,cx+1.8,1.62,cz-.2,[.2,.6,.5]));
+ const ty=l.id;
+ if(ty==='doner'){sp.push(cyl(.45,.38,2.2,12,cx-1,1.2,cz-1.2,[.55,.3,.18]),cyl(.03,.03,2.7,6,cx-1,1.3,cz-1.2,[.7,.7,.7]),box(1.4,1.6,.8,cx-3,.8,cz-1.2,[.7,.7,.74]))}
+ if(ty==='cay'||ty==='kahve'){for(let i=0;i<3;i++){const tx=IX-4.5+i*2.4,tz=IZ+1.5;sp.push(cyl(.7,.7,.08,12,tx,.85,tz,[.82,.75,.6]),cyl(.08,.08,.8,6,tx,.45,tz,[.3,.3,.3]),cyl(.3,.3,.08,8,tx-1,.5,tz,[.5,.3,.2]),cyl(.3,.3,.08,8,tx+1,.5,tz,[.5,.3,.2]),box(.5,.04,.4,tx,.9,tz,[.1,.1,.12]));}sp.push(cyl(.35,.3,.9,10,cx-2.5,1.6,cz,[.8,.8,.82]))}
+ if(ty==='garaj'){sp.push(box(3.4,.8,1.8,IX-3,1.6,IZ,[.7,.1,.1]),box(1.8,.6,1.6,IX-3,2.2,IZ,[.55,.1,.1]),box(.3,1.4,.3,IX-4.4,.7,IZ,[.7,.7,.7]),box(.3,1.4,.3,IX-1.6,.7,IZ,[.7,.7,.7]),box(1.3,1.5,.8,IX-6,.75,IZ-D/2+.7,[.75,.15,.1]),box(1.3,.06,.8,IX-6,1.52,IZ-D/2+.7,[.3,.3,.3]));for(let i=0;i<4;i++)sp.push(cyl(.5,.5,.3,12,IX+5.3,.15+i*.3,IZ+1.5,[.08,.08,.09]))}
+ if(ty==='pazar'||ty==='market'||ty==='bakkal'){for(let i=0;i<6;i++){const tx=IX-5+(i%3)*2.2,tz=IZ+.5+Math.floor(i/3)*2.2;sp.push(box(1.6,.6,1,tx,.3,tz,[.62,.42,.2]),box(1.5,.1,.9,tx,.62,tz,pc[i%7]),ell(.3,.14,.3,tx-.3,.72,tz,pc[(i+2)%7]),ell(.3,.14,.3,tx+.3,.72,tz,pc[(i+4)%7]))}if(ty!=='pazar')sp.push(box(1.2,2.2,.9,IX+W/2-1,1.1,IZ+1,[.9,.92,.95]));gl.push(box(1.0,1.9,.05,IX+W/2-1,1.1,IZ+1.47,[1,1,1]))}
+ if(ty==='ev'){sp.push(box(3.4,.7,1.2,IX-4,.35,IZ+1.5,[.55,.2,.25]),box(3.4,.9,.3,IX-4,.95,IZ+2.0,[.5,.18,.22]),box(1.4,.5,1.2,IX-6.4,.3,IZ+1.5,[.5,.18,.22]),box(2.4,.8,.5,IX-4,.4,IZ-3.8,[.2,.15,.12]),box(1.8,1,.12,IX-4,1.5,IZ-3.8,[.05,.05,.07]),box(2.2,.1,1.4,IX-1,.8,IZ+.3,[.55,.38,.22]),cyl(.08,.08,.8,6,IX-1,.4,IZ+.3,[.4,.3,.2]),box(4.5,.03,3,IX-4,.03,IZ+1.2,[.7,.55,.3]),box(1.8,.9,1.2,IX+5.2,.45,IZ-1,[.9,.9,.92]))}
+ if(ty==='haydar'){sp.push(box(2.6,.9,1.2,IX-3,.45,IZ-2.5,[.35,.24,.14]),box(.6,.6,.5,IX-3,1.2,IZ-2.4,[.15,.15,.18]),box(1,1.9,.8,IX-6,.95,IZ-3.2,[.45,.48,.52]),box(1,1.9,.8,IX-5,.95,IZ-3.2,[.45,.48,.52]),box(1.2,.5,1.2,IX-3,.28,IZ-1.2,[.3,.2,.14]),box(1.4,.8,1.2,IX+5,.4,IZ+1.8,[.4,.3,.2]))}
+ if(ty==='benzin'){for(let i=0;i<3;i++)sp.push(box(1.1,1.8,.9,IX-5+i*1.4,.9,IZ+2.6,[.9,.92,.95]),box(1,.06,.04,IX-5+i*1.4,1.9,IZ+3.07,[.8,.1,.1]));sp.push(box(2.4,.4,.9,IX+4,.2,IZ+1,[.2,.2,.24]),box(.9,.7,.6,IX+4,.65,IZ+1,[.9,.6,.1]))}
+ if(ty==='pet'){for(let i=0;i<6;i++){const tx=IX-5+(i%3)*2.2,tz=IZ+.3+Math.floor(i/3)*2.4;sp.push(box(1.5,.9,1,tx,.45,tz,[.8,.8,.85]),box(1.4,.05,.9,tx,.92,tz,[.9,.9,.95]),ell(.28,.2,.3,tx,1.1,tz,pc[(i+2)%7]),ell(.14,.14,.14,tx,1.35,tz+.1,pc[(i+2)%7]))}}
+ if(ty==='hastane'){for(let i=0;i<3;i++){const tx=IX-5+i*2.6,tz=IZ-.5;sp.push(box(1.1,.5,2.2,tx,.5,tz,[.95,.95,.98]),box(1.1,.1,.8,tx,.9,tz-.7,[.3,.55,.85]),box(1.2,.9,.1,tx,.9,tz-1.1,[.8,.8,.85]))}sp.push(box(1.2,.3,.1,IX-4,3.4,IZ-D/2+.2,[.85,.1,.1]),box(.3,1.2,.1,IX-4,3.4,IZ-D/2+.2,[.85,.1,.1]))}
+ if(ty==='karakol'){for(let i=0;i<4;i++)sp.push(box(.08,3,.08,IX-5.5+i*.9,1.5,IZ-1.5,[.2,.2,.22]));sp.push(box(3.6,.1,.1,IX-4,3,IZ-1.5,[.2,.2,.22]),box(2,.9,1,IX-4.5,.45,IZ+2.2,[.4,.3,.2]),box(.06,2.4,.06,IX+5.5,1.2,IZ-3,[.7,.7,.7]),box(1.7,1.1,.04,IX+6.4,2.1,IZ-3,[.8,.1,.1]))}
+ for(let i=0;i<4;i++)sp.push(box(1.4,.08,.5,IX-5+i*3.3,5.9,IZ-1+(i%2)*3,[1,.95,.8]));for(let i=0;i<3;i++)sp.push(box(.9,1.2,.05,IX-6+i*2.6,3.2,IZ-D/2+.2,pc[(i*2+idx)%7]));sp.push(cyl(.4,.4,.06,16,IX+5,4.2,IZ-D/2+.2,[.9,.9,.85],'z'),cyl(.25,.3,.5,8,IX-6.3,.25,IZ-4.2,[.55,.3,.2]),ell(.5,.55,.5,IX-6.3,.85,IZ-4.2,[.2,.5,.25]),cyl(.25,.3,.5,8,IX+6.3,.25,IZ-4.2,[.55,.3,.2]),ell(.5,.55,.5,IX+6.3,.85,IZ-4.2,[.2,.5,.25]));gl.push(box(.1,1.8,3,IX-W/2+.2,3.2,IZ+1,[1,1,1]),box(.1,1.8,3,IX+W/2-.2,3.2,IZ+1,[1,1,1]))
+ sp.push(box(3,.04,1.6,IX,.03,IZ+D/2-.9,[.5,.14,.12]));
+ const g=new THREE.Group();g.add(new THREE.Mesh(merge(sp),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85})));if(gl.length)g.add(new THREE.Mesh(merge(gl),GLASSM));
+ const k=makeHuman({shirt:T.sh,pants:T.pn,skin:pick(SKIN),hair:T.hr});k.position.set(cx,0,cz-1.1);k.rotation.y=0;g.add(k);
+ const lt=new THREE.PointLight(0xffe2b0,1.3,34);lt.position.set(IX,4.6,IZ);g.add(lt);const lt2=new THREE.PointLight(0xfff0d0,.7,24);lt2.position.set(IX+3,3.4,IZ+2);g.add(lt2);
+ g.traverse(o=>{if(o.isMesh){o.receiveShadow=true;o.castShadow=false}});scene.add(g);return{g,k,x1:IX-W/2+.8,x2:IX+W/2-.8,z1:IZ-D/2+1.2,z2:IZ+D/2-.2,cx,cz,ex:IX,kx:cx,kz:cz-1.1,ez:IZ+D/2-1.2,sx:IX,sz:IZ+2.6}}
+function enterShop(l){if(INT||FADEBUSY)return;fadeTo(()=>{if(!S.foot)dismount();const r=IROOM[l.id]||(IROOM[l.id]=buildRoom(l));r.g.visible=true;INT=Object.assign({l},r);FT.x=r.sx;FT.z=r.sz;FT.h=Math.PI;FT.vx=FT.vz=0;FT.y=0;camH=Math.PI;CAMY=CAMP=0;INCD=1.5;P.vx=P.vz=P.sp=0;toast(l.n,'#ffd37a')})}
+function exitShop(){if(!INT||FADEBUSY)return;const l=INT.l;fadeTo(()=>{const o=INT;o.g.visible=false;INT=null;FT.x=l.door.x+l.dn.x*.8-l.dn.z*3.3;FT.z=l.door.z+l.dn.z*.8+l.dn.x*3.3;FT.h=Math.atan2(l.dn.x,l.dn.z);FT.vx=FT.vz=0;FT.y=0;INCD=3;camInit=false;camH=FT.h;CAMY=CAMP=0;$('cartB').style.display='none'})}
+const _cv=new THREE.Vector3();
+function cartUpd(){const b=$('cartB');if(!INT||S.mode!=='play'||uiOn()||FADEBUSY){if(b._s!=='n'){b.style.display='none';b._s='n'}return}
+ if(FT.z>INT.ez+.6&&Math.abs(FT.x-INT.ex)<1.7)exitShop();
+ const d=Math.hypot(FT.x-INT.kx,FT.z-INT.kz);if(d<4.2){_cv.set(INT.kx,2.75,INT.kz).project(camera);b.style.left=((_cv.x*.5+.5)*innerWidth)+'px';b.style.top=((-_cv.y*.5+.5)*innerHeight)+'px';b.style.display='block';b._s='y'}else{b.style.display='none';b._s='n'}
+ if(hit.a&&d<4.2)openShop()}
+function openShop(){if(!INT)return;FT.vx=FT.vz=0;(ACTMAP[INT.l.id]||(()=>{}))()}
+$('cartB').addEventListener('click',openShop);
+/* ---- trafik ---- */
+const TRAF=[],TCOLS=['#8a2a22','#2a4a7a','#3a3a42','#b8b8c0','#2a6a4a','#6a3a6a','#a08a40','#d8d0c0','#c0c4cc'];
+function tpos(t){const sg=t.sg;if(t.axis==='x'){t.h=sg>0?Math.PI/2:-Math.PI/2;t.bx=t.s;t.bz=t.L+sg*3.5}else{t.h=sg>0?0:Math.PI;t.bx=t.L-sg*3.5;t.bz=t.s}t.x=t.bx+(t.ox||0);t.z=t.bz+(t.oz||0);t.vx=Math.sin(t.h)*t.spd;t.vz=Math.cos(t.h)*t.spd}
+function spawnTraffic(n){for(let i=0;i<n;i++){const kind=i%7===0?'taxi':i%5===0?'van':'sedan',t={axis:Math.random()<.5?'x':'z',sg:Math.random()<.5?1:-1,L:pick(RC),s:rnd(0,MAXC),spd:0,vmax:rnd(10,16),stun:0,blk:0,cool:0,lastK:'',kind};
+  t.mesh=makeCar({col:kind==='taxi'?'#e6b820':kind==='van'?'#e8e8ec':pick(TCOLS),kind});t.mesh.userData.own=t;scene.add(t.mesh);tpos(t);TRAF.push(t)}}
+function updTraffic(dt){
+ for(const t of TRAF){
+  t.cool-=dt;t.stun=Math.max(0,t.stun-dt);
+  const dirx=Math.sin(t.h),dirz=Math.cos(t.h),rx=-dirz,rz=dirx;let lim=t.vmax;let blockedP=false;
+  const chk=(ox,oz,isP)=>{const dx=ox-t.x,dz=oz-t.z,al=dx*dirx+dz*dirz,la=dx*rx+dz*rz;if(al>0&&al<14&&Math.abs(la)<2.3){lim=Math.min(lim,al<6.5?0:Math.max(0,(al-6.5)*1.2));if(isP&&al<12)blockedP=true}};
+  for(const o of TRAF)if(o!==t)chk(o.x,o.z,false);chk(P.x,P.z,true);if(RV)chk(RV.x,RV.z,false);
+  if(t.stun>0)lim=0;
+  t.spd+=clamp(lim-t.spd,-14*dt,4*dt);if(t.spd<0)t.spd=0;
+  if(blockedP&&t.spd<1)t.blk+=dt;else t.blk=Math.max(0,t.blk-dt*2);
+  const ps=t.s;t.s+=t.sg*t.spd*dt;
+  const k=Math.round(t.s/PIT);
+  if(k>=0&&k<=5&&(ps-k*PIT)*(t.s-k*PIT)<=0&&t.lastK!==t.axis+t.L+':'+k&&t.spd>0){
+   const forced=(t.sg>0&&k===5)||(t.sg<0&&k===0);
+   if(forced||Math.random()<.34){const oldL=t.L;t.axis=t.axis==='x'?'z':'x';t.L=k*PIT;t.s=oldL;t.sg=oldL<=0?1:oldL>=MAXC?-1:(Math.random()<.5?1:-1);t.lastK=t.axis+t.L+':'+Math.round(oldL/PIT);t.ox=t.oz=0}
+   else t.lastK=t.axis+t.L+':'+k}
+  t.ox=(t.ox||0)*Math.max(0,1-dt*1.5);t.oz=(t.oz||0)*Math.max(0,1-dt*1.5);
+  tpos(t);t.mesh.userData.tail.color.setHex(t.spd<2?0xff3a28:0x7a1812);sync(t)}}
+/* ---- yayalar ---- */
+const PEDS=[];
+const NPCN=['Kemal','Ayşe Teyze','Hüseyin','Selin','Murat','Fatma Hanım','Ercan','Büşra','Cengiz','Gül','Orhan','Derya','Tuncay','Nazlı','Rıza Amca','Emre','Sevgi','Yusuf','Hakan','Dilek'];
+const NPCC=[0x8a4a4a,0x4a7a8a,0x7a7a4a,0x6a4a8a,0x4a8a5a,0x8a6a4a,0xc0c0c8,0x2a3a5a,0xa04a6a,0xd0b060];
+function mkNpc(o){const p=Object.assign({ph:rnd(0,6),wallet:ri(40,700),temper:Math.random(),tough:Math.random(),name:pick(NPCN),robbed:0,hold:0,down:0,flee:0,x:0,z:0,h:0,sp:0},o);p.mesh=makePed(o.col||pick(NPCC));p.mesh.userData.own=p;p.mesh.rotation.order='YXZ';p.hp=100;p.mesh.position.set(p.x,.34,p.z);scene.add(p.mesh);PEDS.push(p);return p}
+function spawnPeds(n){for(let i=0;i<n;i++)mkNpc({axis:Math.random()<.5?'x':'z',L:pick(RC),side:Math.random()<.5?1:-1,s:rnd(0,MAXC),dir:Math.random()<.5?1:-1,sp:rnd(1.1,1.8)});
+ for(const l of LM){if(!l.side||l.c===undefined)continue;const cnt=ri(2,4);for(let k=0;k<cnt;k++){const off=rnd(-10,10);let x,z,h;if(l.axis==='v'){x=l.c+l.side*7.7;z=l.s+off;h=l.side>0?-Math.PI/2:Math.PI/2}else{z=l.c+l.side*7.7;x=l.s+off;h=l.side>0?Math.PI:0}mkNpc({idle:true,x,z,h:h+rnd(-.5,.5)})}}
+ for(let i=0;i<14;i++){const ax=Math.random()<.5?'x':'z',c=pick(RC),sd=Math.random()<.5?-1:1,q=rnd(30,MAXC-30);if(((q%PIT)+PIT)%PIT<20)continue;const x=ax==='z'?c+7.7*sd:q,z=ax==='z'?q:c+7.7*sd;
+  const a=mkNpc({idle:true,x,z,h:rnd(0,6.28)});if(Math.random()<.6){const b=mkNpc({idle:true,x:x+Math.cos(a.h)*.9,z:z-Math.sin(a.h)*.9});a.h=Math.atan2(b.x-a.x,b.z-a.z);b.h=a.h+Math.PI}}}
+const DEAD=[];let CAMX=0,CAMZ=0;
+let ZN=-1,ZT=0;
+function zoneStep(dt){ZT-=dt;if(ZT>0)return;ZT=.7;const a=A();let z=-1;TERR.forEach((t,i)=>{if(a.x>t.x1&&a.x<t.x2&&a.z>t.z1&&a.z<t.z2)z=i});if(z!==ZN){ZN=z;if(z>=0)toast(TERR[z].n+(z===1?' · dikkat, Kargalar buralarda!':' · burası bizim!'),TERR[z].ln)}}
+function updPeds(dt){CAMX=A().x;CAMZ=A().z;while(DEAD.length){const d=DEAD.pop(),i=PEDS.indexOf(d);if(i<0)continue;scene.remove(d.mesh);PEDS.splice(i,1);mkNpc({axis:Math.random()<.5?'x':'z',L:pick(RC),side:Math.random()<.5?1:-1,s:rnd(0,MAXC),dir:Math.random()<.5?1:-1,sp:rnd(1.1,1.8)})}const fx=FT.x,fz=FT.z;for(const p of PEDS){
+ p.ph+=dt*6;
+ {const cd=Math.hypot(p.x-CAMX,p.z-CAMZ);p.mesh.visible=cd<125;if(p.dead){p.deadT=(p.deadT||0)+dt;if(p.deadT>50&&cd>40)DEAD.push(p)}}
+ if(p.down>0){p.down-=dt;p.fa=Math.min(1,(p.fa||0)+dt*4);const e=p.fa*p.fa*(3-2*p.fa),m=p.mesh;m.rotation.y=p.h;m.rotation.x=(p.fdir||-1)*1.52*e;m.rotation.z=(p.tw||0)*e;m.position.set(p.x,.34+.17*e,p.z);const L=m.userData.legs,A=m.userData.arms;
+  if(L){L[0].rotation.x=-.4*e;L[1].rotation.x=.5*e;L[0].rotation.z=.25*e;L[1].rotation.z=-.3*e;A[0].rotation.z=1.0*e;A[1].rotation.z=-1.1*e;A[0].rotation.x=-.5*e;A[1].rotation.x=-.2*e}
+  if(p.down<=0){p.fa=0;m.rotation.x=0;m.rotation.z=0;resetLimbs(m);if(p.tough>.55&&S.foot){p.aggr=9}else{p.flee=7}if(!p.idle)p.dir*=-1}continue}
+ if(p.crew==='k'&&S.foot&&!INT&&!p.aggr&&!p.dead&&gt>(p.kt||0)&&Math.hypot(fx-p.x,fz-p.z)<6){p.aggr=8;p.kt=gt+14;toast('Karga: Burası bizim bölge, defol!','#ff6a4a')}
+ if(p.aggr>0){p.aggr-=dt;const d=Math.hypot(fx-p.x,fz-p.z);p.mesh.rotation.x=0;if(S.foot&&d>1.25){p.h=Math.atan2(fx-p.x,fz-p.z);p.x+=Math.sin(p.h)*3.3*dt;p.z+=Math.cos(p.h)*3.3*dt;p.ph+=dt*4;walkAnim(p.mesh,p.ph,1.3)}else if(S.foot){p.h=Math.atan2(fx-p.x,fz-p.z);p.cd=(p.cd||0)-dt;if(p.cd<=0){p.cd=1.2;S.life=Math.max(0,S.life-5);camShake=.35;tone(120,.12,'sawtooth',.08);toast('Yumruk yedin!','#ff6a4a')}const a=p.mesh.userData.arms;a[1].rotation.x=-1.4*Math.max(0,Math.sin(gt*9))}
+  p.mesh.position.set(p.x,.34,p.z);p.mesh.rotation.y=p.h;if(p.aggr<=0)p.flee=5;continue}
+
+ if(p.hold>0)p.hold-=dt;
+ const fl=p.flee>0;if(fl)p.flee-=dt;
+ const dP=S.foot&&S.mode==='play'?Math.hypot(fx-p.x,fz-p.z):99;
+ if(p.idle){
+  if(fl){p.x+=Math.sin(p.h)*4.6*dt;p.z+=Math.cos(p.h)*4.6*dt;walkAnim(p.mesh,p.ph*1.4,1)}
+  else{if(dP<5){const th=Math.atan2(fx-p.x,fz-p.z);p.h+=wrap(th-p.h)*Math.min(1,dt*3)}walkAnim(p.mesh,gt*1.3+p.ph,.07)}
+  p.mesh.position.set(p.x,.34,p.z);p.mesh.rotation.y=p.h;continue}
+ if(dP<2.8&&!fl){p.h=Math.atan2(fx-p.x,fz-p.z);p.mesh.rotation.y=p.h;walkAnim(p.mesh,0,0);p.mesh.position.set(p.x,.34,p.z);continue}
+ if(p.hold>0){walkAnim(p.mesh,0,0);continue}
+ p.s+=p.dir*p.sp*(fl?2.6:1)*dt;if(p.s>MAXC+8||p.s<-8)p.dir*=-1;const o=p.L+p.side*7.7;
+ if(p.axis==='x'){p.x=p.s;p.z=o}else{p.x=o;p.z=p.s}
+ p.mesh.position.set(p.x,.34+Math.abs(Math.sin(p.ph))*.04,p.z);walkAnim(p.mesh,p.ph,fl?1.3:.9);
+ p.h=p.axis==='x'?(p.dir>0?Math.PI/2:-Math.PI/2):(p.dir>0?0:Math.PI);p.mesh.rotation.y=p.h}}
+
+/* ---- rakip ve polis ---- */
+const PATH=[[210,140],[560,140],[560,560],[140,560],[140,140],[350,140]],CUM=[0];
+for(let i=1;i<PATH.length;i++)CUM.push(CUM[i-1]+Math.hypot(PATH[i][0]-PATH[i-1][0],PATH[i][1]-PATH[i-1][1]));
+const TOTAL=CUM[CUM.length-1],LASTP=PATH[PATH.length-1];
+function progOf(o){const a=PATH[o.k],b=PATH[o.k+1],sx=b[0]-a[0],sz=b[1]-a[1],L=Math.hypot(sx,sz);return CUM[o.k]+clamp(((o.x-a[0])*sx+(o.z-a[1])*sz)/(L*L),0,1)*L}
+function advanceK(o){while(o.k<PATH.length-2&&Math.hypot(o.x-PATH[o.k+1][0],o.z-PATH[o.k+1][1])<18)o.k++}
+function pointAt(s){s=clamp(s,0,TOTAL);let k=0;while(k<CUM.length-2&&CUM[k+1]<s)k++;const a=PATH[k],b=PATH[k+1],t=(s-CUM[k])/(CUM[k+1]-CUM[k]);return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}
+const finished=o=>o.k===PATH.length-2&&Math.hypot(o.x-LASTP[0],o.z-LASTP[1])<18;
+function aiInput(c,tx,tz){const ang=Math.atan2(tx-c.x,tz-c.z),diff=wrap(ang-c.h);return{steer:-clamp(diff*2.2,-1,1),diff}}
+function updRival(dt){const r=RV;if(!r)return;
+ if(RACE.cd>0){r.vx=r.vz=0;sync(r);return}
+ advanceK(r);const prog=progOf(r),tp=pointAt(prog+16),ai=aiInput(r,tp[0],tp[1]);
+ let cd=1e9;for(let j=1;j<PATH.length-1;j++){const d=CUM[j]-prog;if(d>0){cd=d;break}}
+ const f=cd<50?.5+.5*(cd/50):1,gap=(RACE.pp-prog)/50;let rb=1;if(gap>60/50*1.2)rb=.96;else if(gap<-80/50)rb=1.04;
+ const tgt=r.max*f*rb*(1+Math.sin(RACE.t*.7)*.015);
+ stepCar(r,{gas:r.sp<tgt,brake:r.sp>tgt+3,steer:ai.steer},dt,{maxS:r.max*1.05,acc:11,grip:7,turn:2.1});
+ collide(r,1.4,0);bounds(r);sync(r)}
+function startChase(msg){if((S.star|0)<1)S.star=1;toast(msg||'ZABITA PEŞİNDE! KAÇ!','#ff5a4a');tone(760,.3,'sawtooth',.05)}
+function endChase(){S.star=0;TAGCHASE=0;zabClear()}
+function addStar(){S.star=Math.min(3,(S.star|0)+1);toast('★'.repeat(S.star)+' Zabıta seni arıyor!','#ff5a4a');tone(760,.25,'sawtooth',.05)}
+const CREW=[];let crewHold=false;
+const crewAllowed=()=>clamp(Math.floor((S.resp|0)/100),0,5);
+const inTak=()=>{const a=A(),t=TERR[0];return a.x>t.x1&&a.x<t.x2&&a.z>t.z1&&a.z<t.z2};
+function crewSpawn(){const a=A(),an=rnd(0,6.283),m=makeHuman({shirt:0x2f9a50,pants:0x1c2a2a,skin:pick(SKIN),hair:pick(HAIR),curly:Math.random()<.5,stripe:[.95,.95,.95],shoe:0xeeeeee});m.rotation.order='YXZ';scene.add(m);const c={x:a.x+Math.cos(an)*12,z:a.z+Math.sin(an)*12,h:0,vx:0,vz:0,ph:rnd(0,6),mesh:m,name:pick(['Zeki','Pıtır','Cano','Tolga','Berk','Emre','Yasin','Kaan']),tgt:null,atk:0};CREW.push(c);return c}
+function crewClear(){while(CREW.length)scene.remove(CREW.pop().mesh)}
+function whistle(){if(S.mode!=='play'||INT||FADEBUSY)return;const al=crewAllowed();tone(1750,.12,'sine',.07);setTimeout(()=>tone(2350,.22,'sine',.07),140);
+ if(CREW.length){crewMenu();return}
+ if(!inTak()){toast('Islık için Taklacılar bölgesinde (yeşil alan) olmalısın','#ffd37a');return}
+ if(al<1){toast('Arkadaş çağırmak için saygınlık 100 gerekir · şimdi '+Math.round(S.resp),'#ffd37a');return}
+ while(CREW.length<al)crewSpawn();toast(al+' arkadaşın ıslığı duydu, geliyor!','#6ae08a')}
+function crewMenu(){openMenu('Ekip · Saygınlık '+Math.round(S.resp),()=>{const it=[];if(CREW.length<crewAllowed()&&inTak())it.push({t:'Daha çağır',sub:'Saygınlığına göre '+crewAllowed()+' kişi',stay:true,go:()=>{while(CREW.length<crewAllowed())crewSpawn()}});
+  it.push({t:crewHold?'Peşimden gel':'Burada bekle',stay:true,go:()=>{crewHold=!crewHold}});CREW.forEach(c=>it.push({t:c.name+' · ekipten çıkar',stay:true,go:()=>{const i=CREW.indexOf(c);if(i>=0){scene.remove(c.mesh);CREW.splice(i,1)}}}));if(CREW.length)it.push({t:'Hepsini gönder',go:()=>{crewClear()}});it.push({t:'Kapat',go:()=>{}});return it},{info:()=>CREW.length+' kişi'})}
+function crewStep(dt){const a=A(),n=CREW.length;for(let i=0;i<n;i++){const c=CREW[i];c.mesh.visible=!INT;if(INT)continue;
+  let tx,tz,sp=S.foot?6.6:10;if(c.tgt&&(c.tgt.dead||c.tgt.hp<=0))c.tgt=null;
+  if(c.tgt&&c.tgt.down<1e8){tx=c.tgt.x;tz=c.tgt.z}else{const an=a.h+Math.PI+(i-(n-1)/2)*.6,r=S.foot?2.8:4.5;tx=crewHold?c.x:a.x+Math.sin(an)*r;tz=crewHold?c.z:a.z+Math.cos(an)*r}
+  const dx=tx-c.x,dz=tz-c.z,d=Math.hypot(dx,dz),pd=Math.hypot(a.x-c.x,a.z-c.z);
+  if(pd>65&&!crewHold){const an=a.h+Math.PI;c.x=a.x+Math.sin(an)*14+rnd(-4,4);c.z=a.z+Math.cos(an)*14+rnd(-4,4)}
+  let v=0;if(d>(c.tgt?1.3:1.1)){v=Math.min(sp,d*2.2+1.5);c.h=Math.atan2(dx,dz);c.x+=Math.sin(c.h)*v*dt;c.z+=Math.cos(c.h)*v*dt}else if(!c.tgt){c.h+=wrap(a.h-c.h)*Math.min(1,dt*3)}
+  c.atk-=dt;if(c.tgt&&d<1.7){c.h=Math.atan2(dx,dz);if(c.atk<=0){c.atk=1.1;c.pun=.4;hitNpc(c.tgt,14,false)}}
+  for(const o of CREW){if(o===c)continue;const ox=c.x-o.x,oz=c.z-o.z,od=Math.hypot(ox,oz);if(od<.9&&od>.01){c.x+=ox/od*.04;c.z+=oz/od*.04}}
+  collide(c,.45,0);c.ph+=dt*v*1.5;walkAnim(c.mesh,c.ph,Math.min(1,v/3));
+  if(c.pun>0){c.pun-=dt;c.mesh.userData.arms[1].rotation.x=-1.5*Math.sin((c.pun/.4)*Math.PI)}
+  c.mesh.position.set(c.x,gY(c.x,c.z)+Math.abs(Math.sin(c.ph))*.04*Math.min(1,v/3),c.z);c.mesh.rotation.y=c.h}}
+let TAGCHASE=0;const ZAB=[];let zFar=0;
+function zabClear(){while(ZAB.length){const c=ZAB.pop();scene.remove(c.mesh)}zFar=0}
+function zabSpawn(){const a=A(),an=Math.random()*6.283;let x=a.x+Math.cos(an)*62,z=a.z+Math.sin(an)*62;if(Math.abs(Math.cos(an))>Math.abs(Math.sin(an))){const r=RC.reduce((q,c)=>Math.abs(c-z)<Math.abs(q-z)?c:q,0);z=r+7.7}else{const r=RC.reduce((q,c)=>Math.abs(c-x)<Math.abs(q-x)?c:q,0);x=r+7.7}
+ x=clamp(x,2,698);z=clamp(z,2,698);const m=makeHuman({shirt:0x1f3f8f,pants:0x15203a,skin:pick(SKIN),hair:0x1a1a1a,cap:0x1f3f8f,shoe:0x101010});m.rotation.order='YXZ';scene.add(m);ZAB.push({x,z,h:0,vx:0,vz:0,ph:rnd(0,6),mesh:m,down:0})}
+function zabCatch(){const n=(S.caught|0)+1;S.caught=n;zabClear();S.star=0;TAGCHASE=0;if(typeof tagStop==='function')tagStop(true);P.vx=P.vz=P.sp=0;FT.vx=FT.vz=0;
+ if(n===1)say([['Zabıta','Dur bakalım delikanlı! Elimden kurtulamazsın.'],['Zabıta','Neyse, ilk seferin. Bu sefer bir şey yapmıyorum, ama seni not ettim.']]);
+ else if(n===2)say([['Zabıta','Yine sen! Yazılı uyarı tutanağı tutuyorum.'],['Zabıta','Bir daha yakalanırsan nezarethane. Anlaştık mı?']]);
+ else{S.caught=0;say([['Zabıta','Üçüncü kez! Kelepçeyi tak. Bir dakika nezarette soğuk soğuk düşün.'],()=>{jail60();return[]}])}}
+let JW=null;function jail60(){JW={t:60};setBlack(true);$('jt').style.display='grid';spawnAt('karakol')}
+function zabStep(dt){const want=Math.max(S.star|0,TAGCHASE?1:0),a=A();
+ if(INT||JW||S.mode!=='play')return;
+ while(ZAB.length<want)zabSpawn();
+ while(ZAB.length>want){let bi=0,bd=-1;ZAB.forEach((c,i)=>{const d=Math.hypot(c.x-a.x,c.z-a.z);if(d>bd){bd=d;bi=i}});scene.remove(ZAB[bi].mesh);ZAB.splice(bi,1)}
+ if(!ZAB.length){zFar=0;return}
+ let minD=1e9;const sp=(S.star|0)>=3?6.4:(S.star|0)===2?6.0:5.6;
+ for(const c of ZAB){const dx=a.x-c.x,dz=a.z-c.z,d=Math.hypot(dx,dz);minD=Math.min(minD,d);
+  if(c.down>0){c.down-=dt;c.mesh.rotation.x=-1.45*Math.min(1,(2.6-c.down)*5);if(c.mesh.userData.blob)c.mesh.userData.blob.visible=false;c.mesh.position.set(c.x,gY(c.x,c.z)+.17,c.z);if(c.down<=0){c.mesh.rotation.x=0;resetLimbs(c.mesh);if(c.mesh.userData.blob)c.mesh.userData.blob.visible=true}continue}
+  const run=d>7,v=run?sp:3.0;c.h=Math.atan2(dx,dz);c.vx=Math.sin(c.h)*v;c.vz=Math.cos(c.h)*v;
+  if(d>1.05){c.x+=c.vx*dt;c.z+=c.vz*dt}
+  for(const o of ZAB){if(o===c)continue;const ox=c.x-o.x,oz=c.z-o.z,od=Math.hypot(ox,oz);if(od<1.1&&od>.01){c.x+=ox/od*(1.1-od)*.5;c.z+=oz/od*(1.1-od)*.5}}
+  collide(c,.45,0);if(d<1.05){const k=(1.05-d)/1.05;c.x-=dx/(d||1)*k*.5;c.z-=dz/(d||1)*k*.5}
+  c.ph+=dt*(run?11:6);walkAnim(c.mesh,c.ph,run?1.3:.8);c.mesh.rotation.y=c.h;c.mesh.position.set(c.x,gY(c.x,c.z)+Math.abs(Math.sin(c.ph))*.05,c.z);
+  const sv=Math.abs(a.sp||0);
+  if(d<1.7){if(!S.foot&&sv>=6){c.down=2.6;puff(c.x,.8,c.z,8,'#ddd',2,2.4);toast('Zabıtayı devirdin!','#ffd23a');camShake=.3}else if(d<1.45&&!FADEBUSY){zabCatch();return}}}
+ if(minD>78)zFar+=dt;else zFar=Math.max(0,zFar-dt*2);
+ if(zFar>7){zFar=0;if((S.star|0)>0){S.star--;toast('Bir yıldız düştü · '+(S.star?('★'.repeat(S.star)+' kaldı'):'Zabıta izini kaybetti'),'#7ac86a')}else{TAGCHASE=0;toast('Zabıta izini kaybetti','#7ac86a')}}}
+function updStars(){const e=$('stars'),n=S.star|0,h='★'.repeat(n)+'☆'.repeat(3-n),k=h+(TAGCHASE&&!n?'!':'');if(e._k!==k){e._k=k;e.innerHTML=[0,1,2].map(i=>`<span class="${i<n?'on':'off'}">★</span>`).join('')+(TAGCHASE&&!n?'<span class="on">!</span>':'')}e.classList.toggle('hot',n>0||!!TAGCHASE)}
+function updCop(dt){const c=COP.car;COP.t+=dt;const dx=P.x-c.x,dz=P.z-c.z,d=Math.hypot(dx,dz),ai=aiInput(c,P.x,P.z);
+ if(c.rev>0){c.rev-=dt;stepCar(c,{brake:true,steer:-ai.steer},dt,{maxS:30,acc:12,grip:7,turn:2.1})}
+ else{stepCar(c,{gas:true,steer:ai.steer,nit:false},dt,{maxS:Math.max(30,stats().maxS*.94),acc:12,grip:7,turn:2.1});if(Math.abs(c.sp)<2&&d>12){c.stuck+=dt;if(c.stuck>.9){c.stuck=0;c.rev=.9}}else c.stuck=0}
+ collide(c,1.4,0);bounds(c);sync(c);
+ const sir=c.mesh.userData.sir;if(sir){const f=Math.floor(COP.t*5)%2;sir[0].color.setHex(f?0xff2020:0x300808);sir[1].color.setHex(f?0x081030:0x2060ff)}
+ if(d<7.5&&Math.abs(P.sp)<28)COP.bust+=dt*(Math.abs(P.sp)<8?2:1);else COP.bust=Math.max(0,COP.bust-dt*.6);
+ if(d>150)COP.esc+=dt;else COP.esc=Math.max(0,COP.esc-dt);
+ const pe=$('pol');pe.style.display='block';$('polD').textContent=Math.round(d)+' m';$('polB').style.width=clamp(COP.bust/2.2*100,0,100)+'%';
+ if(COP.bust>=2.2){endChase();resolveBust();return}
+ if(COP.esc>4){endChase();S.sicil=clamp(S.sicil+4,0,150);S.resp+=4;toast('Polisi atlattın! Saygı +4','#7ac86a');tone(660,.3,'triangle',.05,300)}}
+
+/* ---- yol parası ---- */
+function extort(t){t.cool=90;S.flags.ext=(S.flags.ext||0)+1;P.vx=P.vz=0;
+ const who='Sürücü';
+ const steps=[['Hırt','Abi, camı aç. Bu sokaktan geçmenin bir bedeli var: yol parası.'],
+  {who,text:pick(['Ne yol parası kardeşim, çekil önümden.','Delikanlı, ne istiyorsun benden?','Yahu ben işe yetişiyorum, yol ver.']),opts:[
+   {t:'Para ver, rahat geç.',go:()=>extPay(t)},
+   {t:'Vermezsen dövüşürüz. (riskli)',go:()=>extFight(t)},
+   {t:'Şaka şaka abi, geç.',go:()=>[[who,'Allah akıl fikir versin sana.'],()=>{S.resp-=1;return[]}]}]}];
+ say(steps)}
+function extPay(t){const r=Math.random();
+ if(r<.5){const m=ri(80,350);return[[ 'Sürücü','Tamam tamam, al şunu. Yeter ki yolumu aç.'],()=>{S.money+=m;S.sicil=clamp(S.sicil+8,0,150);S.resp+=1;S.fam=clamp(S.fam-2,0,100);toast('+'+fmt(m)+' yol parası · sicil +8','#ffd37a');return[]}]}
+ if(r<.72)return[['Sürücü','Çekil yolumdan! Polisi arıyorum, 155!'],()=>{S.sicil=clamp(S.sicil+6,0,150);startChase('Sürücü polisi aradı! KAÇ!');return[]}];
+ if(r<.88)return[['Sürücü','Sana verirsem ben ne yiyeyim? Çekil önümden.'],()=>{S.sicil=clamp(S.sicil+4,0,150);S.resp-=1;return[]}];
+ return[['Sürücü','Sen Mustafa Usta\'nın oğlu değil misin? Utanmıyor musun yavrum? Babana söyleyeceğim!'],()=>{S.fam=clamp(S.fam-8,0,100);S.resp-=3;S.sicil=clamp(S.sicil+5,0,150);toast('Mahalle duydu: aile -8, saygı -3','#ff8a76');return[]}]}
+function extFight(t){const p=.42+Math.min(.28,S.resp/300)+(S.hp>60?.05:-.05);
+ if(Math.random()<p){const m=ri(200,700);return[['','Kapılar açıldı, kısa bir itiş kakış. Adam sonunda cüzdanını uzattı. Mahalle camdan seyretti.'],()=>{S.money+=m;S.sicil=clamp(S.sicil+18,0,150);S.resp+=3;S.fam=clamp(S.fam-6,0,100);toast('+'+fmt(m)+' · sicil +18 · aile -6','#ffd37a');if(Math.random()<.6)startChase('Biri polisi aradı! KAÇ!');return[]}]}
+ return[['','Bu sefer adam daha hazırlıklıydı. Seni sertçe itip kaçtı. Yüzün gözün berbat, cüzdanın hafifledi.'],()=>{const lose=Math.min(S.money,ri(100,300));S.money-=lose;S.hp=Math.max(5,S.hp-15);S.sicil=clamp(S.sicil+10,0,150);S.resp-=4;S.fam=clamp(S.fam-5,0,100);toast('-'+fmt(lose)+' · Tofaş hasar +15 · saygı -4','#ff8a76');if(Math.random()<.4)startChase('Yoldan geçen biri polisi aradı!');return[]}]}
+
+/* ---- işler ---- */
+const DEST=[['Eczane Apt. · Fatma Hanım',420,70],['Düğün salonu · acil tepsi',70,560],['Hastane çıkışı · Nuri Amca',560,490],['Okul servis durağı',350,700],['Sanayi sitesi · çaycı Kenan',700,210],['Sahil gazinosu · 12 kişilik',210,0],['Fırın · sıcak simit',0,490],['Mahalle düğünü · kebap',630,560]];
+function startJob(d,foot){if(S.foot&&!foot)mount(false);const dist=Math.hypot(d[1]-A().x,d[2]-A().z),limit=foot?Math.round(dist*1.3/5.4+16):Math.round(dist*1.45/(16*(1+.05*S.up.motor))+14);JOB={name:d[0],x:d[1],z:d[2],left:limit,limit,foot:!!foot};GPS=null;toast('Kurye başladı: '+d[0],'#ffd37a')}
+function startRace(i,bahis){if(S.foot)mount(false);const r=RIVALS[i];S.flags.bahis=bahis;
+ const rv={x:195,z:137.5,h:Math.PI/2,vx:0,vz:0,sp:0,steer:0,k:0,max:r.max/9000*34,mesh:makeCar({col:r.col,kind:r.kind,neon:r.neon,spoiler:r.spoiler})};
+ scene.add(rv.mesh);sync(rv);RV=rv;
+ place(195,143.5,Math.PI/2);P.k=0;JOB=null;GPS=null;endChase();
+ RACE={i,bahis,cd:3.4,t:0,pp:0,copAt:Math.random()<.18+S.sicil/250?rnd(14,26):0,ended:false};}
+function endRace(type){if(!RACE||RACE.ended)return;RACE.ended=true;const i=RACE.i,b=RACE.bahis;scene.remove(RV.mesh);RV=null;RACE=null;endChase();resolveRace(type,i,b)}
+function updRace(dt){const R=RACE;
+ if(R.cd>0){R.cd-=dt;const n=Math.ceil(R.cd);$('cd').style.display='block';$('cd').textContent=R.cd>.1?(n>3?'HAZIR':String(n)):'GAZ!';if(R.cd<=0){tone(880,.4,'square',.05);setTimeout(()=>{$('cd').style.display='none'},500)}else if(n!==R.ln){R.ln=n;tone(440,.12,'square',.04)}return}
+ R.t+=dt;advanceK(P);R.pp=progOf(P);const rp=progOf(RV);
+ if(R.copAt&&!COP&&R.t>R.copAt){startChase()}
+ setBeacon(PATH[P.k+1][0],PATH[P.k+1][1],0x44ff88);
+ if(finished(RV)){endRace('lose');return}
+ if(finished(P)){endRace('win');return}}
+
+/* ---- mini harita ---- */
+let BMAP=false;
+const bmx=$('bmc').getContext('2d');
+function drawBig(){const c=bmx;c.save();c.clearRect(0,0,720,720);c.fillStyle='#16241c';c.fillRect(0,0,720,720);c.translate(10,10);const K=700/700;
+ c.fillStyle='#26332b';for(let i=0;i<5;i++)for(let j=0;j<5;j++)c.fillRect(RC[i]+8,RC[j]+8,PIT-16,PIT-16);
+ for(const t of TERR){c.fillStyle=t.fill;c.fillRect(t.x1,t.z1,t.x2-t.x1,t.z2-t.z1);c.strokeStyle=t.ln;c.lineWidth=4;c.strokeRect(t.x1,t.z1,t.x2-t.x1,t.z2-t.z1);c.fillStyle='#fff';c.font='700 16px Oswald,sans-serif';c.textAlign='center';c.fillText(t.n,(t.x1+t.x2)/2,t.z1+22)}
+ c.strokeStyle='#7d8290';c.lineWidth=13;for(const r of RC){c.beginPath();c.moveTo(r,0);c.lineTo(r,700);c.moveTo(0,r);c.lineTo(700,r);c.stroke()}
+ c.fillStyle='#2f7a45';c.fillRect(306,319,88,62);
+ if(GPS||JOB){const T=JOB||GPS;c.strokeStyle='#8a4bd8';c.lineWidth=6;c.setLineDash([16,10]);c.beginPath();c.moveTo(A().x,A().z);c.lineTo(T.x,T.z);c.stroke();c.setLineDash([])}
+ const lab=(x,z,col,txt,r)=>{c.fillStyle=col;c.beginPath();c.arc(x,z,r,0,TAU);c.fill();c.strokeStyle='#fff';c.lineWidth=3;c.stroke();if(txt){c.fillStyle='#111';c.font='700 18px Oswald,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(txt,x,z+1)}};
+ for(const l of LM)lab(l.x,l.z,l.mc,l.ic,15);
+ c.fillStyle='#fff';c.font='700 15px Oswald,sans-serif';c.textAlign='center';for(const l of LM)c.fillText(l.n.split(' · ')[0],l.x,l.z-22);
+ if(typeof TAG!=='undefined'&&TAG){if(TAG.st==='pick'&&TAG.w)lab(TAG.w.position.x,TAG.w.position.z,'#ffd23a','Y',14);if(TAG.st==='ride')lab(TAG.to.door.x,TAG.to.door.z,'#6ae08a','V',14)}
+ for(const c of CREW)lab(c.x,c.z,'#2fd06a','',6);
+ if(RV)lab(RV.x,RV.z,'#e2452d','',9);if(COP)lab(COP.car.x,COP.car.z,'#2a6aff','',9);
+ const a=A();c.save();c.translate(a.x,a.z);c.rotate(-a.h+Math.PI);c.fillStyle='#ffd23a';c.strokeStyle='#000';c.lineWidth=3;c.beginPath();c.moveTo(0,-20);c.lineTo(-13,16);c.lineTo(0,9);c.lineTo(13,16);c.closePath();c.fill();c.stroke();c.restore();
+ c.restore()}
+function openBigMap(){if(S.mode!=='play'||uiOn()||FADEBUSY)return;BMAP=true;$('bmap').hidden=false;drawBig()}
+function closeBigMap(){BMAP=false;$('bmap').hidden=true}
+$('mm').onclick=openBigMap;$('bmx').onclick=closeBigMap;
+$('bmc').onclick=e=>{const r=$('bmc').getBoundingClientRect(),x=(e.clientX-r.left)/r.width*720-10,z=(e.clientY-r.top)/r.height*720-10;let b=null,bd=45;for(const l of LM){const d=Math.hypot(l.x-x,l.z-z);if(d<bd){bd=d;b=l}}
+ if(b){GPS={x:b.x,z:b.z,n:b.n};toast('İşaret: '+b.n,'#c9a2ff');closeBigMap()}else{GPS={x:clamp(x,0,700),z:clamp(z,0,700),n:'Seçilen nokta'};toast('İşaret konuldu','#c9a2ff');closeBigMap()}};
+const RAY=new THREE.Raycaster(),RV2=new THREE.Vector2();let TAP=null;
+const tapAt=e=>{if(S.mode!=='play'||uiOn()||BMAP)return;const r=renderer.domElement.getBoundingClientRect();RV2.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);RAY.setFromCamera(RV2,camera);
+ const objs=[];for(const p of PEDS)if(p.down<=0)objs.push(p.mesh);for(const q of TRAF)objs.push(q.mesh);
+ const hs=RAY.intersectObjects(objs,true);if(!hs.length)return;let o=hs[0].object;while(o&&!(o.userData&&o.userData.own))o=o.parent;if(o)TAP=o.userData.own};
+{const cv=renderer.domElement;cv.style.touchAction='none';let dp=null;cv.addEventListener('pointerdown',e=>{if(dp)return;dp={id:e.pointerId,x:e.clientX,y:e.clientY,mv:false};CAMIDLE=0});
+ cv.addEventListener('pointermove',e=>{if(!dp||e.pointerId!==dp.id)return;const dx=e.clientX-dp.x,dy=e.clientY-dp.y;if(!dp.mv&&Math.abs(dx)+Math.abs(dy)<8)return;dp.mv=true;if(INT||S.mode!=='play'||uiOn()||BMAP)return;CAMY=clamp(CAMY-dx*.0085,-3.2,3.2);CAMP=clamp(CAMP+dy*.006,-.3,1.1);dp.x=e.clientX;dp.y=e.clientY;CAMIDLE=0});
+ const up=e=>{if(!dp||e.pointerId!==dp.id)return;const w=dp;dp=null;if(!w.mv&&e.type==='pointerup')tapAt(e)};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up)}
+const mmx=$('mmc').getContext('2d');
+function drawMini(){const K=.42;mmx.save();mmx.clearRect(0,0,300,300);mmx.beginPath();mmx.arc(150,150,150,0,TAU);mmx.clip();mmx.fillStyle='#16241c';mmx.fillRect(0,0,300,300);
+ mmx.translate(150,190);mmx.rotate(A().h-Math.PI);mmx.scale(K,K);mmx.translate(-A().x,-A().z);
+ mmx.fillStyle='#26332b';for(let i=0;i<5;i++)for(let j=0;j<5;j++)mmx.fillRect(RC[i]+8,RC[j]+8,PIT-16,PIT-16);
+ for(const t of TERR){mmx.fillStyle=t.fill;mmx.fillRect(t.x1,t.z1,t.x2-t.x1,t.z2-t.z1)}
+ mmx.strokeStyle='#7d8290';mmx.lineWidth=13;mmx.lineCap='butt';for(const c of RC){mmx.beginPath();mmx.moveTo(c,-20);mmx.lineTo(c,720);mmx.moveTo(-20,c);mmx.lineTo(720,c);mmx.stroke()}
+ const T=navTarget();if(T){mmx.strokeStyle='#8a4bd8';mmx.lineWidth=7;mmx.setLineDash([22,14]);mmx.beginPath();mmx.moveTo(A().x,A().z);mmx.lineTo(T.x,T.z);mmx.stroke();mmx.setLineDash([])}
+ if(RACE){mmx.strokeStyle='rgba(68,255,136,.8)';mmx.lineWidth=7;mmx.beginPath();PATH.forEach((p,i)=>i?mmx.lineTo(p[0],p[1]):mmx.moveTo(p[0],p[1]));mmx.stroke()}
+ const dot=(x,z,col,r,txt)=>{mmx.save();mmx.translate(x,z);mmx.rotate(-(A().h-Math.PI));mmx.scale(1/K,1/K);mmx.fillStyle=col;mmx.beginPath();mmx.arc(0,0,r,0,TAU);mmx.fill();mmx.strokeStyle='#fff';mmx.lineWidth=2;mmx.stroke();if(txt){mmx.fillStyle='#111';mmx.font='700 12px Oswald,sans-serif';mmx.textAlign='center';mmx.textBaseline='middle';mmx.fillText(txt,0,1)}mmx.restore()};
+ for(const l of LM)dot(l.x,l.z,l.mc,10,l.ic);
+ if(typeof TAG!=='undefined'&&TAG){if(TAG.st==='pick'&&TAG.w)dot(TAG.w.position.x,TAG.w.position.z,'#ffd23a',12,'Y');if(TAG.st==='ride')dot(TAG.to.door.x,TAG.to.door.z,'#6ae08a',12,'V')}
+ for(const c of CREW)dot(c.x,c.z,'#2fd06a',5,'')
+ if(T)dot(T.x,T.z,'#8a4bd8',9,'');if(RV)dot(RV.x,RV.z,'#e2452d',7,'');if(COP)dot(COP.car.x,COP.car.z,Math.floor(gt*4)%2?'#ff2a2a':'#2a6aff',8,'');
+ mmx.restore();mmx.fillStyle='#fff';mmx.beginPath();mmx.moveTo(150,170);mmx.lineTo(141,196);mmx.lineTo(150,190);mmx.lineTo(159,196);mmx.closePath();mmx.fill()}
+function navTarget(){if(RACE&&RACE.cd<=0)return{x:PATH[P.k+1][0],z:PATH[P.k+1][1],t:'Yarış',s:'Sıradaki kontrol noktası'};if(JOB)return{x:JOB.x,z:JOB.z,t:'Kurye',s:JOB.name};if(GPS)return{x:GPS.x,z:GPS.z,t:'İşaret',s:GPS.n};return null}
+
+/* ---- HUD ---- */
+const H$={};for(const id of ['clk','mny','spdV','nbi','hpi','navT','navS','navAr','htB','htS','bAct','stF','stS','stR'])H$[id]=$(id);
+let hc={};const setT=(id,v)=>{if(hc[id]!==v){hc[id]=v;H$[id].textContent=v}};
+function hud(){const T=navTarget();{const gl=game.classList;gl.toggle('foot',!!S.foot);gl.toggle('motor',S.veh==='motor');const nl=$('bNit').lastElementChild,tx=S.foot?'KOŞ':'NİTRO';if(nl.textContent!==tx)nl.textContent=tx}
+
+ setT('clk',`Gün ${Math.min(S.day,DEADLINE)}   ${String(Math.floor(S.min/60)%24).padStart(2,'0')}:${String(Math.floor(S.min%60)).padStart(2,'0')}`);setT('mny','₺'+Math.round(S.money).toLocaleString('tr-TR'));
+ setT('spdV',String(Math.round(Math.abs(A().sp)*3.6)));H$.nbi.style.width=clamp(P.nit/P.nitMax*100,0,100)+'%';H$.hpi.style.width=clamp(S.hp,0,100)+'%';H$.hpi.style.background=S.hp<35?'#e2452d':'#7ac86a';
+ H$.stF.firstElementChild.style.height=clamp(S.life,0,100)+'%';H$.stS.firstElementChild.style.height=clamp(S.food,0,100)+'%';H$.stR.firstElementChild.style.height=clamp(S.water,0,100)+'%';
+ {const ln=locName(A().x,A().z);if(hc.loc!==ln){hc.loc=ln;$('loc').textContent=ln}const wt=WH.cur>1?'TEK TEKER '+WH.t.toFixed(1).replace('.',',')+' sn':'';if(hc.wt!==wt){hc.wt=wt;$('whT').textContent=wt}}
+ const nav=$('nav');if(T){nav.hidden=false;const dx=T.x-A().x,dz=T.z-A().z,fx=Math.sin(A().h),fz=Math.cos(A().h),tf=dx*fx+dz*fz,tr=-dx*fz+dz*fx,dist=Math.hypot(dx,dz);setT('navT',T.t+' · '+Math.round(dist)+' m');setT('navS',T.s);H$.navAr.style.transform=`rotate(${Math.atan2(tr,tf)*57.3}deg)`}else nav.hidden=true;
+ let b='',s='';if(RACE&&RACE.cd<=0&&RV){const gap=Math.round((RACE.pp-progOf(RV))),ahead=gap>=0;b=ahead?'1.':'2.';s=`${ahead?'+':'-'}${Math.abs(gap)} m · ${RIVALS[RACE.i].short}${RACE.bahis?' · bahis '+fmt(RACE.bahis):''}`}
+ else if(JOB){b=JOB.left.toFixed(1)+' sn';s=JOB.name}
+ else if(S.stunt&&SM()){const m=SM();b=Math.round(stuntVal(m))+' / '+m.goal+' m';s=m.t}
+ else if(WH.cur>6){b=Math.round(WH.cur)+' m';s='ÖN TEKER'}
+ setT('htB',b);setT('htS',s);$('htB').style.color=JOB&&JOB.left<8?'#ff5a4a':'#ffd37a';
+ const act=H$.bAct;act.hidden=!(NPCT||NEAR||EXTC||MNT||DISM);if(NPCT)setT('bAct','KONUŞ');else if(NEAR)setT('bAct',NEAR.door?'GİR':'EYLEM');else if(EXTC)setT('bAct','PARA İSTE');else if(MNT)setT('bAct',Math.hypot(FT.x-P.x,FT.z-P.z)<5?'BİN':'ÇAĞIR ₺100');else if(DISM)setT('bAct','İN')}
+
+/* ---- taklacı işleri ---- */
+const STUNTS=[{id:'w150',t:'Tek seferde 150 m ön teker',goal:150,mode:'single',reward:900,rep:8},{id:'w500',t:'Toplam 500 m ön teker',goal:500,mode:'total',reward:1800,rep:12},{id:'w300',t:'Tek seferde 300 m ön teker',goal:300,mode:'single',reward:4000,rep:22}];
+const SM=()=>STUNTS.find(x=>x.id===S.stunt);
+const stuntVal=m=>m.mode==='single'?WH.cur:Math.max(0,(S.wheelTot||0)-(S.stunt0||0));
+function stuntDone(m){S.stunt=null;S.money+=m.reward;S.resp+=m.rep;S.stuntsDone=(S.stuntsDone||0)+1;S.flags['st_'+m.id]=1;toast(`İş bitti! +${fmt(m.reward)} · saygı +${m.rep}`,'#ffd37a');tone(990,.2,'triangle',.06)}
+
+/* ---- ana simülasyon ---- */
+function simulate(dt){
+ const st=stats(),cd=RACE&&RACE.cd>0;
+ if(!cd)S.min+=dt*TS;
+ {const gm=dt*TS;S.food=Math.max(0,S.food-gm*.083);S.water=Math.max(0,S.water-gm*.115);
+  if(S.food<12||S.water<12){S.life-=dt*.6;if(!S._hw||gt-S._hw>20){S._hw=gt;toast(S.water<12?'Susadın! Bir şey iç.':'Acıktın! Bir şey ye.','#ff8a76')}}else if(S.food>45&&S.water>45)S.life=Math.min(100,S.life+dt*.45);
+  if(S.life<=0&&!UI.cur){S.life=1;faint();return}}
+ const ctl=cd?{}:keys,mt=S.veh==='motor';
+ P.nitMax=60+28*S.up.nitro;if(P.nit>P.nitMax)P.nit=P.nitMax;
+ if(P.sig!==S.veh+S.color+S.up.spoiler+S.up.neon)buildPlayer();
+ let imp=0,inp={};const vd=VD();
+ if(S.foot){footStep(dt,ctl);P.wh=0;P.sp=0;P.vx=P.vz=0;sync(P);
+  for(const t of TRAF){if(Math.abs(t.x-FT.x)>8||Math.abs(t.z-FT.z)>8)continue;const q=carVsRect(FT.x,FT.z,.5,t);if(q){FT.x+=q.nx*q.pen;FT.z+=q.nz*q.pen;if(t.spd>5){camShake=.4;toast('Araba çarptı!','#ff5a4a');S.fam=clamp(S.fam-1,0,100);t.stun=1.2}}}}
+ else{
+  const wheel=mt&&(!!ctl.s||!!ctl.w)&&!!ctl.u&&P.sp>7&&!cd&&!UI.cur;
+  inp={gas:!!ctl.u,brake:!!ctl.d,steer:(ctl.r?1:0)-(ctl.l?1:0),hand:!mt&&!!ctl.s,nit:!!ctl.n};if(wheel)inp.steer*=.55;
+  P.wh+=((wheel?.62:0)-P.wh)*Math.min(1,5*dt);
+  stepCar(P,inp,dt,st);gravity(P,dt);
+  if(wheel){WH.t=(WH.t||0)+dt;WH.cur+=P.sp*dt;S.wheelTot=(S.wheelTot||0)+P.sp*dt}else if(WH.cur>0){WH.t=0;if(WH.cur>=30)toast('Ön teker: '+Math.round(WH.cur)+' m','#ffd37a');WH.best=Math.max(WH.best,WH.cur);WH.cur=0}
+  imp=Math.max(collide(P,vd.r,vd.o),collide(P,vd.r,-vd.o));if(bounds(P))imp=Math.max(imp,2);
+  for(const t of TRAF){if(Math.abs(t.x-P.x)>8||Math.abs(t.z-P.z)>8)continue;const fx=Math.sin(P.h),fz=Math.cos(P.h);
+   for(const off of [vd.o,-vd.o]){const q=carVsRect(P.x+fx*off,P.z+fz*off,vd.r,t);if(q){P.x+=q.nx*q.pen;P.z+=q.nz*q.pen;const vr=(P.vx-t.vx)*q.nx+(P.vz-t.vz)*q.nz;if(vr<0){P.vx-=1.25*vr*q.nx;P.vz-=1.25*vr*q.nz;imp=Math.max(imp,-vr);t.stun=1.6;t.ox=(t.ox||0)-q.nx*.4;t.oz=(t.oz||0)-q.nz*.4;
+     if(-vr>7&&t.cool<=0){t.cool=3;if(-vr>13&&!COP&&!RACE&&Math.random()<.35)startChase('Kazayı gören polis kovalıyor!')}}}}}
+  for(const p of PEDS){if(p.down>0||Math.abs(p.x-P.x)>3||Math.abs(p.z-P.z)>3)continue;if(Math.hypot(p.x-P.x,p.z-P.z)<vd.r+.55&&Math.abs(P.sp)>4.5){p.down=5;S.sicil=clamp(S.sicil+7,0,150);S.resp-=1;toast('Birine çarptın!','#ff5a4a');camShake=.3;P.vx*=.6;P.vz*=.6;if(!COP&&!RACE&&Math.random()<.45)startChase('Yayaya çarptın, polis peşinde!')}}
+  if(imp>5.5){const dm=(imp-4)*(mt?1.35:.9);S.hp=Math.max(0,S.hp-dm);camShake=.5;WH.cur=0;P.wh=0;S.sicil=clamp(S.sicil+1,0,150);toast(`ÇARPTIN! (-${Math.round(dm)} hasar)`,'#ff5a4a');tone(110,.3,'sawtooth',.08,-60)}
+  if(S.hp<=0&&!UI.cur){resolveWreck();return}
+  sync(P);P.mesh.userData.tail.color.setHex(inp.brake||P.sp<-.5?0xff3a28:0x7a1812)}
+ if(S.stunt&&SM()&&!S.foot){const m=SM();if(stuntVal(m)>=m.goal)stuntDone(m)}
+ {const ax=A();sun.position.set(ax.x+70,120,ax.z+45);sun.target.position.set(ax.x,0,ax.z)}
+ head.position.set(P.x+Math.sin(P.h)*1.5,1.1,P.z+Math.cos(P.h)*1.5);headT.position.set(P.x+Math.sin(P.h)*30,.4,P.z+Math.cos(P.h)*30);
+ updTraffic(dt);updPeds(dt);zoneStep(dt);crewStep(dt);zabStep(dt);if(typeof tagStep==='function')tagStep(dt);updSnow(dt);updPart(dt);if(!S.foot&&Math.abs(P.sp)>1&&Math.random()<dt*14)puff(P.x-Math.sin(P.h)*1.7,.45,P.z-Math.cos(P.h)*1.7,1,'#b4b4b4',.5,.9);
+ if(RACE){updRace(dt);if(RV&&RACE)updRival(dt)}
+ if(COP)updCop(dt);
+ if(JOB){JOB.left-=dt;setBeacon(JOB.x,JOB.z,0xffcf5a);if(Math.hypot(A().x-JOB.x,A().z-JOB.z)<11){const j=JOB;JOB=null;resolveJob('done',j)}else if(JOB.left<=0){const j=JOB;JOB=null;resolveJob('late',j)}}
+ else if(GPS&&!RACE){setBeacon(GPS.x,GPS.z,0x8a4bd8);if(Math.hypot(P.x-GPS.x,P.z-GPS.z)<12){toast('Vardın: '+GPS.n,'#c9a2ff');GPS=null;setBeacon(null)}}
+ else if(!RACE)setBeacon(null);
+ // yakın yer/yol parası
+ NEAR=null;EXTC=null;MNT=false;DISM=false;NPCT=null;const ax=A();
+ if(!RACE&&(S.foot||Math.abs(P.sp)<3)){let bd=S.foot?2.6:2.2;for(const p of PEDS){if(p.down>0)continue;const d=Math.hypot(p.x-A().x,p.z-A().z);if(d<bd){bd=d;NPCT=p}}}
+ if(!RACE){for(const l of LM){if(l.id==='kopru'&&Math.hypot(ax.x-l.x,ax.z-l.z)<11&&Math.abs(ax.sp||0)<14){NEAR=l;break}}
+  if(!NEAR&&S.foot&&!INT&&Math.hypot(FT.x-P.x,FT.z-P.z)>5.5)for(const l of LM){if(l.door&&Math.hypot(ax.x-l.door.x,ax.z-l.door.z)<7){NEAR=l;break}}
+  if(INCD>0)INCD-=dt;
+  if(!INT&&INCD<=0)for(const l of LM){if(!l.door)continue;const dd=Math.hypot(ax.x-l.door.x,ax.z-l.door.z);if(dd<3.3&&Math.abs(ax.sp||0)<5&&(S.foot||Math.abs(ax.sp||0)>.3)){if(INTR.indexOf(l.id)>=0){enterShop(l)}else if(S.foot){INCD=8;P.vx=P.vz=0;FT.vx=FT.vz=0;(ACTMAP[l.id]||(()=>{}))()}break}}
+  if(!NEAR&&!S.foot&&!COP&&Math.abs(P.sp)<4)for(const t of TRAF)if((t.blk>.35||t.spd<.8)&&t.cool<=0&&Math.hypot(P.x-t.x,P.z-t.z)<10){EXTC=t;EXTK={t,left:.9};break}
+  if(!EXTC&&EXTK&&!S.foot&&!COP){EXTK.left-=dt;if(EXTK.left>0&&EXTK.t.cool<=0&&Math.hypot(P.x-EXTK.t.x,P.z-EXTK.t.z)<13)EXTC=EXTK.t}}
+ if(!NEAR&&!EXTC&&!RACE&&!COP&&!INT){if(S.foot)MNT=true;else if(Math.abs(P.sp)<2)DISM=true}
+ if(hit.a&&!uiOn()){if(NPCT){FT.vx=FT.vz=0;npcTalk(NPCT)}else if(NEAR){P.vx=P.vz=0;P.sp=0;FT.vx=FT.vz=0;(INTR.indexOf(NEAR.id)>=0?(()=>enterShop(NEAR)):(ACTMAP[NEAR.id]||(()=>{})))()}else if(EXTC)extort(EXTC);else if(MNT)callOrMount();else if(DISM)dismount()}
+ if(TAP){const o=TAP;TAP=null;if(!uiOn()&&!RACE){const d=Math.hypot(o.x-A().x,o.z-A().z);
+  if(o.wallet!==undefined){if(d<5.5){FT.vx=FT.vz=0;npcTalk(o)}else toast('Yaklaş · '+Math.round(d)+' m','#ffd37a')}
+  else if(S.foot)toast('Araca binmeden yol kesemezsin','#ffd37a');
+  else if(d<13&&Math.abs(P.sp)<5&&o.cool<=0)extort(o);else if(o.cool>0)toast('Bu sürücüden zaten istedin','#ff8a76');else toast('Yaklaş ve önünü kes · '+Math.round(d)+' m','#ffd37a')}}
+ if(hit.f&&!uiOn()&&S.foot&&!INT&&FT.punch<=0&&FT.kick<=0){FT.punch=.42;FT.pend='f'}
+ if(hit.t&&!uiOn()&&S.foot&&!INT&&FT.punch<=0&&FT.kick<=0){FT.kick=.55;FT.pend='t'}
+ if(FT.pend&&((FT.pend==='f'&&FT.punch<.24)||(FT.pend==='t'&&FT.kick<.3))){const kk=FT.pend==='t';FT.pend=0;let bn=null,bd=2.5;for(const p of PEDS){if(p.dead||p.down>0)continue;const d=Math.hypot(p.x-FT.x,p.z-FT.z);if(d<bd&&Math.cos(Math.atan2(p.x-FT.x,p.z-FT.z)-FT.h)>.2){bd=d;bn=p}}if(bn)hitNpc(bn,kk?34:22,kk);else{tone(200,.06,'triangle',.05)}}
+ if(hit.v&&!uiOn()&&!INT)whistle();
+ if(hit.g&&!uiOn()){if(S.foot){FT.emo=1.8;toast(pick(['Naber mahalle!','Taklacılar burada!','Selam kanka!','Bu mahalle bizim!']),'#ffd23a')}else toast('Hırt korna çaldı','#ccd')}
+ if(hit.x&&!uiOn())openStatus();
+ if(hit.m){snd=!snd;toast(snd?'Ses açık':'Ses kapalı','#ccd')}
+ if(S.min>=1440&&!S.mnLock)midnight();
+ for(const l of LM){const d=Math.hypot(P.x-l.x,P.z-l.z);l.beam.visible=l.ring.visible=d<170;if(d<170){const pu=.5+.5*Math.sin(gt*3+l.x);l.ring.material.opacity=.45+.4*pu;l.beam.material.opacity=.1+.1*pu}}
+ BEACON.userData.r.rotation.y=gt;
+ hornSet(!!keys.h&&!S.foot&&!uiOn(),S.veh);
+ if(keys.h&&!S.foot)for(const p of PEDS){if(p.idle&&p.flee<=0&&Math.hypot(p.x-P.x,p.z-P.z)<11)p.flee=2.5;else if(!p.idle&&p.flee<=0&&Math.hypot(p.x-P.x,p.z-P.z)<9)p.flee=1.5}
+ engineSet(S.foot?0:clamp(Math.abs(P.sp)/(st.maxS*1.2),0,1.2),!S.foot);
+ hud()}
+/* ---- kamera ---- */
+function updCamera(dt){
+ if(window.__cam){const c=window.__cam;camera.position.set(c[0],c[1],c[2]);camera.lookAt(c[3],c[4],c[5]);return}
+ if(S.mode==='title'){const a=gt*.18;camera.position.set(P.x+Math.cos(a)*10,3.2,P.z+Math.sin(a)*10);camera.lookAt(P.x,1,P.z);return}
+ if(INT){camPos.set(FT.x,4.4,FT.z+5.2);camera.position.copy(camPos);camera.lookAt(FT.x,1.15,FT.z-.5);return}
+ if(hit.c)camMode=(camMode+1)%2;
+ const T=A(),ft=S.foot,mt=S.veh==='motor';
+ camH+=wrap(T.h-camH)*Math.min(1,dt*(ft?1.8:4.5));CAMIDLE+=dt;if(CAMIDLE>2.2){const kk=Math.exp(-dt*1.8);CAMY*=kk;CAMP*=kk}
+ const d=ft?(camMode?7:4.6):(camMode?13:8.4)*(mt?.85:1),hh=ft?(camMode?3.8:2.5):(camMode?5.6:3.4)*(mt?.9:1);
+ const ca=camH+CAMY;let d2=d*(1-Math.max(0,CAMP)*.2),hh2=hh+CAMP*d*.8;
+ {const sx=Math.sin(ca),cz2=Math.cos(ca);let tt=1;for(let t=.1;t<=1.001;t+=.06){const x=T.x-sx*d2*t,z=T.z-cz2*d2*t;let hit=false;for(const q of solidsAround(x,z,1.5)){if(x>q.x1-.7&&x<q.x2+.7&&z>q.z1-.7&&z<q.z2+.7){hit=true;break}}if(hit){tt=Math.max(.1,t-.12);break}}d2*=tt;if(tt<1)hh2+=(1-tt)*d*.35}
+ const tx=T.x-Math.sin(ca)*d2,tz=T.z-Math.cos(ca)*d2;
+ if(!camInit){camPos.set(tx,hh2,tz);camInit=true}
+ camPos.x=tx;camPos.z=tz;camPos.y+=((hh2+(T.y||0))-camPos.y)*Math.min(1,dt*6);
+ camShake=Math.max(0,camShake-dt);const sh=camShake*.5;
+ camera.position.set(camPos.x+(Math.random()-.5)*sh,camPos.y+(Math.random()-.5)*sh,camPos.z+(Math.random()-.5)*sh);
+ camera.lookAt(T.x+Math.sin(ca)*(ft?3:5),(T.y||0)+(ft?1.4:1.3),T.z+Math.cos(ca)*(ft?3:5));
+ if(Math.abs(camera.fov-62)>.1){camera.fov=lerp(camera.fov,62,.15);camera.updateProjectionMatrix()}}
+/* ---- döngü ---- */
+let lastSave=0;
+function autoSave(force){if(S.mode!=='play'||S.black||FADEBUSY)return;const n=performance.now();if(!force&&n-lastSave<8000)return;lastSave=n;S.sv=INT?{px:P.x,pz:P.z,ph:P.h,foot:true,fx:INT.l.door.x+INT.l.dn.x*2,fz:INT.l.door.z+INT.l.dn.z*2,fh:FT.h}:{px:P.x,pz:P.z,ph:P.h,foot:!!S.foot,fx:FT.x,fz:FT.z,fh:FT.h};save()}
+addEventListener('pagehide',()=>autoSave(true));document.addEventListener('visibilitychange',()=>{if(document.hidden)autoSave(true)});
+let last=performance.now(),pfA=0,pfN=0;
+function perfMon(dt){if(S.mode!=='play'||!POST)return;pfA+=dt;pfN++;if(pfA>3){const avg=pfA/pfN;pfA=0;pfN=0;if(avg>.042){if(++POSTBAD>=2){POST=null;renderer.setRenderTarget(null);game.classList.add('nopost');toast('Performans için parlama efekti kapatıldı','#ccd')}}else POSTBAD=0}}
+function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000);last=t;gt+=dt;frameN++;
+ try{
+  const ui=uiOn();
+  if(JW){JW.t-=dt;$('jt').textContent='NEZARETHANE\n'+Math.max(0,Math.ceil(JW.t))+' sn';$('jt').style.whiteSpace='pre-line';if(JW.t<=0){JW=null;$('jt').style.display='none';setBlack(false);say([['Nusret','Süren doldu Hırt. Çık git, bir daha seni burada görmeyeyim.']])}}
+  if(S.mode==='play'&&!ui&&!FADEBUSY&&!BMAP&&!JW)simulate(dt);else if(BMAP){drawBig();if(hit.x)closeBigMap()}
+  else if(S.mode==='title'){updTraffic(dt);updPeds(dt)}
+  else engineSet(0,false);
+  if(ui)updUI(dt);
+  const t2=S.mode==='title'?20*60:S.min/60,nk=clamp((t2-17)/3,0,1);if(frameN%4===0){applyNight(S.mode==='title'?1:nk);if(INT){hemi.intensity=.5;sun.intensity=.2;scene.fog.near=60;scene.fog.far=200}}
+  autoSave();updCamera(dt);if(frameN%6===0)updStars();cartUpd();stars.position.copy(camera.position);SKYDOME.position.copy(camera.position);moon.position.set(camera.position.x+250,330,camera.position.z-250);
+  if(S.mode==='play'&&frameN%3===0)drawMini();
+  renderFrame();perfMon(dt)}catch(e){console.error(e);window.__hirtErr=String(e&&e.stack||e)}
+ for(const k in hit)delete hit[k]}
+
+/* ================= HİKAYE VE OYUN AKIŞI ================= */
+const ZONES=['Çarşı Bölgesi','Sanayi Bölgesi','Sahil Bölgesi','Tepe Bölgesi'];
+const RIVALS=[
+ {name:'Mesut "Karga"',short:'Mesut',car:'Kargalar · Murat 131',col:'#c24a3a',max:7400,kind:'sedan',reward:2000,need:0,
+  pre:[['Mesut','Ooo Hırt! Taklacılar\'ın yeni çaylağı sensin. Çarşı Bölgesi Kargalar\'ın, bilmiyor musun?'],['Hırt','Bilmiyorum ama öğrenmeye geldim.'],['Mesut','Köprü altından çıkıp mahalleyi dönüyoruz. Kaybeden bölgeyi bırakır.']],
+  win:[['Mesut','Tamam be... Çarşı senin. Kargalar bunu unutmaz ama söz bu sefer yeter.'],['Zeki','Gördün mü! Taklacılar bir bölge aldı, abi!']],lose:[['Mesut','Kra kra! Çaylak çaylak kalır. Hazır olunca yine gel.']]},
+ {name:'Barış "Kanat"',short:'Barış',car:'Kargalar · Toros',col:'#3a7ac2',max:8300,kind:'sedan',spoiler:1,reward:4000,need:15,
+  pre:[['Barış','Mesut\'u geçtin diye şişme. Sanayi Bölgesi\'nin kanadı benim, kimse altımdan geçemez.'],['Hırt','Altından değil üstünden geçeceğim.']],
+  win:[['Barış','Kanatlarım kırıldı... Tamam, Sanayi senin.'],['Hasan','Sanayide herkes adını konuşuyor evlat. Taklacılar büyüyor.']],lose:[['Barış','Toros\'un hakkını verdim. Biraz daha çalış çaylak.']]},
+ {name:'Cano "Gaga"',short:'Cano',car:'Kargalar · Passat',col:'#b0b4bc',max:9100,kind:'low',neon:1,spoiler:1,reward:8000,need:40,
+  pre:[['Cano','Sahil benim yerim. Neonlarımı arkadan göreceksin, çocuk.'],['Hırt','Neonların güzel. Bölge benim olunca bana ver.']],
+  win:[['Cano','Hayır... Passat\'la yenilmek. Ama sen gerçekten taklacısın, kabul. Sahil senin.'],['Pıtır','Hırt abi sen ne yaptın ya! Tüm mahalle kahvede!']],lose:[['Cano','Gaz verme, önce motoru büyüt. Yine gel.']]},
+ {name:'Reis Nedim "Kara Karga"',short:'Nedim',car:'Kargalar · BMW E30',col:'#2c2c36',max:9900,kind:'low',spoiler:1,reward:14000,need:70,
+  pre:[['Nedim','Kargalar\'ın Reisi benim. Üç bölgeyi aldın, cesaretini sevdim. Ama Tepe Bölgesi\'ni almak için beni geçeceksin.'],['Hırt','Taklacılar\'ın Reisi olmaya geldim.'],['Nedim','Son virajda görüşürüz.']],
+  win:[['Nedim','Kara Karga yenildi... Tepe Bölgesi senin. Kargalar artık sana saygı duyacak.'],['Zeki','Reis! Artık sen bu mahallenin Reisi\'sin!']],lose:[['Nedim','Yenildin ama cesaretini gördüm. Yine gel.']]}];
+const BABA=['Ben gençken Taklacılar\'ın Reisi\'ydim. Bir akşam motoru ön tekere kaldırdım, düştüm, belim bu yüzden böyle. Sen de aynı yola girdin, aklın yok mu!',
+ 'Kargalar\'la bizim aramız o zamandan kötüdür. Nedim\'in babasıyla da yarışırdım. Sonu hep hastane ya da karakol.',
+ 'Hız seni özgür etmez evlat. Evde annen bekliyor, onu düşün. Anlıyor musun beni?',
+ 'Bölge dediğin ne? Kimse kimsenin bölgesi değil, bu mahalle hepimizin. Ama madem bu yola girdin, hiç değilse düzgün gir.',
+ 'Borcunu ödemeden bana Reis diye gelme. Önce adam ol.'];
+const GOSSIP=['Hatice Teyze\'nin bakkalına zam gelmiş, ekmek 20 lira olmuş diyorlar.','Köprü altında dün gece sirenler çalmış, iki araba kaçmış.','Kuaför Selim\'in kızı konservatuvarı kazanmış, mahalle bayram etti.','Haydar Bey\'in hanımı hastanedeymiş. Adam bu yüzden sıkışmış.','Kargalar yeni bayrak asmış, Taklacılar\'a sıra gelmiş.','Karakolun önünde dün çay dağıtmışlar, Komiser Nusret iyi adamdır ama sicile bakar.','Biri yol kesip para istiyormuş, adı çıkmış. Mahalle kulaktan kulağa konuşuyor.','Motorlu bir çaylak ön tekerde bir kilometre gitmiş diyorlar, doğru mu bilmem.'];
+const TITLES=[[0,'Çaylak'],[20,'Taklacı'],[45,'Kıdemli Taklacı'],[80,'Bölge Reisi'],[120,'Reis']];
+const zonesOwned=()=>[0,1,2,3].filter(i=>S.flags['r'+i]).length;
+const title=()=>{let t=TITLES[0][1];for(const x of TITLES)if(S.resp>=x[0])t=x[1];return t};
+function buy(cost,ok){if(S.money<cost){toast('Paran yetmiyor','#ff8a76');tone(150,.2,'sawtooth',.05);return false}S.money-=cost;ok();tone(880,.1,'triangle',.05);return true}
+const disc=()=>S.flags.disc?.85:1;
+const clock=()=>`${String(Math.floor(S.min/60)%24).padStart(2,'0')}:${String(Math.floor(S.min%60)).padStart(2,'0')}`;
+function objective(){if(!S.flags.haydar)return 'Önce ev sahibi Haydar Bey\'le konuş (İş defterinden GPS koy).';
+ if(S.debt>0)return `Borç ${fmt(S.debt)} · ${Math.max(0,DEADLINE-S.day+1)} gün kaldı. Kurye, gece yarışı ya da mahalle işleriyle para kazan.`;return 'Borç kapandı! Yarın sabah hesap görülecek.'}
+function setBlack(b){S.black=b;$('black').style.opacity=b?1:0}
+function setMode(m){S.mode=m;game.classList.toggle('title-on',m!=='play');$('title').hidden=m!=='title';$('end').hidden=m!=='end'}
+
+/* ---- ev ---- */
+const ERR=[['ekmek',25],['yoğurt',45],['domates',38],['çay',60],['limon',20]];
+function homeMenu(){openMenu('Gül Apartmanı · Ev',()=>[
+ {t:'Anneyle konuş',sub:'Alışveriş isteği, harçlık, dedikodu',go:()=>annenTalk()},
+ {t:'Çatı kümesi',sub:'Tavuk besle, yumurta sat',go:()=>coopMenu()},
+ {t:'Yemek ye',sub:S.ate?'Bugün yedin':'Annenin sofrası: aile +4',dis:S.ate||S.min>1290,go:()=>{S.ate=true;S.food=Math.min(100,S.food+60);S.fam=clamp(S.fam+4,0,100);S.min+=30;return[['Anne','Ye oğlum ye, rengin solmuş. Taklacılarla her gün sokaktasın, bari yemeğini ihmal etme.'],['','(Aile memnuniyeti +4)']]}},
+ {t:'Uyu · günü bitir',sub:S.day>=DEADLINE?'Bu son gün! Yarın borç hesabı görülür.':'Yeni güne geç, sicil biraz silinir',go:()=>sleepAsk()},
+ {t:'Çık',go:()=>{}}],{info:()=>clock()+' · '+fmt(S.money)})}
+function annenTalk(){const e=S.errand;
+ if(e&&e.have){const r=ri(120,220);S.errand=null;S.errDone=S.day;S.money+=r;S.fam=clamp(S.fam+6,0,100);return[['Anne',`Sağ ol aslanım, ${e.item} tam lazımdı. Al şu da harçlık: ${r} ₺.`],['Hırt','Anne ben büyüdüm, harçlık ne.'],['Anne','Büyüdün de borcu hâlâ ben düşünüyorum. Sen aklını başına topla da yeter.']]}
+ if(e&&!e.have)return[['Anne',`Oğlum, bakkal Hatice Teyze'den ${e.item} alıver de gel.`]];
+ if(S.errDone===S.day)return[['Anne',pick(['Komşular Taklacılar\'ı konuşuyor oğlum, belaya bulaşma.','Akşama yemek yapıyorum, gece yarısı gelme.','Yeni komşu Selma Hanım taşınmış. Selam ver.'])]];
+ const it=pick(ERR);S.errand={item:it[0],price:it[1],have:false};
+ return[['Anne',`Hah, tam zamanında! Bakkaldan ${it[0]} alıver. Hatice Teyze'ye selam söyle.`],['Hırt','Tamam anne, hemen.'],['',`(Hatice Teyze'nin bakkalından ${it[0]} al, eve getir. İş defterinden GPS koyabilirsin.)`]]}
+function sleepAsk(){return[{who:'',text:'Günü bitirmek istiyor musun?',opts:[{t:'Evet, yat',go:()=>{fadeTo(()=>{if(newDay()){spawnAt('ev');say([['Anne',pick(['Günaydın oğlum, çay demlendi.','Kalk Hırt, güneş tepeye çıktı.'])],['',`GÜN ${S.day} · Kalan: ${Math.max(0,DEADLINE-S.day+1)} gün`]])}})}},{t:'Hayır',go:()=>{}}]}]}
+function newDay(){if(S.coop&&S.coopFed===S.day)S.eggs=(S.eggs||0)+S.coop;S.day++;S.min=480;{const zn=zonesOwned();if(zn){S.money+=zn*400;setTimeout(()=>toast('Bölge aidatı +'+fmt(zn*400),'#7ac86a'),1500)}}S.sicil=Math.max(0,S.sicil-4);S.errand=null;S.ate=false;S.mnLock=false;JOB=null;setBeacon(null);
+ if(S.fam<=0){endGame('kicked');return false}
+ if(S.flags.paid||S.debt<=0||S.day>DEADLINE){endGame();return false}save();return true}
+function midnight(){if(S.mnLock)return;const m=S.min-1440,jb=JOB;if(newDay()){S.min=Math.max(0,m);JOB=jb;toast('Yeni gün başladı · Gün '+S.day,'#ffd37a')}return;S.mnLock=true;JOB=null;endChase();
+ say([['','Gece yarısı oldu. Telefonda annenin sesi: "Hırt! Saat kaç oldu, neredesin? Eve gel hemen."']],()=>{fadeTo(()=>{S.fam=clamp(S.fam-4,0,100);if(newDay()){spawnAt('ev');say([['Anne','Gece yarısına kadar sokaklardasın... Allah akıl fikir versin. Kahvaltı hazır.'],['','(Aile memnuniyeti -4)']])}})})}
+
+/* ---- konuşmalar ---- */
+const TALK={
+ baba(){
+  const today=S.babaDay===S.day;
+  const angry=()=>S.sicil>=60?'Karakoldan ismin geçiyor Hırt! Bu mu benim yetiştirdiğim evlat?':S.jail>0?'Mapusa girmiş bir evlat... Hâlâ yüzüme nasıl bakıyorsun?':(S.flags.ext>0&&S.fam<70)?'Yol kesmişsin, insanlardan para istemişsin! Mahalleye rezil ettin beni!':pick(['Yine mi sen? İş güç yok mu? Borç kendi kendine ödenmez.','Hâlâ o Tofaş\'la sokaklarda mısın? Akşam anneni ağlatma sakın.','Bana bak, bu mahallede adımı kirletirsen seni evden atarım.']);
+  if(!today){S.babaDay=S.day;if(S.fam>30&&Math.random()<.2&&S.babaGive!==S.day){const m=ri(100,350);S.babaGive=S.day;S.money+=m;return say([['Baba',angry()],['Baba','... Dur. Al şunu. Annene söyleme. Ama bir daha sormayacağım, akıllı ol.'],['',`(Baba ${fmt(m)} verdi)`]])}return say([['Baba',angry()]],()=>TALK.babaMenu())}
+  TALK.babaMenu()},
+ babaMenu(){openMenu('Baba · Mustafa Usta',()=>{const n=S.babaStory,it=[];
+   it.push({t:'Çay ısmarla (30 ₺)',sub:n<BABA.length?'Sinirli ama anlatır':'Hepsini dinledin',dis:n>=BABA.length||S.money<30,go:()=>{S.money-=30;S.fam=clamp(S.fam+2,0,100);const line=BABA[S.babaStory];S.babaStory++;if(S.babaStory>=3)S.flags.baba3=1;return[['Baba','Çay iyi de sen iyi değilsin. Neyse, otur.'],['Baba',line]]}});
+   it.push({t:'Baba, bana para lazım',sub:S.babaGive===S.day?'Bugün zaten istedin':'Azarlayabilir, bazen verir',dis:S.babaGive===S.day,go:()=>{const p=clamp(.3+S.fam/220-S.sicil/320-(S.flags.ext||0)*.01,.06,.6);
+     if(Math.random()<p){const m=ri(150,500);S.babaGive=S.day;S.money+=m;S.fam=clamp(S.fam-1,0,100);return[['Baba','Yine para! Çalışmak yok, hep ister. (iç çeker) ...Al. Sakın kumara yatırma. Annenden saklı.'],['',`(Baba ${fmt(m)} verdi)`]]}
+     S.babaGive=S.day;S.fam=clamp(S.fam-2,0,100);return[['Baba',pick(['Para yok! Elin kolun var, git çalış!','Sana verdiğim paranın hesabını soracağım bir gün. Şimdi yok.','Sokakta ne yapıyorsun bilmiyorum, ben sana para vermem.'])],['','(Aile -2)']]}});
+   it.push({t:'Tavla at',sub:'Babayla bir el: aile +2',go:()=>{S.min+=30;S.fam=clamp(S.fam+2,0,100);return[['Baba',pick(['Şeş-beş! Bugün şansım var, sen de bir şey öğrenirsin.','Zar bana geldi evlat. Hayat da böyle, hesap yapacaksın.'])],['','(Aile +2)']]}});
+   if(S.flags.r3&&!S.flags.reisShown)it.push({t:'Reis olduğumu söyle',go:()=>[['Hırt','Baba... Kargalar\'ın Reisi\'ni de geçtim. Dört bölge bizim.'],['Baba','Ben sana... (sesi titriyor) Hâlâ kızgınım, aptal çocuk. Ama... belin dik dursun, Reis. Annenle ben... neyse. Çay iç, soğuyor.'],()=>{S.fam=clamp(S.fam+15,0,100);S.flags.reisShown=1;return[]}]});
+   it.push({t:'Kalk',go:()=>{}});return it},{info:()=>'Aile '+Math.round(S.fam)})},
+ zeki(){kankaMenu()},
+ hatice(){openMenu('Hatice Teyze\'nin Bakkalı',()=>{const it=[],e=S.errand;
+   if(e&&!e.have)it.push({t:`${e.item[0].toUpperCase()+e.item.slice(1)} al`,sub:'Annenin istediği',r:fmt(e.price),dis:S.money<e.price,go:()=>{S.money-=e.price;e.have=true;return[['Hatice','Annene selam söyle, tadını iste dedim.'],['',`(${e.item} alındı. Eve dön.)`]]}});
+   it.push({t:'Ayak işi: paket götür',sub:S.min>1320?'Akşam kapalı':JOB?'Zaten bir işin var':'Yürüyerek teslim · süre var · para',dis:S.min>1320||!!JOB||!!RACE,go:()=>{const near=DEST.filter(d=>Math.hypot(d[1]-A().x,d[2]-A().z)<260),d=pick(near.length?near:DEST);return[['Hatice',`Evladım, şu paketi ${d[0]} adresine götürüver. Yürüyerek yetişirsin, acele et.`],()=>{startJob(d,true);return[]}]}});
+   it.push({t:'Su (10 ₺)',sub:'Susuzluğu giderir',r:fmt(10),dis:S.money<10,stay:true,go:()=>{S.money-=10;S.water=Math.min(100,S.water+40);tone(700,.06,'triangle',.04)}});
+   it.push({t:'Simit (20 ₺)',sub:'Karnını doyur',r:fmt(20),dis:S.money<20,stay:true,go:()=>{S.money-=20;S.food=Math.min(100,S.food+22);tone(700,.06,'triangle',.04)}});
+   it.push({t:'Gazoz (15 ₺)',sub:'Saygı +1',r:fmt(15),dis:S.money<15,go:()=>{S.money-=15;S.resp+=1;S.water=Math.min(100,S.water+25);S.min+=10;return[['Hatice','Buz gibi, evladım.']]}});
+   it.push(tradeItem('bakkal'));it.push({t:'Sohbet et',sub:'Mahalle dedikodusu',go:()=>[['Hatice',pick(GOSSIP)]]});it.push({t:'Çık',go:()=>{}});return it},{info:()=>fmt(S.money)})},
+ nusret(){openMenu('Komiser Nusret',()=>[
+  {t:'Toplum hizmeti (3 saat)',sub:'Sicil -20, saygı +2',dis:S.sicil<=0,go:()=>{S.sicil=clamp(S.sicil-20,0,150);S.resp+=2;S.min+=180;return[['Nusret','Parkta çöp topladın, sağ ol. Sicilinden biraz sildim. Bir daha görmeyelim.']]}},
+  {t:'Sohbet',go:()=>[['Nusret',S.sicil>=60?'Sicilin kabarık, Hırt. Bir daha yakalanırsan hiçbir şey yardım etmez. Mapus kapısı sana açık.':S.sicil>=25?'Seni tanıyorum, gençsin, enerjin var. Ama sokak yarışı ve yol kesmek iş değildir.':'Temiz sicil mahallenin en güzel mirası. Böyle devam.']]},
+  {t:'Çık',go:()=>{}}],{info:()=>'Sicil '+Math.round(S.sicil)})}};
+function kankaMenu(){const nx=RIVALS.findIndex((r,i)=>!S.flags['r'+i]);
+ const tips=['Mesut hızlı değil ama trafiğin arasından kayar. Düzlükte nitroyu bas, köşelerde fren yap.','Barış virajlarda yavaşlıyor. Düzlükte nitroyu bas, geçersin.','Cano\'nun Passat\'ı düzlükte uçuyor. Motoru geliştirmeden yanına yaklaşma!','Reis Nedim son bölgeyi tutuyor. Üç bölgeyi alırsan seni bekler, hazırlıklı git.'];
+ openMenu('Zeki ve Pıtır',()=>[
+  {t:'Köprü altında kim var?',sub:nx>=0?'Sıradaki rakip hakkında bilgi':'Hepsini geçtin',go:()=>nx>=0?[['Zeki',tips[nx]],['Pıtır','Doğru söylüyor abi, dikkat et.']]:[['Zeki','Sen bu mahallenin kralısın abi!']]},
+  {t:'Taklacı işleri',sub:'Ön teker gösterileri',go:()=>stuntMenu()},
+  {t:'Sohbet (yapay zekâ)',sub:'Zeki ve Pıtır ile serbest muhabbet',go:()=>aiTopics()},
+  {t:'Dedikodu al',go:()=>[['Pıtır',pick(GOSSIP)]]},
+  {t:'Bir çay iç (20 ₺)',sub:'Saygı +1',dis:S.money<20,go:()=>{S.money-=20;S.resp+=1;S.min+=20;return[['Zeki','Gel otur, mahalle bu kahvede dönüyor zaten.'],['Pıtır','Abi o Tofaş\'ı ben de bir kullanayım ya!'],['Hırt','Rüyanda kullan.']]}},
+  {t:'Kalk',go:()=>{}}],{info:()=>'Saygı '+Math.round(S.resp)})}
+function stuntMenu(){openMenu('Taklacı işleri',()=>STUNTS.map(m=>{const dn=!!S.flags['st_'+m.id];return{t:m.t,sub:dn?'Tamamlandı':S.stunt===m.id?'Aktif · iptal için tekrar seç':S.veh!=='motor'?'Motor gerekir':'Ödül '+fmt(m.reward)+' · saygı +'+m.rep,r:dn?'✓':fmt(m.reward),dis:dn||(S.veh!=='motor'&&S.stunt!==m.id),go:()=>{if(S.stunt===m.id){S.stunt=null;return[['Zeki','Tamam, iptal.']]}S.stunt=m.id;S.stunt0=S.wheelTot||0;WH.cur=0;return[['Zeki','Motora bin, gazı aç, Boşluk / Q tuşu (ya da sağdaki ÖN TEKER butonu) ile ön tekeri kaldır. Düşersen ya da çarparsan sayaç sıfırlanır.']]}}}).concat([{t:'Geri',go:()=>kankaMenu()}]),{info:()=>title()})}
+/* ---- yapay zekâ sohbet ---- */
+let SAMPLE=null;(async()=>{try{if(window.claude&&window.claude.use)SAMPLE=await window.claude.use('sample')}catch(_){}})();
+const AITOP=[['Bölgeler nasıl?','bölgelerin, Kargalar\'ın ve sıradaki rakibin durumu'],['Bana akıl ver','Hırt\'e şu an ne yapması gerektiği'],['Mahalleden haber','mahalle dedikodusu ve komik bir olay'],['Kargalar kim?','Kargalar çetesi ve lideri Reis Nedim']];
+function aiTopics(){openMenu('Zeki ile sohbet',()=>AITOP.map(q=>({t:q[0],go:()=>aiSay(pick(['Zeki','Pıtır']),q[1])})).concat([{t:'Geri',go:()=>kankaMenu()}]),{info:()=>SAMPLE?'Claude ile':'bağlantı yok'})}
+async function aiSay(who,topic){
+ if(!SAMPLE){say([[who,'(Şu an sohbet bağlantısı yok. Sonra tekrar dene.)']]);return}
+ toast(who+' düşünüyor...','#9fe0d4');
+ const prompt=`Sen bir sokak oyununda "${who}" adlı mahalle arkadaşısın. Oyuncu Hırt, Taklacılar çetesinde ${title()}. Durum: Gün ${S.day}, ${fmt(S.money)} parası var, borcu ${fmt(S.debt)}, ${zonesOwned()}/4 bölgeyi almış (bölgeler: ${ZONES.join(', ')}), sicil ${Math.round(S.sicil)}/100, araç: ${S.veh==='motor'?'motor':'Tofaş'}. Rakip çete Kargalar. Konu: ${topic}. Türkçe, mahalle ağzıyla, samimi, en fazla 3 kısa cümle yaz. Markdown ve tırnak kullanma, sadece konuşma metnini ver.`;
+ try{const r=await SAMPLE([{role:'user',content:prompt}],{modelTier:'default',cache:false});say([[who,String(r.text||'').trim().slice(0,420)||'...']])}
+ catch(e){say([[who,'(Cevap alınamadı, sonra tekrar dene.)']])}}
+/* ---- alım satım ---- */
+const GOODS=[{id:'cay',n:'Çay kolisi',base:140},{id:'tel',n:'İkinci el telefon',base:950},{id:'parca',n:'Oto yedek parça',base:620},{id:'ayk',n:'Spor ayakkabı',base:480},{id:'kolonya',n:'Kolonya kolisi',base:210}];
+const PLN={pazar:'Pazar',garaj:'Hasan Oto',bakkal:'Bakkal',cay:'Çay Ocağı',doner:'Ali Döner'},PLK=Object.keys(PLN);
+const invN=()=>GOODS.reduce((a,g)=>a+(S.inv[g.id]||0),0);
+function mprice(pl,gi){const x=Math.sin(S.day*12.9898+PLK.indexOf(pl)*78.233+gi*37.719)*43758.5453;return Math.round(GOODS[gi].base*(.7+.62*(x-Math.floor(x))))}
+const tradeItem=pl=>({t:'Alım-satım',sub:'Mal al, başka yerde pahalıya sat',go:()=>tradeMenu(pl)});
+function tradeMenu(pl){openMenu('Alım-satım · '+PLN[pl],()=>{const it=[];GOODS.forEach((g,i)=>{const pr=mprice(pl,i),have=S.inv[g.id]||0;
+  it.push({t:g.n+' al',sub:'Elinde '+have+' · taşıma '+invN()+'/12',r:fmt(pr),dis:S.money<pr||invN()>=12,stay:true,go:()=>{S.money-=pr;S.inv[g.id]=have+1;S.avg=S.avg||{};S.avg[g.id]=Math.round(((S.avg[g.id]||0)*have+pr)/(have+1));tone(700,.06,'triangle',.04)}});
+  it.push({t:g.n+' sat',sub:have?'Aldığın ort. '+fmt((S.avg||{})[g.id]||0):'Elinde yok',r:fmt(Math.round(pr*.93)),dis:!have,stay:true,go:()=>{const q=Math.round(pr*.93);S.money+=q;S.inv[g.id]=have-1;toast('+'+fmt(q)+' · '+g.n,'#7ac86a');tone(880,.08,'triangle',.05)}})});
+ it.push({t:'Çık',go:()=>{}});return it},{info:()=>fmt(S.money)})}
+/* ---- sokaktaki insanlar ---- */
+const NPCL=['Ya bırak şimdi, işim var.','Mahallede her gün bir şey oluyor.','Haydar Bey\'e borcu olan çok kişi var, sen yalnız değilsin.','Taklacılar mı? Gürültü yapıyorlar ama çocuklar seviyor.','Kargalar\'a bulaşma, kafayı yersin.','Şu motorun sesi kulağımı deldi.'];
+function npcTalk(n){n.hold=25;openMenu(n.name,()=>[
+  {t:'Para iste',sub:'Önünü kes, parasını iste · risk',dis:n.robbed>0,go:()=>npcExtort(n)},
+  {t:'Mal sat',sub:invN()?'Elindeki malı teklif et':'Elinde mal yok',dis:!invN(),go:()=>npcSell(n)},
+  {t:'Sohbet',go:()=>[[n.name,pick(NPCL)]]},
+  {t:'Git',go:()=>{n.hold=.1}}],{info:()=>fmt(S.money)})}
+function npcExtort(n){const p=clamp(.62-n.temper*.5+S.resp/420+S.sicil/600,.12,.88),amt=Math.round(n.wallet*rnd(.3,.85));
+ if(Math.random()<p){S.money+=amt;n.wallet=Math.max(0,n.wallet-amt);S.sicil=clamp(S.sicil+4,0,150);S.resp+=1;n.robbed=1;n.flee=7;n.hold=0;return[[n.name,pick(['Al, al, bana dokunma!','Tamam tamam, bu kadar var...','Çaylak çaylak, ağzımı açtırma. Al şunu.'])],['',`(${n.name} ${fmt(amt)} verdi · sicil +4)`]]}
+ return[{who:n.name,text:pick(['Ne parası ya! Çekil yolumdan.','Ben sana para mı verecektim? Git işine!','Taklacılar mı? Vermem!']),opts:[{t:'Döv, parasını al',go:()=>npcFight(n)},{t:'Bırak, git',go:()=>{n.hold=.1;return[]}}]}]}
+function hitNpc(n,dmg,kick){if(n.dead)return;for(const c of CREW)if(!c.tgt)c.tgt=n;n.hp=(n.hp==null?100:n.hp)-dmg*(1.15-n.tough*.35);
+ const a=Math.atan2(n.x-FT.x,n.z-FT.z),k=kick?1.5:.7;n.x+=Math.sin(a)*k;n.z+=Math.cos(a)*k;if(n.axis==='x')n.s=n.x;else if(n.axis==='z')n.s=n.z;
+ n.fdir=Math.cos(n.h-a-Math.PI)>0?-1:1;collide(n,.45,0);n.tw=rnd(-.5,.5);n.hold=1.2;camShake=kick?.4:.25;tone(kick?85:130,.12,'square',.08);puff(n.x,.9,n.z,kick?10:6,'#e8e8e8',2.2,2.6);
+ if(n.hp<=0){n.dead=1;n.down=1e9;n.fa=0;n.deadT=0;puff(n.x,.5,n.z,14,'#bdb6a8',3,3);
+  const got=Math.round(n.wallet);n.wallet=0;S.sicil=clamp(S.sicil+15,0,150);S.resp+=2;S.fam=clamp(S.fam-3,0,100);if(got>0){S.money+=got;toast(n.name+' yere serildi · +'+fmt(got),'#ffd23a')}else toast(n.name+' yere serildi · cebi boş','#ffb0a0');
+  S.kills=(S.kills|0)+1;if(S.kills%2===0)addStar();return}
+ if(kick||Math.random()<.4){n.down=1.7;n.fa=0}else if(n.tough>.55)n.aggr=9;else n.flee=5}
+function npcFight(n){FT.punch=.42;FT.pend='f';n.hold=.1;return[]}
+function spawnCrews(){TERR.forEach((t,ti)=>{for(let i=0;i<10;i++){const ax=Math.random()<.5;let x,z;if(ax){const c=pick(RC.filter(r=>r>=t.x1&&r<=t.x2));x=c+(Math.random()<.5?-7.7:7.7);z=rnd(t.z1+14,t.z2-14)}else{const c=pick(RC.filter(r=>r>=t.z1&&r<=t.z2));z=c+(Math.random()<.5?-7.7:7.7);x=rnd(t.x1+14,t.x2-14)}if(((ax?z:x)%PIT+PIT)%PIT<18)continue;
+ const a=mkNpc({idle:true,x,z,h:rnd(0,6.28),col:ti?0xb02a2a:0x2f9a50,crew:ti?'k':'t'});if(Math.random()<.5)mkNpc({idle:true,x:x+(ax?0:1.1),z:z+(ax?1.1:0),h:a.h+Math.PI,col:ti?0xb02a2a:0x2f9a50,crew:ti?'k':'t'})}})}
+function npcSell(n){openMenu(n.name+' · mal sat',()=>{const it=[];GOODS.forEach((g,i)=>{const have=S.inv[g.id]||0;if(!have)return;const pr=Math.round(g.base*rnd(.85,1.5));it.push({t:g.n+' sat',sub:'Elinde '+have+' · pazarlık şansı',r:fmt(pr),go:()=>{if(Math.random()<.78){S.money+=pr;S.inv[g.id]=have-1;return[[n.name,'Hadi bakalım, ver şunu.'],['',`+${fmt(pr)}`]]}return[[n.name,'Pahalı ya, almıyorum.']]}})});it.push({t:'Geri',go:()=>npcTalk(n)});return it},{info:()=>fmt(S.money)})}
+function faint(){fadeTo(()=>{S.money=Math.max(0,S.money-500);S.life=55;S.food=60;S.water=60;S.min=Math.min(S.min+240,1380);JOB=null;endChase();setBeacon(null);spawnAt('ev');say([['','Gözün karardı, yere yığıldın. Gözünü hastanede açtın.'],['Anne','Evladım ne hâle gelmişsin! Doktor yemeden içmeden kesilmişsin dedi. Tedavi 500 ₺ tuttu.'],['','(Para -500. Sağlıklı kalmak için yemek ye, su iç.)']])})}
+function coopMenu(){openMenu('Çatı kümesi',()=>[
+ {t:'Tavuk al',sub:'Kümesinde '+S.coop+'/10 · yem verilirse günlük yumurta',r:fmt(200),dis:S.coop>=10||S.money<200,stay:true,go:()=>{S.money-=200;S.coop++;toast('Tavuk alındı','#7ac86a')}},
+ {t:'Yem ver',sub:S.coopFed===S.day?'Bugün verdin':'Her gün ver',r:fmt(30),dis:S.coopFed===S.day||!S.coop||S.money<30,stay:true,go:()=>{S.money-=30;S.coopFed=S.day;toast('Yemlik dolduruldu','#7ac86a')}},
+ {t:'Yumurtaları sat',sub:S.eggs+' yumurta × 25 ₺',r:fmt(S.eggs*25),dis:!S.eggs,stay:true,go:()=>{const g=S.eggs*25;S.money+=g;S.eggs=0;toast('+'+fmt(g),'#7ac86a')}},
+ {t:'Geri',go:()=>homeMenu()}],{info:()=>'Yumurta: '+S.eggs})}
+function clothMenu(){const items=[['esof','Eşofman altı',600,4],['glass','Güneş gözlüğü',300,3],['tesbih','Tesbih',150,2],['zincir','Altın zincir',2500,8]];
+ openMenu('Pazarcı Emine',()=>items.map(q=>({t:q[1],sub:S.wore[q[0]]?'Aldın':`Saygı +${q[3]}`,r:S.wore[q[0]]?'✓':fmt(q[2]),dis:!!S.wore[q[0]]||S.money<q[2],stay:true,go:()=>{buy(q[2],()=>{S.wore[q[0]]=1;S.resp+=q[3];toast(q[1]+' alındı, saygı +'+q[3],'#35b5a3')})}})).concat([tradeItem('pazar'),{t:'Çık',go:()=>{}}]),{info:()=>fmt(S.money)})}
+
+/* ---- yerler ---- */
+const buyIt=(n,pr,f,w,x)=>({t:n,r:fmt(pr),dis:S.money<pr,stay:true,go:()=>{S.money-=pr;S.food=Math.min(100,S.food+f);S.water=Math.min(100,S.water+w);if(x)x();tone(660,.08,'triangle',.05);toast(n+' alındı','#7ac86a')}});
+let TAG=null;
+const TAGCH=[[['Yolcu','Abi bugün şehir çok kalabalık ya.'],['Hırt','Sorma abi, her yer araç dolu. Sıkı tutun.'],['Yolcu','Zabıta var mı bu taraflarda?'],['Hırt','Yok yok, rahat ol. Ben mahalleyi avucumun içi gibi bilirim.'],['Yolcu','Aferin evladım, taklacılardan mısın sen?'],['Hırt','Evet abi, ön tekerde ustayız.']],
+ [['Yolcu','Yavaş git biraz, kafam gidiyor.'],['Hırt','Merak etme abi, kimse düşmedi bugüne kadar.'],['Yolcu','Bugüne kadar mı?!'],['Hırt','Şaka şaka, tutun yeter.'],['Yolcu','Kardeşim bu soğukta motor ne iş, bir araba alsana.'],['Hırt','Para biriktiriyorum abi, Tofaş bakıyorum.']],
+ [['Yolcu','Şu Kargalar yine bölgeye girmiş diyorlar.'],['Hırt','Duydum abi. Taklacılar bırakmaz o sokakları.'],['Yolcu','Dikkat et, onlar işi ciddiye alıyor.'],['Hırt','Ben de ciddiyim abi.'],['Yolcu','Nuri Baba seni iyi biliyor, aferin.']]];
+function tagNext(){const pl=LM.filter(l=>l.door&&l.id!=='karakol'),a=pick(pl.filter(l=>!TAG.to||l!==TAG.to));let b;let g=0;do{b=pick(pl);g++}while((b===a||Math.hypot(a.door.x-b.door.x,a.door.z-b.door.z)<150)&&g<30);
+ TAG.from=a;TAG.to=b;TAG.st='pick';setBeacon(a.door.x,a.door.z,'#ffd23a');if(TAG.w)scene.remove(TAG.w);const m=makePed(0xffd23a);m.scale.setScalar(1.08);m.position.set(a.door.x+a.dn.x*1.6-a.dn.z*1.2,.34,a.door.z+a.dn.z*1.6+a.dn.x*1.2);m.rotation.y=Math.atan2(a.dn.x,a.dn.z);const ar=new THREE.Mesh(new THREE.ConeGeometry(.28,.6,4).rotateX(Math.PI),new THREE.MeshBasicMaterial({color:0xffd23a,fog:false}));ar.position.y=2.6;m.add(ar);m.userData.arrow=ar;scene.add(m);TAG.w=m;toast('Yolcu: '+a.n+' önünde bekliyor','#ffd23a')}
+function startTag(){TAG={st:'pick',t:0,spot:0,i:0,chat:0,pax:null,w:null,done:0,set:0};tagNext()}
+function tagStop(quiet){if(!TAG)return;if(TAG.w)scene.remove(TAG.w);if(TAG.pax&&TAG.pax.parent)TAG.pax.parent.remove(TAG.pax);TAG=null;setBeacon(null);if(!quiet)toast('Tag işini bıraktın','#ccd')}
+function tagStep(dt){if(!TAG||INT||S.mode!=='play'||JW)return;const a=A();
+ if(S.foot){if(TAG.st==='ride'){toast('Yolcu indi, tag bozuldu','#ff8a76');tagStop(true)}return}
+ TAG.spot+=dt;if(TAG.spot>32){TAG.spot=0;if(!TAGCHASE&&!(S.star|0)&&Math.random()<.6){TAGCHASE=1;toast('Zabıta seni tag yaparken gördü! Kaç!','#ff5a4a');tone(760,.3,'sawtooth',.05)}}
+ if(TAG.st==='pick'&&TAG.w){const A2=TAG.w.userData.arms;A2[1].rotation.x=-2.7+Math.sin(gt*9)*.45;A2[1].rotation.z=-.2;TAG.w.userData.arrow.position.y=2.6+Math.sin(gt*4)*.18;TAG.w.userData.arrow.rotation.y=gt*2}
+ if(TAG.st==='pick'){const d=Math.hypot(a.x-TAG.from.door.x,a.z-TAG.from.door.z);if(d<8&&Math.abs(P.sp)<4){if(TAG.w){scene.remove(TAG.w);TAG.w=null}const m=makePed(pick(NPCC));m.scale.setScalar(.92);const L=m.userData.legs,K=m.userData.knees,Ar=m.userData.arms,E=m.userData.elbows;for(let i=0;i<2;i++){L[i].rotation.x=-1.25;K[i].rotation.x=1.3;Ar[i].rotation.x=-.8;E[i].rotation.x=-.5}m.position.set(0,.14,-.6);P.mesh.add(m);TAG.pax=m;TAG.st='ride';TAG.t=0;TAG.i=0;TAG.chat=1.5;TAG.set=ri(0,TAGCH.length-1);setBeacon(TAG.to.door.x,TAG.to.door.z,'#6ae08a');toast('Yolcu bindi · '+TAG.to.n+' önüne bırak','#6ae08a')}}
+ else{TAG.t+=dt;if(TAG.pax.parent!==P.mesh)P.mesh.add(TAG.pax);TAG.chat-=dt;if(TAG.chat<=0){const ln=TAGCH[TAG.set][TAG.i%TAGCH[TAG.set].length];toast(ln[0]+': '+ln[1],ln[0]==='Yolcu'?'#bfe0ff':'#ffd37a');TAG.i++;TAG.chat=4.6}
+  const d=Math.hypot(a.x-TAG.to.door.x,a.z-TAG.to.door.z);if(d<8&&Math.abs(P.sp)<5){const fare=Math.round(90+Math.hypot(TAG.from.door.x-TAG.to.door.x,TAG.from.door.z-TAG.to.door.z)*.6+Math.max(0,70-TAG.t)*.8);S.money+=fare;S.resp+=1;tone(880,.12,'triangle',.06);toast('Yolcu indi · +'+fmt(fare),'#ffd23a');if(TAG.pax.parent)TAG.pax.parent.remove(TAG.pax);TAG.pax=null;TAG.done++;tagNext()}}}
+function nuriMenu(){openMenu('Nuri Baba · Tag',()=>[{t:TAG?'Tag işini bırak':'Tag işine başla',sub:'Motorun arkasına yolcu al, istediği yere bırak · ücret kazan',go:()=>{if(TAG){tagStop(false);return[['Nuri Baba','İyi, dinlen biraz evlat.']]}startTag();return[['Nuri Baba','Dinle evlat. Tag yasak ama mahallede herkes bilir. Motoruna bin, sarı işaretli yere git, yolcuyu al, yeşil işarete bırak.'],['Nuri Baba','Zabıta seni görürse peşine düşer, ama yıldız almazsın. Yakalanırsan iş değişir, haberin olsun.'],['','(Motoruna bin ve sarı işarete git. Yolcularla sohbeti Hırt kendisi yapar.)']]}},{t:'Çık',go:()=>{}}])}
+const ACTMAP={
+ pet(){openMenu('Pati Pet Shop',()=>[{t:'Kuş al',sub:'Kafesli, neşeli',r:'80 ₺',dis:S.money<80||!!S.pet,stay:true,go:()=>{S.money-=80;S.pet='kuş';S.fam=clamp(S.fam+2,0,100);toast('Kuş aldın','#ff8ad0')}},{t:'Kedi al',sub:'Evde seni bekler',r:'250 ₺',dis:S.money<250||!!S.pet,stay:true,go:()=>{S.money-=250;S.pet='kedi';S.fam=clamp(S.fam+4,0,100);toast('Kedi aldın','#ff8ad0')}},{t:'Köpek al',sub:'Sadık dost',r:'400 ₺',dis:S.money<400||!!S.pet,stay:true,go:()=>{S.money-=400;S.pet='köpek';S.fam=clamp(S.fam+6,0,100);toast('Köpek aldın','#ff8ad0')}},{t:'Sohbet',go:()=>[['Selin',S.pet?'Yeni dostun ('+S.pet+') çok mutlu görünüyor, bakımını ihmal etme.':'Tek başına yaşamak zor, bir dost edin istersen.']]},{t:'Çık',go:()=>{}}],{info:()=>fmt(S.money)+(S.pet?' · Evcil: '+S.pet:'')})},
+ hastane(){openMenu('Şehir Hastanesi',()=>[{t:'Muayene ve tedavi',sub:'Can ve sağlık tam dolsun',r:'150 ₺',dis:S.money<150||(S.life>=100&&S.hp>=100),stay:true,go:()=>{S.money-=150;S.life=100;S.hp=100;S.min+=90;toast('Tedavi oldun, tamamen iyisin','#7ac86a')}},{t:'Vitamin iğnesi',sub:'Can +30',r:'60 ₺',dis:S.money<60||S.life>=100,stay:true,go:()=>{S.money-=60;S.life=Math.min(100,S.life+30);toast('Can +30','#7ac86a')}},{t:'Doktorla konuş',go:()=>[['Dr. Aylin','Kavga etme, yemeden içmeden kesilme. Hastanemiz her zaman açık ama kimseyi garanti etmeyiz.']]},{t:'Çık',go:()=>{}}],{info:()=>fmt(S.money)+' · Can '+Math.round(S.life)})},
+ market(){openMenu('Güven Market',()=>[buyIt('Su',10,0,40),buyIt('Ekmek',20,28,0),buyIt('Konserve',45,50,0),buyIt('Enerji içeceği',35,0,25,()=>{P.nit=P.nitMax}),tradeItem('bakkal'),{t:'Çık',go:()=>{}}],{info:()=>fmt(S.money)})},
+ benzin(){openMenu('Petrol · Benzinlik',()=>[buyIt('Su',10,0,40),buyIt('Simit',20,30,0),{t:'Nitro doldur',r:'60 ₺',dis:S.money<60,stay:true,go:()=>{S.money-=60;P.nit=P.nitMax;toast('Nitro doldu','#7ac86a')}},{t:'Araç bakımı',r:'80 ₺',dis:S.money<80||S.hp>=100,stay:true,go:()=>{S.money-=80;S.hp=100;toast('Araç tamir edildi','#7ac86a')}},{t:'Yarış teklifi',sub:'Köprü altı yarışları',go:()=>raceMenu()},{t:'Çık',go:()=>{}}],{info:()=>fmt(S.money)})},
+ kahve(){openMenu('Kıraathane',()=>[buyIt('Çay',15,0,18),{t:'Okey oyna',sub:'Bahis 100 ₺ · yazı tura gibi',dis:S.money<100,stay:true,go:()=>{S.min+=30;if(Math.random()<.5){S.money+=100;toast('Okeyi kazandın +100 ₺','#7ac86a')}else{S.money-=100;toast('Okeyi kaybettin -100 ₺','#ff8a76')}}},{t:'Dedikodu dinle',go:()=>[['Amca',pick(GOSSIP)]]},{t:'Nuri Baba ile konuş',sub:'Tag işi',go:()=>nuriMenu()},{t:'Çık',go:()=>{}}],{info:()=>fmt(S.money)})},
+ ev(){homeMenu()},bakkal(){TALK.hatice()},karakol(){TALK.nusret()},pazar(){clothMenu()},kopru(){raceMenu()},garaj(){garageMenu()},
+ cay(){openMenu('Yeşilçam Çay Ocağı',()=>[tradeItem('cay'),{t:'Nuri Baba · Tag işi',sub:'Yolcu taşı, para kazan',go:()=>nuriMenu()},{t:'Babayla konuş',sub:'Sinirli ama oradadır',go:()=>TALK.baba()},{t:'Taklacı işleri',sub:'Ön teker işleri · para kazan',go:()=>stuntMenu()},{t:'Zeki ve Pıtır',go:()=>kankaMenu()},{t:'Çık',go:()=>{}}],{info:()=>clock()})},
+ haydar(){
+  if(!S.flags.haydar){S.flags.haydar=1;return say([['Haydar','Hırt evladım, gel gel. Konuşmamız lazım.'],['Hırt','Haydar Bey, bu ay çok sıkıştık ama...'],['Haydar','Üç aydır kira yatmadı, üstüne hanımın ilaçları var. Ben de çok dayandım. Ya 38.000 lirayı ödersin ya da on dört gün sonra evi boşaltırsınız.'],['Hırt','On dört gün... Tamam. Bir yolunu bulacağım.'],['Haydar','Bul oğlum. Ama sokakta belaya karışma, annene bir şey olursa ben kendimi affetmem.'],['','(Hedef: 14 gün içinde 12.000 ₺. İşler sen istediğinde başlar: Ali Döner\'de kurye, gece Köprü altında yarış, İş defterinden GPS.)']])}
+  openMenu('Haydar Bey',()=>{const it=[];if(S.debt>0){for(const a of [1000,5000,15000])it.push({t:'Borca ödeme: '+fmt(a),dis:S.money<a,stay:true,go:()=>payDebt(a)});it.push({t:'Elindeki kadar öde',sub:'Hepsini ver',dis:S.money<100,stay:true,go:()=>payDebt(Math.min(S.money,S.debt))})}
+   it.push({t:'Konuş',go:()=>[['Haydar',S.debt<=0?'Borç bitti evladım, kapım sana hep açık.':S.flags.haydar2?pick(['Zaman daralıyor, Hırt.','Hanımın ameliyatı yaklaşıyor... Sabrım tükeniyor ama çocuğuma kıyamam.']):(S.flags.haydar2=1,'Hanım hastanede, evlat. Ameliyat parası lazım. Yoksa ben sabrederdim. Kötü adam gibi görünmek istemem.')]]});
+   it.push({t:'Çık',go:()=>{}});return it},{info:()=>`Borç ${fmt(S.debt)} · ${Math.max(0,DEADLINE-S.day+1)} gün`})},
+ doner(){openMenu('Ali Döner',()=>[tradeItem('doner'),
+  {t:'Sipariş taşı (kurye)',sub:S.min<540||S.min>1320?'Açık saat: 09:00 - 22:00':JOB?'Zaten bir siparişin var':'Süre içinde teslim et, kalan saniye bahşiş',dis:S.min<540||S.min>1320||!!JOB||!!RACE,go:()=>kuryeStart()},
+  {t:'Dürüm ye (60 ₺)',sub:'Aile +1',dis:S.money<60,go:()=>{S.money-=60;S.min+=20;S.food=Math.min(100,S.food+45);S.fam=clamp(S.fam+1,0,100);return[['Ali','Yağlı yağlı, mis gibi. Afiyet olsun.']]}},
+  {t:'Sohbet',go:()=>[['Ali',pick(['Cano geçen gün buraya Passat\'la uzaydan geldi, tüm mahalle camdan baktı.','Ben gençken de hırt olurdum evladım, ama siparişi geç götürmezdim.','Siparişi hızlı götür ama kaza yapma, müşteri döner görünce ağlar.'])]]},
+  {t:'Çık',go:()=>{}}],{info:()=>clock()})}};
+function payDebt(a){const p=Math.min(a,S.money,S.debt);if(p<=0)return;S.money-=p;S.debt-=p;S.paid+=p;tone(880,.1,'triangle',.05);toast('Haydar Bey\'e '+fmt(p)+' ödendi','#7ac86a');
+ if(S.debt<=0){S.flags.paid=1;UI.menu=null;say([['Haydar','Borcun tamam evladım... Sana güvenmekte haklıymışım. Hanım da ameliyata girebilecek. Allah razı olsun.'],['Hırt','Haydar Bey, ben size söz vermiştim.'],['','Borç kapandı! Yarın sabah hesap görülecek.']])}}
+function garageMenu(){const U=[['motor','Motor (stage)',[2500,5000,9000],'Daha yüksek hız ve ivme'],['lastik','Lastik ve süspansiyon',[1500,3500],'Virajda daha iyi tutuş'],['nitro','Nitro tüpü',[2000,4500,7500],'Daha büyük nitro deposu']];
+ if(!S.flags.hasanMet){S.flags.hasanMet=1;return say([['Hasan','Hırt! Taklacıların çaylağı gelmiş. Motorun benim tezgâhımdan geçer, her şeyi hallederim.'],['Hırt','Hasan Usta, borç var. Bölge almam lazım.'],['Hasan','Bir motorun var, bir de Tofaş satıyorum, istersen al. Motoru ön tekere kaldırmak istiyorsan lastiği güçlendir.']],()=>garageMenu())}
+ if(S.flags.r1&&!S.flags.kupa){S.flags.kupa=1;S.flags.disc=1;return say([['Hasan','İki bölge almışsın, Kargalar\'a diz çöktürmüşsün. Taklacılar\'a %15 indirim, söz.'],['','(Tamir ve tuning fiyatlarında %15 indirim)']],()=>garageMenu())}
+ openMenu('Usta Hasan Oto Tamir',()=>{const it=[];
+  it.push({t:'Motor'+(S.veh==='motor'?' (kullanımda)':''),sub:'Taklacıların motoru · hızlı, çevik',dis:S.veh==='motor',stay:true,go:()=>{S.veh='motor';toast('Araç: Motor','#9fe0d4')}});
+  for(const id of Object.keys(CARD)){const c=CARD[id],pr=Math.round(c.price*disc());if(S.own[id])it.push({t:c.n+(S.veh===id?' (kullanımda)':''),sub:'Sahipsin',dis:S.veh===id,stay:true,go:()=>{S.veh=id;toast('Araç: '+c.n,'#9fe0d4')}});else it.push({t:c.n+' satın al',sub:'Hız x'+c.m+' · saygı +'+Math.round(c.price/600),r:fmt(pr),dis:S.money<pr,stay:true,go:()=>{buy(pr,()=>{S.own[id]=true;S.resp+=Math.round(c.price/600);S.veh=id;toast(c.n+' senin! Sürüyorsun.','#7ac86a')})}})}
+  for(const u of U){const lv=S.up[u[0]],max=u[2].length,c=Math.round((u[2][lv]||0)*disc());it.push({t:`${u[1]} ${lv>=max?'(MAX)':'→ Seviye '+(lv+1)}`,sub:u[3],r:lv>=max?'✓':fmt(c),dis:lv>=max||S.money<c,stay:true,go:()=>{buy(c,()=>{S.up[u[0]]++;toast(u[1]+' seviye '+S.up[u[0]],'#35b5a3')})}})}
+  it.push({t:'Spoiler',sub:S.up.spoiler?'Takıldı':'Saygı +4',r:S.up.spoiler?'✓':fmt(900*disc()),dis:!!S.up.spoiler||S.money<900*disc(),stay:true,go:()=>{buy(Math.round(900*disc()),()=>{S.up.spoiler=1;S.resp+=4;toast('Spoiler takıldı, saygı +4','#35b5a3')})}});
+  it.push({t:'Neon altı',sub:S.up.neon?'Takıldı':'Saygı +5',r:S.up.neon?'✓':fmt(1200*disc()),dis:!!S.up.neon||S.money<1200*disc(),stay:true,go:()=>{buy(Math.round(1200*disc()),()=>{S.up.neon=1;S.resp+=5;toast('Neon takıldı, saygı +5','#35b5a3')})}});
+  it.push(tradeItem('garaj'));it.push({t:'Boya',sub:'Şu an: '+S.colName,go:()=>paintMenu()});
+  const rc=Math.round((100-S.hp)*12*disc());it.push({t:'Tamir',sub:S.hp>=100?'Araç sağlam':`Hasar: %${Math.round(100-S.hp)}`,r:S.hp>=100?'✓':fmt(rc),dis:S.hp>=100||S.money<rc,stay:true,go:()=>{buy(rc,()=>{S.hp=100;toast('Tofaş tamam!','#7ac86a')})}});
+  it.push({t:'Çık',go:()=>{}});return it},{info:()=>fmt(S.money)})}
+function paintMenu(){const cs=[['Mat siyah','#1a1a1f'],['Beyaz','#ece8dc'],['Gri','#7d8088'],['Kırmızı','#b3241a'],['Bordo','#5a1020'],['Turuncu','#e0731c'],['Sarı','#d9a418'],['Yeşil','#1f8a45'],['Fıstık yeşili','#7ac82a'],['Turkuaz','#1fb5a5'],['Mavi','#1d4fd0'],['Mor','#6a2fb0'],['Pembe','#e0508a'],['Altın','#c9a230']];
+ openMenu('Boya',()=>cs.map(c=>({t:c[0],sub:S.color===c[1]?'Şu an bu':'Saygı +1',r:S.colors.includes(c[1])?'✓':fmt(500),dis:S.color===c[1]||(!S.colors.includes(c[1])&&S.money<500),stay:true,go:()=>{if(S.colors.includes(c[1])){S.color=c[1];S.colName=c[0]}else buy(500,()=>{S.colors.push(c[1]);S.color=c[1];S.colName=c[0];S.resp+=1})}})).concat([{t:'Geri',go:()=>garageMenu()}]),{info:()=>fmt(S.money)})}
+
+/* ---- iş defteri ve durum ---- */
+function openBook(){if(uiOn()||S.mode!=='play'||FADEBUSY)return;
+ openMenu('İş defteri',()=>{const it=[{t:'Hedef önerisi',sub:objective(),stay:true,go:()=>{}}];
+  if(JOB)it.push({t:'Kurye siparişini iptal et',sub:JOB.name,go:()=>{JOB=null;setBeacon(null);S.resp-=1;toast('Sipariş iptal edildi','#ff8a76')}});
+  it.push({t:'GPS işareti koy',sub:'Bir yeri seç, ekranda ve haritada yön göstersin',go:()=>gpsMenu()});
+  if(GPS)it.push({t:'İşareti kaldır',sub:GPS.n,go:()=>{GPS=null;setBeacon(null)}});
+  it.push({t:'Durum',sub:'Para, sicil, aile, araç',go:()=>openStatus()});
+  return it},{info:()=>clock()})}
+function gpsMenu(){openMenu('GPS işareti',()=>LM.map(l=>({t:l.n,sub:Math.round(Math.hypot(P.x-l.x,P.z-l.z))+' m uzakta',r:l.ic,go:()=>{GPS={x:l.x,z:l.z,n:l.n};toast('İşaret: '+l.n,'#c9a2ff')}})).concat([{t:'Geri',go:()=>openBook()}]),{info:()=>clock()})}
+function openStatus(){if(UI.menu&&UI.menu.title==='Durum')return;
+ openMenu('Durum',()=>[{t:'Unvan',r:title(),stay:true},{t:'Çete',sub:'Taklacılar · '+zonesOwned()+'/4 bölge · her gün aidat',r:zonesOwned()+'/4',stay:true},{t:'Araç',r:vname(),stay:true},{t:'Kar yağışı',sub:'Dokun: aç / kapat',r:SNOW&&SNOW.visible?'Açık':'Kapalı',stay:true,go:()=>{if(SNOW)SNOW.visible=!SNOW.visible}},{t:'Para',r:fmt(S.money),stay:true},{t:'Borç',sub:`Haydar Bey · ${Math.max(0,DEADLINE-S.day+1)} gün kaldı`,r:fmt(S.debt),stay:true},
+  {t:'Sicil',sub:'100\'de mapus. Toplum hizmeti ve her gece sicili düşürür',r:Math.round(S.sicil)+'/100',stay:true},{t:'Aile memnuniyeti',sub:'Sıfır olursa evden atılırsın',r:Math.round(S.fam)+'/100',stay:true},
+  {t:'Saygı',sub:'Rakipleri açar',r:Math.round(S.resp),stay:true},{t:'Araç',sub:`Motor ${S.up.motor} · Lastik ${S.up.lastik} · Nitro ${S.up.nitro}`,r:'%'+Math.round(S.hp)+' sağlam',stay:true},
+  {t:'Yarış / kurye / mapus',r:`${S.races}/4 · ${S.kurye} · ${S.jail}`,stay:true},{t:'Kapat',go:()=>{}}],{info:()=>clock()})}
+$('bBook').onclick=openBook;$('navX').onclick=()=>{GPS=null;setBeacon(null)};
+
+/* ---- yarış ve kurye akışı ---- */
+function raceMenu(){openMenu('Köprü Altı · Yarışlar',()=>RIVALS.map((r,i)=>{let lock='';if(i>0&&!S.flags['r'+(i-1)])lock='Önce '+RIVALS[i-1].short+'\'i geç';else if(S.resp<r.need)lock='Saygı '+r.need+' gerek (şu an '+Math.round(S.resp)+')';else if(S.min<1200)lock='20:00\'den sonra';else if(JOB)lock='Önce kurye siparişini bitir';
+ return{t:`${r.name} · ${r.car}`,sub:S.flags['r'+i]?ZONES[i]+' senin · tekrar yarış':lock||ZONES[i]+' · ödül '+fmt(r.reward),r:S.flags['r'+i]?'✓':fmt(r.reward),dis:!!lock,go:()=>bahis(i)}}),{info:()=>clock()+' · '+fmt(S.money)})}
+function bahis(i){const opts=[0,500,1500,3000].filter(v=>v<=S.money);openMenu('Bahis',()=>opts.map(v=>({t:v?'Bahis: '+fmt(v):'Bahissiz',sub:v?'Kazanırsan +'+fmt(v)+', kaybedersen -'+fmt(v):'Sadece ödül',go:()=>RIVALS[i].pre.concat([()=>{fadeTo(()=>startRace(i,v));return[]}])})).concat([{t:'Vazgeç',go:()=>{}}]),{info:()=>fmt(S.money)})}
+function kuryeStart(){const d=pick(DEST);say([['Ali',`Sipariş sıcak, atla git! ${d[0]}. Süre ekranda, geç kalırsan döner soğur, müşteri küser.`]],()=>{startJob(d)})}
+function resolveRace(type,i,b){spawnAt('kopru');S.flags.bahis=0;S.sicil=clamp(S.sicil+5,0,150);const r=RIVALS[i],st=[];
+ if(type==='win'){S.flags['r'+i]=1;S.races++;S.money+=r.reward+b;S.resp+=25;S.fam=clamp(S.fam+2,0,100);st.push(['',`Çizgiyi önce sen geçtin! Ödül: ${fmt(r.reward)}${b?' + bahis '+fmt(b):''}. Saygı +25. ${ZONES[i]} artık Taklacılar\'ın!`]);for(const x of r.win)st.push(x);if(i===3)st.push(['','Dört bölgenin hepsi Taklacılar\'ın. Artık bu mahallenin Reisi\'sin.'])}
+ else{S.money=Math.max(0,S.money-b);S.resp-=2;st.push(['',b?`Kaybettin ve ${fmt(b)} bahis gitti.`:'Kaybettin. Tofaş\'ı geliştirip tekrar dene.']);for(const x of r.lose)st.push(x)}
+ say(st)}
+function resolveJob(type,j){if(type==='done'){const pay=Math.round(j.foot?280+j.left*14:600+j.left*22);S.money+=pay;S.kurye++;S.resp+=2;S.fam=clamp(S.fam+1,0,100);setBeacon(null);say([['Ali',`Tam zamanında! Bahşiş dahil ${fmt(pay)}. Hasar tutanağı da yok, helal olsun.`]]);toast('Teslim edildi +'+fmt(pay),'#7ac86a')}
+ else{S.resp-=1;setBeacon(null);say([['Ali','Sipariş soğudu, müşteri iptal etti. Bu sefer para yok. Bir dahaki sefere acele et.']])}}
+function resolveBust(){const wasRace=!!RACE;if(RACE){const b=RACE.bahis,i=RACE.i;scene.remove(RV.mesh);RV=null;RACE=null;S.money=Math.max(0,S.money-b);S.flags.bahis=0}
+ JOB=null;setBeacon(null);S.sicil=clamp(S.sicil+25,0,150);const fine=700+Math.round(S.sicil*8),jail=S.sicil>=100||S.money<fine;
+ S.money=Math.max(0,S.money-fine);S.fam=clamp(S.fam-6,0,100);S.resp-=3;spawnAt('karakol');
+ const st=[['','Siren sustu. Polis aracı önünü kesti. Komiser Nusret camı tıklattı.'],['Nusret','Ehliyet, ruhsat... Hırt! Yine mi sen? Yol kesmek, sokak yarışı... Bunlar neyin nesi?']];
+ if(jail){st.push(['Nusret',S.sicil>=100?'Sicilin kabarmış evlat. Bu sefer cezayla kurtulamazsın. Nezarete alıyoruz.':'Ceza parasını da yatıramıyorsun. Nezarete alıyoruz.']);st.push(()=>jailSteps())}
+ else st.push(['Nusret',`Ceza ${fmt(fine)}. Sicilin ${Math.round(S.sicil)}'e çıktı, 100 olursa mapus kapısı açılır. Annen seni bekliyor, git!`]);
+ say(st)}
+function resolveWreck(){const fee=Math.min(S.money,800);S.money-=fee;S.hp=35;S.resp-=3;S.sicil=clamp(S.sicil+3,0,150);
+ if(RACE){const b=RACE.bahis;scene.remove(RV.mesh);RV=null;RACE=null;S.money=Math.max(0,S.money-b);S.flags.bahis=0}
+ JOB=null;endChase();setBeacon(null);spawnAt('garaj');say([['',`${vname()} dayanamadı, çekiciyle Usta Hasan'ın garajına getirildi. Çekici ücreti ${fmt(fee)}. Tamir için içeri gir.`]])}
+function jailSteps(){return[()=>{setBlack(true);S.jail++;return[]},
+ ['','Kelepçe soğuk. Karakolda ifade, parmak izi, sonra "nezarete". Demir kapı arkandan kapandı.'],
+ ['','Saat gece üç. Hücrede tek bir şey var: duvarda kalem izleriyle sayılan günler.'],
+ ['Kemal','Yeni gelen sen misin? Tofaş\'lı çocuk... Mahalle hırtları hep burada buluşur. Bir tavsiye: hızla hesap, hesapla hız.'],
+ ['Hırt','Abi, borcum var. Evden atılacağız.'],['Kemal','O zaman akıllı ol. Bu duvarlar kimseye borcunu ödetmez, sadece günleri yer.'],
+ ['','Üçüncü gün görüş günü. Camın ardında anne ve baba. Annenin gözleri kıpkırmızı, baban öfkeden çenesini sıkmış.'],
+ ['Anne','Oğlum... bu mu bizim hayalimiz? Baban bütün gece uyumadı.'],
+ ['Baba','Ağlama Fadime. (Hırt\'e) Ben sana ne dedim? Ne dedim, Hırt? Hatamın bedelini ailemle ödetmedim ben. Bak bize, bak!'],
+ {who:'Baba',text:'Şimdi söyle bakalım. Bundan sonra ne yapacaksın?',opts:[{t:'Özür dilerim baba, söz, bir daha olmayacak.',go:()=>{S.fam=clamp(S.fam+8,0,100);return[['Anne','Allah\'ım sana akıl versin oğlum...'],['Baba','Sözünü tut yeter. Konuşmak kolay.']]}},{t:'Bana bir şey olmaz baba.',go:()=>{S.fam=clamp(S.fam-12,0,100);S.resp+=3;return[['Baba','Bu cevabı annenle birlikte hazmetmek zor Hırt. Çık git gözümün önünden.']]}},{t:'...',go:()=>[['Baba','Susmak da bir cevap. Çık da düşün.']]}]},
+ ()=>{setBlack(false);const fee=Math.min(S.money,1500);S.money-=fee;S.day+=3;S.min=540;S.sicil=30;S.fam=clamp(S.fam-15,0,100);S.hp=Math.min(S.hp,50);S.errand=null;JOB=null;
+  if(S.fam<=0){endGame('kicked');return[]}if(S.day>DEADLINE||S.flags.paid){endGame();return[]}
+  spawnAt('karakol');return[['',`Üç gün sonra serbestsin. Çıkış masrafı ve çekici cezası ${fmt(fee)}. Aracın hasarlı kaldı.`],['Nusret','Bir daha yolumuz kesişmesin Hırt. Annen de baban da seni seviyor, onlara bunu yaşatma.']]}]}
+
+/* ---- son ---- */
+const END={king:['MAHALLENİN REİSİ','Dört bölgenin hepsini aldın ve borcu kuruşuna kadar ödedin. Haydar Bey eşinin ameliyatına girdi, Kargalar bayraklarını indirdi. Taklacılar\'ın Reisi artık sensin. Çocuklar sokakta "Hırt geldi!" diye bağırıyor.'],
+ clean:['TEMİZ SİCİL, TEMİZ KALP','Borcu ödedin ve mahallede adını duyurdun. Baban hâlâ homurdanıyor ama gözleri dolu. Annen akşam yemeğini hazırlıyor. Taklacılar seni Kıdemli sayıyor. Hırt olmak sadece gaz değilmiş.'],
+ jailed:['MAPUSU GÖREN HIRT','Borcu ödedin ama mapusun soğuk duvarları aklından çıkmıyor. Mahalle seni unutmaz, ama bir daha o kapıdan geçmemeye söz verdin.'],
+ evicted:['KAPIYA KAMYONET DAYANDI','On dördüncü gün geldi çattı. Haydar Bey boynunu büktü, kamyonet eşyaları yükledi. Annen ağlıyor. Motorun hâlâ sende ama artık kapısı olmayan bir mahallede park edeceksin.'],
+ kicked:['EVDEN ATILDIN','Annen artık dayanamadı. Valiz kapıda, motor sokakta. Mahalle senden uzaklaşıyor.']};
+function endGame(k){UI.q=[];UI.cur=null;UI.menu=null;UI.done=null;showDlg();renderMenu();endChase();if(RV){scene.remove(RV.mesh);RV=null}RACE=null;JOB=null;setBlack(false);setBeacon(null);engineSet(0,false);
+ if(!k){if(S.debt<=0||S.flags.paid)k=S.flags.r3&&S.races>=4?'king':S.jail===0?'clean':'jailed';else k='evicted'}
+ const e=END[k];$('eT').textContent=e[0];$('eX').textContent=e[1];$('eS').textContent=`Gün ${Math.min(S.day,DEADLINE)} · Ödenen borç ${fmt(S.paid)} · Yarış ${S.races}/4 · Mapus ${S.jail} · Unvan: ${title()}`;setMode('end');try{localStorage.removeItem(SAVE)}catch(_){}}
+function startGame(saved){zabClear();TAGCHASE=0;if(TAG)tagStop(true);JW=null;$('jt').style.display='none';Object.assign(S,FRESH());if(!saved)S.sv=null;if(saved)Object.assign(S,saved);S.foot=false;if(!S.veh)S.veh='motor';if(!S.own)S.own={};if(S.life==null)S.life=100;if(S.food==null)S.food=80;if(S.water==null)S.water=80;if(!S.inv)S.inv={};if(!S.avg)S.avg={};setMode('play');JOB=null;RACE=null;GPS=null;endChase();setBeacon(null);setBlack(false);buildPlayer();spawnAt('ev');camInit=false;
+ if(saved){S.mnLock=false;if(saved.sv){place(saved.sv.px,saved.sv.pz,saved.sv.ph);if(saved.sv.foot){dismount();FT.x=saved.sv.fx;FT.z=saved.sv.fz;FT.h=saved.sv.fh}}say([['',`Kaldığın yerden devam: Gün ${S.day}. Mahalle seni bekliyor.`]]);return}
+ say([['','Sabah sekiz. Gül Apartmanı, 3. kat. Mutfaktan çay kokusu geliyor. Mahallede iki çete var: Taklacılar ve Kargalar. Sen Taklacılar\'ın çaylağısın.'],
+  ['Anne','Hırt! Kalk oğlum, saat sekiz oldu. Haydar Bey iki kere kapıya geldi.'],['Hırt','Anne, bir daha gelirse "evde yok" de.'],
+  ['Anne','Yalan söyletme bana. Kira üç aydır yatmadı, ilaç borcu da cabası.'],
+  ['Zeki','(telefon) Hırt, motor kapıda. Çay ocağına gel, sana işlerimiz var. Bir motorun var, onu ön tekere kaldırmayı öğren, çaylak.'],
+  ['Baba','(arkadan bağırıyor) Yine mi o motor! Ben sana ne diyorum, sen ne yapıyorsun, hepsini biliyorum!'],['Hırt','Geliyorum. Bu mahalle beni tanıyacak.'],['','(Durunca E tuşu / eylem butonuyla motordan inersin, solda joystick ile yürürsün. Defter ikonundan GPS koyabilirsin. İşler sen istediğinde başlar: Çay ocağı, Ali Döner, Köprü altı.)']])}
+$('btNew').onclick=()=>{audioInit();fadeTo(()=>startGame(null))};
+const sv=loadSave();if(sv&&sv.day){const tc=$('titleCard');tc.hidden=false;tc.innerHTML='GÜN '+Math.min(sv.day,DEADLINE)+'<b>₺'+Math.round(sv.money).toLocaleString('tr-TR')+'</b>Borç '+Math.round(sv.debt).toLocaleString('tr-TR')+' ₺';$('btCont').hidden=false;$('btCont').textContent='DEVAM ET · GÜN '+Math.min(sv.day,DEADLINE);$('btCont').onclick=()=>{audioInit();fadeTo(()=>startGame(sv))}}
+$('btAgain').onclick=()=>fadeTo(()=>{setMode('title');spawnAt('ev')});
+/* ---- başlat ---- */
+scene.traverse(o=>{if(o.isMesh&&o.material&&o.material.isMeshLambertMaterial){o.receiveShadow=true;if(o.material.vertexColors&&o!==undefined)o.castShadow=true}});
+sun.shadow.radius=4;sun.shadow.blurSamples=16;
+spawnTraffic(14);spawnPeds(50);spawnCrews();setMode('title');spawnAt('ev');applyNight(1);
+requestAnimationFrame(loop);
+window.__hirt={TRAF,CREW,whistle,dbg:()=>({ui:uiOn(),fb:FADEBUSY,bm:BMAP,jw:JW,mode:S.mode,int:!!INT,foot:S.foot,z:ZAB.length,star:S.star}),LM,ZAB,enterShop,exitShop,zabCatch,addStar,startTag,nuriMenu,getI:()=>INT,getT:()=>TAG,getJ:()=>JW,S,P,FT,PEDS,hitNpc,puff,npcTalk,npcFight,npcExtort,dismount,mount,tradeMenu,openBigMap:()=>openBigMap()};
+})();
+</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></body></html>
